@@ -1,5 +1,10 @@
 # Changelog de Loucetios
 
+## 0.3.1 (28 décembre 2026)
+
+- Le numéro de version est affiché en haut à gauche, sous le nom et dans la barre de titre.
+- Correction : le bouton « Optimiser DCS » manquait sur l'accueil à l'ouverture.
+
 ## 0.3 (28 décembre 2026)
 
 - Mesure des images par seconde et des saccades, avec historique, graphique et comparaison entre vols.

@@ -38,7 +38,7 @@ namespace Loucetios.UI
         public MainForm(Func<ScanResult> scan)
         {
             _scan = scan;
-            Text = "Loucetios";
+            Text = "Loucetios " + Application.ProductVersion;
             Icon = Theme.AppIcon();
             Font = Body;
             AutoScaleDimensions = new SizeF(96, 96);
@@ -208,8 +208,13 @@ namespace Loucetios.UI
             // Menu
             var logo = new PictureBox { Image = Theme.Logo(), SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(52, 52), Margin = new Padding(0, 0, 10, 0) };
             var name = Caption("Loucetios", Theme.Title, Ink);
-            name.Margin = new Padding(0, 9, 0, 0);
-            var brand = Row(logo, name);
+            name.Margin = new Padding(0);
+            var version = Caption("Version " + Application.ProductVersion, Body, Muted);
+            version.Margin = new Padding(3, 0, 0, 0);
+            var title = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = new Padding(0) };
+            title.Controls.Add(name);
+            title.Controls.Add(version);
+            var brand = Row(logo, title);
             brand.WrapContents = false;
             brand.Margin = new Padding(0, 0, 0, 22);
             var side = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, BackColor = Theme.Side, Padding = new Padding(14, 20, 14, 16), Margin = new Padding(0) };
@@ -397,8 +402,8 @@ namespace Loucetios.UI
         {
             int view = Array.FindIndex(_views, r => r.Checked);
             for (int i = 0; i < _pages.Length; i++) _pages[i].Visible = i == view;
-            _apply.Visible = _undo.Visible = view == Home || view == Settings || view == Presets;
-            _apply.Visible &= view != Presets;
+            _apply.Visible = view == Home || view == Settings;
+            _undo.Visible = view == Home || view == Settings || view == Presets;
         }
 
         void CheckAll(bool on)

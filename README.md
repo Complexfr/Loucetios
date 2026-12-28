@@ -1,8 +1,63 @@
+<p align="center"><img src="assets/logo.png" width="140" alt="Logo de Loucetios"></p>
+
 # Loucetios
 
-Loucetios analyse votre PC et votre installation de DCS World, puis propose les réglages adaptés. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».
+Loucetios est un programme Windows gratuit qui cherche les meilleurs réglages de DCS World pour votre PC. Il analyse le matériel, les options du jeu et les fichiers installés, puis propose une configuration adaptée. Rien n'est modifié tant que vous ne l'avez pas demandé.
 
-Il fonctionne sous Windows 10 et 11 (64 bits), sans installation et sans connexion Internet.
+Il n'écrit jamais dans le dossier d'installation de DCS, pour rester compatible avec la vérification d'intégrité.
+
+![Accueil de Loucetios](docs/accueil.png)
+
+*Captures réalisées avec un PC et des vols d'exemple. Les chiffres affichés ne sont pas un gain annoncé.*
+
+## Sommaire
+
+- [État du projet](#état-du-projet)
+- [Ce que Loucetios analyse](#ce-que-loucetios-analyse)
+- [Fonctions](#fonctions)
+- [Utilisation](#utilisation)
+- [Vérification d'intégrité](#vérification-dintégrité)
+- [Limites](#limites)
+- [Confidentialité](#confidentialité)
+- [Questions fréquentes](#questions-fréquentes)
+- [Compiler](#compiler)
+
+## État du projet
+
+La version actuelle est la 0.3.1. Le [changelog](CHANGELOG.md) liste les changements de chaque version.
+
+Loucetios est encore en test. Le gain réel n'a pas été mesuré sur un ensemble de PC, et le passage de la vérification d'intégrité n'a pas encore été testé sur un serveur qui l'impose. Aucun exécutable n'est publié ici pour l'instant : il faut [compiler le programme](#compiler).
+
+| Configuration | Prise en charge |
+|---|---|
+| Système | Windows 10 et 11, 64 bits |
+| DCS World | Version Eagle Dynamics ou Steam |
+| Affichage | Écran ou VR |
+| Installation | Aucune, un seul exécutable |
+| Droits administrateur | Jamais demandés |
+
+## Ce que Loucetios analyse
+
+- **Le PC :** processeur, carte graphique et son pilote, mémoire vive et vidéo, écrans, disque de DCS, alimentation, fichier d'échange et OpenXR.
+- **DCS :** emplacement, version, options actuelles, `autoexec.cfg`, caches de shaders et journal du jeu.
+- **Les ajouts :** mods et scripts d'export, comme ceux de Tacview ou de SRS.
+
+Il en déduit un niveau de carte graphique et de processeur, puis choisit les réglages selon votre définition d'écran et votre objectif d'images par seconde. Chaque proposition affiche la valeur actuelle, la valeur conseillée, l'impact attendu et la raison. Les sources des règles sont dans [SOURCES.md](SOURCES.md).
+
+![Réglages proposés](docs/reglages.png)
+
+## Fonctions
+
+| Page | Ce qu'elle permet |
+|---|---|
+| Accueil | Choisir un profil (Performances, Équilibré ou Qualité), l'écran ou la VR, et un objectif d'images par seconde |
+| Réglages DCS | Voir chaque réglage proposé et décocher ceux que vous voulez garder |
+| Mesures | Mesurer les vols, les comparer et trouver le composant qui limite |
+| Mode vol | Fermer les logiciels choisis, lancer DCS, puis tout remettre en place |
+| Mes presets | Enregistrer, appliquer et partager autant de configurations que voulu |
+| Scripts et mods | Mesurer le coût des scripts d'export, les mettre en pause et lire l'analyse du journal |
+| PC et Windows | Voir les conseils pour le PC, régler Windows et exporter un rapport |
+| Entretien | Nettoyer, sauvegarder les commandes et lancer la réparation officielle de DCS |
 
 ## Utilisation
 
@@ -14,11 +69,11 @@ Il fonctionne sous Windows 10 et 11 (64 bits), sans installation et sans connexi
 
 Le profil Performances ne propose jamais une valeur plus coûteuse que la vôtre.
 
-## Presets
+### Presets
 
 La page « Mes presets » enregistre vos options graphiques, de cockpit et de VR sous un nom, sans limite de nombre. Vous pouvez les appliquer, les renommer, les supprimer et les partager. Un preset importé ne change pas votre définition d'écran. Les réglages hors menu et ceux de Tacview n'en font pas partie.
 
-## Mesurer un vol
+### Mesurer un vol
 
 1. Sur la page « Mesures », cliquez sur « Activer la mesure ».
 2. Laissez Loucetios ouvert et volez au moins une minute.
@@ -26,13 +81,15 @@ La page « Mes presets » enregistre vos options graphiques, de cockpit et de VR
 
 Loucetios affiche les images par seconde, les 1 % les plus bas, les saccades et le composant qui limite. La recherche guidée change un seul réglage entre deux vols et le garde s'il fait gagner au moins 3 %.
 
+![Mesures d'un vol](docs/mesures.png)
+
 La page « Scripts et mods » mesure le coût de chaque script d'export et permet de le mettre en pause.
 
-## Mode vol
+### Mode vol
 
 Loucetios demande aux logiciels que vous cochez de se fermer, passe Windows en « Meilleures performances », lance DCS, puis remet tout en place. Aucun logiciel n'est arrêté de force.
 
-## Réglages hors du menu de DCS
+### Réglages hors du menu de DCS
 
 Le profil Performances en propose deux, écrits dans `autoexec.cfg`. Ils ne sont jamais cochés d'office, car leur gain n'est pas mesuré :
 
@@ -75,6 +132,23 @@ Loucetios ne se connecte pas à Internet. Les mesures restent sur votre PC.
 ## Code signing policy
 
 La signature n'est pas encore active. La demande est prévue auprès de SignPath Foundation. Une fois acceptée, cette section portera leur mention obligatoire et la liste des rôles.
+
+## Questions fréquentes
+
+**Combien d'images par seconde vais-je gagner ?**
+Cela dépend du PC, de la mission et des réglages de départ. La page « Mesures » compare vos propres vols, avant et après.
+
+**Puis-je revenir en arrière ?**
+Oui. Loucetios sauvegarde vos options avant chaque application, et « Annuler la dernière application » les remet.
+
+**Pourquoi Windows ou mon antivirus affiche-t-il une alerte ?**
+Le programme n'est pas encore signé. Un antivirus peut donc le signaler à tort. En cas de doute, ne l'ouvrez pas : lisez le code, puis compilez-le vous-même.
+
+**Faut-il fermer DCS ?**
+Oui, pour appliquer des réglages. DCS réécrit ses options en se fermant et effacerait les changements.
+
+**Comment signaler un problème ?**
+Ouvrez une [issue](https://github.com/Complexfr/Loucetios/issues). Vous pouvez y joindre le rapport de la page « PC et Windows », après l'avoir relu.
 
 ## Fichiers
 
