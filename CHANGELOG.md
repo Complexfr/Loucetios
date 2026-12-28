@@ -1,0 +1,33 @@
+# Changelog de Loucetios
+
+## 0.3 (28 décembre 2026)
+
+- Mesure des images par seconde et des saccades, avec historique, graphique et comparaison entre vols.
+- Diagnostic du composant qui limite, avec conseil d'achat.
+- Recherche guidée des réglages, un seul changement par vol.
+- Coût de chaque script d'export, et mise en pause en un clic.
+- Mode vol : ferme les logiciels choisis, lance DCS, puis remet tout en place.
+- Réglages Windows en un clic, avec annulation et sans droits administrateur.
+- Objectif d'images par seconde au choix.
+- Presets Solo, Multijoueur, VR et Carte lourde, et partage par code.
+- Analyse du journal de DCS et des mods.
+- Nettoyage vers la Corbeille, sauvegarde des commandes, réparation officielle de DCS.
+- Alerte après une mise à jour de DCS.
+- VR : Quad Views et couches OpenXR.
+- Correction : avec plusieurs écrans, Loucetios retient celui réglé dans DCS.
+- Correction : le numéro de version est le même partout dans l'exécutable.
+
+## 0.2 (28 décembre 2026)
+
+- Presets : nombre illimité, à enregistrer, appliquer, renommer, supprimer et partager.
+- Réglages hors du menu de DCS, décochés par défaut : objets affichés jusqu'à 60 km au lieu de 80, arrêt des replays.
+- Tacview : mode d'enregistrement plus léger proposé.
+- Conseils PC : scripts d'export et Resizable BAR.
+- Nouveau logo.
+- Nouvelle interface : Accueil, Réglages DCS, PC et Windows, Mes presets.
+
+## 0.1 (27 décembre 2026)
+
+- Première version : analyse du PC et de DCS, trois profils (Performances, Équilibré, Qualité), écran ou VR.
+- Application des réglages avec sauvegarde et annulation.
+- Export d'un rapport.

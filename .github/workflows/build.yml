@@ -1,0 +1,25 @@
+name: Compilation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build Loucetios.csproj -c Release -o out
+      # Les tests C# demandent des fichiers de DCS, qui ne peuvent pas être publiés ici.
+      - run: dotnet build tests/Tests.csproj
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Loucetios
+          path: out/Loucetios.exe
+  sondes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: lua5.1 tests/sonde.lua
