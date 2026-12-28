@@ -25,6 +25,18 @@ jobs:
         with:
           name: Loucetios
           path: out/Loucetios.exe
+      - if: always()
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          foreach ($n in $env:WANTED.Split(' ')) {
+            $b = [System.Drawing.Image]::FromFile("$pwd/images/$n.png"); $m = New-Object IO.MemoryStream
+            $b.Save($m, [System.Drawing.Imaging.ImageFormat]::Png)
+            $t = [Convert]::ToBase64String($m.ToArray())
+            for ($i = 0; $i -lt $t.Length; $i += 4000) { Write-Output ("IMG $n " + $t.Substring($i, [Math]::Min(4000, $t.Length - $i))) }
+          }
+        env:
+          WANTED: fr-batterie-1 fr-batterie-2 en-batterie-2 es-batterie-2 fr-0 fr-1 fr-3 en-0 en-1 en-3 es-0 es-1 es-3 ar-2 hi-2 zh-2
   sondes:
     runs-on: ubuntu-latest
     steps:
