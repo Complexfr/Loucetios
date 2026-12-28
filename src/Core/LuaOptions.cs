@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -43,8 +44,8 @@ namespace Loucetios.Core
         public void Set(string key, string literal)
         {
             Span s;
-            if (!_spans.TryGetValue(key, out s)) throw new KeyNotFoundException("Option absente : " + key);
-            if (!LuaValue.IsScalar(literal)) throw new ArgumentException("Valeur Lua refusée : " + literal);
+            if (!_spans.TryGetValue(key, out s)) throw new KeyNotFoundException(T("Option absente : {0}", key));
+            if (!LuaValue.IsScalar(literal)) throw new ArgumentException(T("Valeur Lua refusée : {0}", literal));
             _text = _text.Substring(0, s.Start) + literal + _text.Substring(s.End);
             _spans = new Parser(_text).Parse();
         }
@@ -62,11 +63,11 @@ namespace Loucetios.Core
                 Skip();
                 if (_p < _t.Length && _t[_p] == '\u00EF') _p += 3; // BOM UTF-8
                 Skip();
-                if (Identifier() != "options") throw Error("« options » attendu");
+                if (Identifier() != "options") throw Error(T("« options » attendu"));
                 Expect('=');
                 Table("");
                 Skip();
-                if (_p < _t.Length) throw Error("contenu inattendu après la table");
+                if (_p < _t.Length) throw Error(T("contenu inattendu après la table"));
                 return _out;
             }
 
@@ -77,7 +78,7 @@ namespace Loucetios.Core
                 while (true)
                 {
                     Skip();
-                    if (_p >= _t.Length) throw Error("table non fermée");
+                    if (_p >= _t.Length) throw Error(T("table non fermée"));
                     if (_t[_p] == '}') { _p++; return; }
 
                     string name;
@@ -112,13 +113,13 @@ namespace Loucetios.Core
 
                     Skip();
                     if (_p < _t.Length && (_t[_p] == ',' || _t[_p] == ';')) _p++;
-                    else if (_p >= _t.Length || _t[_p] != '}') throw Error("« , » ou « } » attendu");
+                    else if (_p >= _t.Length || _t[_p] != '}') throw Error(T("« , » ou « } » attendu"));
                 }
             }
 
             void Scalar()
             {
-                if (_p >= _t.Length) throw Error("valeur attendue");
+                if (_p >= _t.Length) throw Error(T("valeur attendue"));
                 char c = _t[_p];
                 if (c == '"' || c == '\'')
                 {
@@ -128,13 +129,13 @@ namespace Loucetios.Core
                         if (_t[_p] == '\\') _p++;
                         _p++;
                     }
-                    if (_p >= _t.Length) throw Error("chaîne non fermée");
+                    if (_p >= _t.Length) throw Error(T("chaîne non fermée"));
                     _p++;
                     return;
                 }
                 int s = _p;
                 while (_p < _t.Length && (char.IsLetterOrDigit(_t[_p]) || _t[_p] == '.' || _t[_p] == '-' || _t[_p] == '+' || _t[_p] == '_')) _p++;
-                if (_p == s) throw Error("valeur attendue");
+                if (_p == s) throw Error(T("valeur attendue"));
             }
 
             string Identifier()
@@ -147,7 +148,7 @@ namespace Loucetios.Core
             void Expect(char c)
             {
                 Skip();
-                if (_p >= _t.Length || _t[_p] != c) throw Error("« " + c + " » attendu");
+                if (_p >= _t.Length || _t[_p] != c) throw Error(T("« {0} » attendu", c));
                 _p++;
             }
 
@@ -161,7 +162,7 @@ namespace Loucetios.Core
                         if (string.CompareOrdinal(_t, _p, "--[[", 0, 4) == 0)
                         {
                             int e = _t.IndexOf("]]", _p, StringComparison.Ordinal);
-                            if (e < 0) throw Error("commentaire non fermé");
+                            if (e < 0) throw Error(T("commentaire non fermé"));
                             _p = e + 2;
                         }
                         else while (_p < _t.Length && _t[_p] != '\n') _p++;
@@ -174,7 +175,7 @@ namespace Loucetios.Core
             {
                 int line = 1;
                 for (int i = 0; i < _p && i < _t.Length; i++) if (_t[i] == '\n') line++;
-                return new FormatException("options.lua, ligne " + line + " : " + message);
+                return new FormatException(T("options.lua, ligne {0} : {1}", line, message));
             }
         }
     }

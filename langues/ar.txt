@@ -1,0 +1,1598 @@
+Écran réglé à {0} Hz au lieu de {1} Hz
+الشاشة مضبوطة على {0} هرتز بدلاً من {1} هرتز
+
+Votre écran accepte une fréquence plus élevée à cette définition.
+تدعم شاشتك معدل تحديث أعلى بهذه الدقة.
+
+Ouvrir l'affichage
+فتح إعدادات العرض
+
+PC portable sur batterie
+الحاسوب المحمول يعمل على البطارية
+
+Les performances sont réduites. Branchez le secteur avant de voler.
+الأداء منخفض. صِل الشاحن قبل الطيران.
+
+Mode d'alimentation : {0}
+وضع الطاقة: {0}
+
+Choisissez « Meilleures performances » pendant vos vols.
+اختر «أفضل أداء» أثناء رحلاتك.
+
+Ouvrir l'alimentation
+فتح إعدادات الطاقة
+
+Deux cartes graphiques détectées
+تم العثور على بطاقتي رسومات
+
+Ajoutez DCS.exe dans les paramètres graphiques et choisissez « Performances élevées » pour imposer la carte dédiée.
+أضف DCS.exe في إعدادات الرسومات واختر «أداء عالٍ» لفرض استخدام البطاقة المنفصلة.
+
+Ouvrir les graphiques
+فتح إعدادات الرسومات
+
+Resizable BAR (Smart Access Memory) semble désactivé
+يبدو أن Resizable BAR (Smart Access Memory) معطّل
+
+Activez « Above 4G Decoding » et « Re-Size BAR » dans le BIOS. Gain moyen de 3 % sur 36 jeux chez TechSpot, résultats partagés dans DCS.
+فعّل «Above 4G Decoding» و«Re-Size BAR» في BIOS. متوسط الكسب 3% في 36 لعبة لدى TechSpot، والنتائج متفاوتة في DCS.
+
+{0} Go de mémoire vive
+ذاكرة وصول عشوائي بسعة ‎{0} GB‎
+
+32 Go sont conseillés pour DCS, 64 Go pour les grosses missions multijoueur.
+يُنصح بسعة ‎32 GB‎ للعبة DCS، و‎64 GB‎ لمهام اللعب الجماعي الكبيرة.
+
+Une seule barrette de mémoire
+قطعة ذاكرة واحدة فقط
+
+Deux barrettes activent le double canal, ce qui aide le processeur.
+تفعّل القطعتان القناة المزدوجة، وهذا يساعد المعالج.
+
+Mémoire {0} à {1} MT/s
+ذاكرة {0} بسرعة ‎{1} MT/s‎
+
+C'est une vitesse de base. Si vos barrettes sont vendues plus rapides, activez XMP ou EXPO dans le BIOS.
+هذه سرعة أساسية. إذا كانت قطع الذاكرة لديك معلنة بسرعة أعلى، ففعّل XMP أو EXPO في BIOS.
+
+Mémoire à {0} MT/s pour {1} annoncés
+الذاكرة تعمل بسرعة ‎{0} MT/s‎ من أصل {1} معلنة
+
+Activez XMP ou EXPO dans le BIOS.
+فعّل XMP أو EXPO في BIOS.
+
+Fichier d'échange désactivé
+ملف ترحيل الصفحات معطّل
+
+DCS peut planter quand la mémoire est pleine. Remettez la gestion automatique.
+قد تتعطل DCS عند امتلاء الذاكرة. أعد الإدارة التلقائية.
+
+Ouvrir les réglages
+فتح الإعدادات
+
+Fichier d'échange de {0} Go
+ملف ترحيل الصفحات بحجم ‎{0} GB‎
+
+Avec moins de 64 Go de mémoire vive, le guide de dépannage du forum DCS conseille 32 Go sur le disque le plus rapide.
+عند وجود أقل من ‎64 GB‎ من الذاكرة، ينصح دليل حل المشكلات في منتدى DCS بحجم ‎32 GB‎ على أسرع قرص.
+
+DCS est installé sur un disque dur mécanique
+لعبة DCS مثبتة على قرص صلب ميكانيكي
+
+Déplacez le jeu sur un SSD : les textures et le terrain sont chargés en plein vol.
+انقل اللعبة إلى قرص SSD: تُحمَّل الخامات والتضاريس أثناء الطيران.
+
+Il reste {0} Go sur le disque de DCS
+بقي ‎{0} GB‎ على قرص DCS
+
+Gardez au moins 30 Go libres.
+اترك ‎30 GB‎ فارغة على الأقل.
+
+Ouvrir le stockage
+فتح إعدادات التخزين
+
+DCS.exe est lancé en administrateur
+يعمل DCS.exe بصلاحيات المسؤول
+
+Décochez cette case dans Propriétés > Compatibilité de DCS.exe.
+ألغِ تحديد هذا الخيار في خصائص > التوافق لملف DCS.exe.
+
+Optimisations plein écran désactivées pour DCS
+تحسينات ملء الشاشة معطّلة للعبة DCS
+
+Cache de shaders antérieur à la dernière mise à jour de DCS
+ذاكرة التظليل المؤقتة أقدم من آخر تحديث للعبة DCS
+
+{0} Mo. Le vider peut supprimer des saccades. Le premier chargement suivant sera plus long.
+‎{0} MB‎. قد يزيل إفراغها التقطّع. سيستغرق التحميل التالي وقتاً أطول.
+
+Scripts d'export de mitrailleur (OH-6 ou UH-60) présents
+توجد نصوص تصدير خاصة بالرامي (OH-6 أو UH-60)
+
+Le guide de dépannage du forum DCS conseille de les retirer si vous n'utilisez pas ces mods.
+ينصح دليل حل المشكلات في منتدى DCS بإزالتها إذا كنت لا تستخدم هذه التعديلات.
+
+autoexec.cfg remplace des options graphiques
+يستبدل autoexec.cfg بعض خيارات الرسومات
+
+{0}. Ces valeurs passent avant le menu de DCS et avant Loucetios.
+{0}. لهذه القيم أولوية على قائمة DCS وعلى Loucetios.
+
+{0} scripts d'export actifs
+عدد نصوص التصدير النشطة: {0}
+
+{0}. Ils ralentissent DCS pendant le vol, surtout en multijoueur. Dans chaque logiciel concerné, coupez l'export DCS que vous n'utilisez pas, puis comparez.
+{0}. تبطئ هذه النصوص DCS أثناء الطيران، خاصةً في اللعب الجماعي. أوقف في كل برنامج تصدير DCS الذي لا تستخدمه، ثم قارن.
+
+Scripts d'export actifs : {0}
+نصوص التصدير النشطة: {0}
+
+Ils ralentissent DCS pendant le vol. En cas de saccades, testez sans.
+تبطئ DCS أثناء الطيران. عند حدوث تقطّع، جرّب من دونها.
+
+Pilote graphique du {0}
+تاريخ برنامج تشغيل الرسومات: {0}
+
+Il a plus de neuf mois. Installez la dernière version depuis le site du fabricant.
+مضى عليه أكثر من تسعة أشهر. ثبّت أحدث إصدار من موقع الشركة المصنّعة.
+
+Génération d'images possible avec {0}
+يمكن توليد الإطارات باستخدام {0}
+
+Le pilote ajoute des images intermédiaires : l'image paraît plus fluide, mais DCS ne calcule pas plus vite et la latence augmente. À essayer au-dessus de 50 images/s. Des défauts autour du cockpit sont possibles.
+يضيف برنامج التشغيل إطارات بينية: تبدو الصورة أكثر سلاسة، لكن DCS لا تعمل أسرع ويزداد التأخير. جرّبه فوق 50 إطاراً في الثانية. قد تظهر عيوب حول قمرة القيادة.
+
+OpenXR actif : {0}
+OpenXR النشط: {0}
+
+Aucune couche OpenXR ajoutée.
+لا توجد طبقة OpenXR مضافة.
+
+Couches ajoutées : {0}. En VR, désactivez celles que vous n'utilisez pas.
+الطبقات المضافة: {0}. في الواقع الافتراضي، عطّل ما لا تستخدمه منها.
+
+Logiciels ouverts : {0}
+البرامج المفتوحة: {0}
+
+En cas de saccades, fermez-les pour comparer.
+عند حدوث تقطّع، أغلقها للمقارنة.
+
+Intégrité de la mémoire Windows activée
+سلامة الذاكرة في Windows مفعّلة
+
+La couper a fait gagner environ 5 % en moyenne et 10 % dans Flight Simulator chez Tom's Hardware, mais réduit la protection contre les logiciels malveillants. Loucetios conseille de la garder. Sans rapport avec la vérification d'intégrité de DCS.
+أدى تعطيلها إلى كسب نحو 5% في المتوسط و10% في Flight Simulator لدى Tom's Hardware، لكنه يقلل الحماية من البرامج الضارة. ينصح Loucetios بإبقائها. ولا علاقة لها بفحص سلامة ملفات DCS.
+
+Rien à signaler
+لا شيء يستدعي الانتباه
+
+Aucun problème connu détecté sur ce PC.
+لم تُكتشف أي مشكلة معروفة في هذا الحاسوب.
+
+Écriture refusée : fichier non autorisé.
+رُفضت الكتابة: ملف غير مسموح به.
+
+Aucun réglage sélectionné.
+لم يتم اختيار أي إعداد.
+
+« {0} » a changé depuis l'analyse. Relancez l'analyse.
+تغيّر «{0}» منذ الفحص. أعد الفحص.
+
+Aucune modification à annuler.
+لا توجد تغييرات للتراجع عنها.
+
+Contrôle du fichier échoué. Rien n'a été modifié.
+فشل التحقق من الملف. لم يتغير شيء.
+
+Réglage inconnu : {0}
+إعداد غير معروف: {0}
+
+Le pilote graphique a cessé de répondre
+توقف برنامج تشغيل الرسومات عن الاستجابة
+
+Retirez l'overclocking de la carte graphique et réinstallez son pilote.
+ألغِ كسر سرعة بطاقة الرسومات وأعد تثبيت برنامج تشغيلها.
+
+Mémoire insuffisante signalée par DCS
+أبلغت DCS عن نقص في الذاكرة
+
+Laissez le fichier d'échange en gestion automatique et baissez les textures.
+اترك ملف ترحيل الصفحات على الإدارة التلقائية وخفّض الخامات.
+
+Plantage lors de la dernière session ({0})
+تعطّل في الجلسة الأخيرة ({0})
+
+Lancez la réparation de DCS. Si le plantage revient, essayez sans mods.
+شغّل إصلاح DCS. إذا تكرر التعطل، فجرّب من دون تعديلات.
+
+La dernière session ne s'est pas fermée normalement
+لم تُغلق الجلسة الأخيرة بشكل طبيعي
+
+DCS est encore ouvert, ou il s'est arrêté sans écrire la fin de son journal.
+ما زالت DCS مفتوحة، أو توقفت قبل كتابة نهاية سجلها.
+
+Erreurs du script {0} : {1}
+أخطاء النص {0}: {1}
+
+Mettez à jour le logiciel qui l'a installé, ou désinstallez-le si vous ne l'utilisez plus.
+حدّث البرنامج الذي ثبّته، أو أزله إذا لم تعد تستخدمه.
+
+Erreurs dans le journal : {0}
+عدد الأخطاء في السجل: {0}
+
+Origines principales : {0}. DCS en écrit aussi sans conséquence visible.
+المصادر الرئيسية: {0}. تكتب DCS أيضاً أخطاء ليس لها أثر ظاهر.
+
+Fichiers ajoutés dans l'installation de DCS
+ملفات مضافة إلى مجلد تثبيت DCS
+
+{0}. Ils peuvent faire échouer la vérification d'intégrité ou coûter des images par seconde. La réparation de DCS les signale.
+{0}. قد تؤدي إلى فشل فحص السلامة أو خفض عدد الإطارات. يكشفها إصلاح DCS.
+
+Appareils ajoutés
+الطائرات المضافة
+
+Mods techniques
+التعديلات التقنية
+
+Services
+الخدمات
+
+{0}. Installés dans Saved Games. Un serveur peut refuser un joueur qui a des mods.
+{0}. مثبتة في Saved Games. قد يرفض الخادم لاعباً لديه تعديلات.
+
+Anciens journaux et rapports de plantage
+السجلات وتقارير الأعطال القديمة
+
+Plus de 7 jours, dans Logs
+أقدم من 7 أيام، في Logs
+
+Replays multijoueur automatiques
+تسجيلات اللعب الجماعي التلقائية
+
+Plus de 30 jours, dans Tracks\Multiplayer
+أقدم من 30 يوماً، في Tracks\Multiplayer
+
+Anciennes mesures de Loucetios
+قياسات Loucetios القديمة
+
+Plus de 90 jours, dans Logs
+أقدم من 90 يوماً، في Logs
+
+Ce fichier n'est pas une sauvegarde de Loucetios.
+هذا الملف ليس نسخة احتياطية من Loucetios.
+
+DCS est passé de la version {0} à {1}
+انتقلت DCS من الإصدار {0} إلى {1}
+
+Vos options graphiques n'ont pas changé.
+لم تتغير خيارات الرسومات لديك.
+
+ et {0} autres
+ و{0} غيرها
+
+Options différentes depuis la dernière analyse : {0}{1}.
+الخيارات المختلفة منذ آخر فحص: {0}{1}.
+
+ Préréglages officiels de DCS : 
+ إعدادات DCS الرسمية: 
+
+Environ 15 % du temps de rendu sur un banc d'essai public.{0}désactivé en Bas et Moyen.
+نحو 15% من وقت العرض في اختبار منشور.{0}معطّل في المنخفض والمتوسط.
+
+Environ 10 % du temps de rendu sur un banc d'essai public.
+نحو 10% من وقت العرض في اختبار منشور.
+
+Environ 8 % du temps de rendu sur un banc d'essai public.
+نحو 8% من وقت العرض في اختبار منشور.
+
+Charge la carte graphique et crée des artefacts.{0}désactivé en Bas, Moyen et VR.
+يحمّل بطاقة الرسومات ويسبب تشوهات في الصورة.{0}معطّل في المنخفض والمتوسط والواقع الافتراضي.
+
+Charge la carte graphique et le processeur. La résolution des ombres double à chaque cran (1024, 2048, 4096, 8192).
+يحمّل بطاقة الرسومات والمعالج. تتضاعف دقة الظلال مع كل درجة (1024 ثم 2048 ثم 4096 ثم 8192).
+
+Gain visuel faible selon les retours de joueurs.
+تحسّن بصري بسيط حسب آراء اللاعبين.
+
+DCS le désactive lui-même quand les ombres sont plates ou coupées.
+تعطّله DCS تلقائياً عندما تكون الظلال مسطحة أو معطّلة.
+
+Gain visuel faible.{0}désactivé en Bas, Moyen et VR.
+تحسّن بصري بسيط.{0}معطّل في المنخفض والمتوسط والواقع الافتراضي.
+
+Effet de lumière calculé par la carte graphique.{0}désactivé en Bas.
+تأثير ضوئي تحسبه بطاقة الرسومات.{0}معطّل في المنخفض.
+
+Éclairage indirect du cockpit.{0}désactivé en Bas, Moyen et VR.
+إضاءة غير مباشرة لقمرة القيادة.{0}معطّل في المنخفض والمتوسط والواقع الافتراضي.
+
+Effet derrière les réacteurs, visible surtout en vue externe.
+تأثير خلف المحركات، يظهر غالباً في المنظر الخارجي.
+
+Coûte du rendu et réduit la netteté. Désactivé dans tous les préréglages de DCS.
+يستهلك وقت العرض ويقلل الوضوح. معطّل في كل إعدادات DCS الجاهزة.
+
+Coûte du rendu et floute l'image. Désactivé dans tous les préréglages de DCS.
+يستهلك وقت العرض ويشوّش الصورة. معطّل في كل إعدادات DCS الجاهزة.
+
+Désactivé dans tous les préréglages de DCS.
+معطّل في كل إعدادات DCS الجاهزة.
+
+Chaque véhicule est simulé par le processeur.
+يحاكي المعالج كل مركبة.
+
+Moins d'arbres à afficher au loin. DCS utilise 0,7 en préréglage Moyen.
+أشجار بعيدة أقل للعرض. تستخدم DCS القيمة 0.7 في الإعداد المتوسط.
+
+L'herbe n'est visible qu'au ras du sol.
+لا يظهر العشب إلا قرب سطح الأرض.
+
+Peu visible en vol. DCS utilise 1 en préréglage Bas.
+لا يكاد يُرى أثناء الطيران. تستخدم DCS القيمة 1 في الإعداد المنخفض.
+
+Les rétroviseurs redessinent la scène une seconde fois.
+ترسم المرايا المشهد مرة ثانية.
+
+Les écrans du cockpit ne sont plus redessinés à chaque image. Ils peuvent paraître moins fluides.
+لا تُرسم شاشات القمرة مع كل إطار. قد تبدو أقل سلاسة.
+
+Réduit la définition des écrans du cockpit.
+يخفض دقة شاشات القمرة.
+
+Coût très faible sur une carte récente : inutile de s'en priver.
+تكلفته منخفضة جداً على بطاقة حديثة: لا داعي للاستغناء عنه.
+
+La synchro verticale peut diviser la cadence par deux dès que l'écran n'est plus suivi. Des déchirures d'image sont possibles sans écran FreeSync ou G-Sync.
+قد تخفض المزامنة العمودية عدد الإطارات إلى النصف عندما لا يواكب الحاسوب الشاشة. قد يحدث تمزق في الصورة من دون شاشة FreeSync أو G-Sync.
+
+La limite actuelle ({0}) est inférieure à ce que l'affichage peut montrer.
+الحد الحالي ({0}) أقل مما تستطيع الشاشة عرضه.
+
+Le coût augmente avec le carré de la valeur : {0} = {1} fois plus de pixels.
+تزداد التكلفة مع مربع القيمة: {0} = عدد البكسلات مضروباً في {1}.
+
+Effet lumineux facultatif.
+تأثير توهج اختياري.
+
+Ne calcule pas les pixels que les lentilles cachent.
+لا يحسب البكسلات التي تحجبها العدسات.
+
+Net au centre, allégé sur les bords. Le casque ou son logiciel OpenXR doit le prendre en charge. Aide la carte graphique, mais charge plus le processeur.
+واضح في الوسط ومخفف عند الأطراف. يجب أن تدعمه الخوذة أو برنامج OpenXR الخاص بها. يساعد بطاقة الرسومات لكنه يزيد الحمل على المعالج.
+
+Mode le moins coûteux selon l'éditeur. Les trajectoires sont un peu moins précises. Pour un gain maximal, coupez l'enregistrement dans les options Tacview.
+الوضع الأقل تكلفة حسب الشركة المطوّرة. المسارات أقل دقة قليلاً. لأقصى كسب، أوقف التسجيل في خيارات Tacview.
+
+Expérimental : moins d'objets lointains à traiter. Des joueurs signalent moins de saccades, sans mesure publiée. Peut réduire la portée des nacelles de visée.
+تجريبي: عدد أقل من الأجسام البعيدة للمعالجة. يذكر لاعبون تقطّعاً أقل، من دون قياس منشور. قد يقلل مدى حاضن التهديف.
+
+Moins d'écritures disque en vol. Gain faible selon Eagle Dynamics. Vous n'aurez plus de replays exploitables.
+كتابة أقل على القرص أثناء الطيران. الكسب بسيط حسب Eagle Dynamics. لن تكون لديك تسجيلات صالحة للاستخدام.
+
+très juste
+بالكاد كافية
+
+juste
+محدودة
+
+suffisante
+كافية
+
+confortable
+مريحة
+
+limité
+محدود
+
+moyen
+متوسط
+
+rapide
+سريع
+
+très rapide
+سريع جداً
+
+Objectif visé : {0} images/s. Carte graphique {1} pour cette définition, processeur {2} pour DCS.
+الهدف: {0} إطاراً في الثانية. بطاقة الرسومات {1} لهذه الدقة، والمعالج {2} للعبة DCS.
+
+ Carte graphique non répertoriée : estimation d'après sa mémoire.
+ بطاقة الرسومات غير مدرجة: تقدير حسب ذاكرتها.
+
+ Processeur non répertorié : niveau moyen supposé.
+ المعالج غير مدرج: افتُرض مستوى متوسط.
+
+Le jeu est calculé en définition réduite puis agrandi. Gain net si la carte graphique est la limite, nul si c'est le processeur.
+تُحسب اللعبة بدقة أقل ثم تُكبَّر. الكسب واضح إذا كانت بطاقة الرسومات هي الحد، ومعدوم إذا كان المعالج هو الحد.
+
+DCS associe toujours cet anti-aliasing à ce type de mise à l'échelle.
+تربط DCS دائماً تنعيم الحواف هذا بهذا النوع من رفع الدقة.
+
+Le MSAA est l'anti-aliasing le plus coûteux de DCS.
+MSAA هو تنعيم الحواف الأعلى تكلفة في DCS.
+
+{0} En dessous de 0,6, les écrans du cockpit deviennent difficiles à lire.
+{0} تحت 0.6 تصبح شاشات القمرة صعبة القراءة.
+
+Gain important signalé au-dessus des villes et des forêts. DCS utilise « Plates » en préréglages Bas, Moyen et VR.
+ذُكر كسب كبير فوق المدن والغابات. تستخدم DCS «مسطحة» في إعدادات المنخفض والمتوسط والواقع الافتراضي.
+
+Réglage qui pèse le plus sur le processeur. Bâtiments affichés jusqu'à 10 km (Basse), 15 (Moyenne), 20 (Haute), 25 (Ultra) ou 30 (Extrême).
+أكثر إعداد يثقل على المعالج. تظهر المباني حتى 10 كم (منخفضة) أو 15 (متوسطة) أو 20 (عالية) أو 25 (فائقة) أو 30 (قصوى).
+
+{0} Go de mémoire vidéo. Quand elle déborde, DCS saccade.
+ذاكرة فيديو بسعة ‎{0} GB‎. عندما تفيض، تتقطّع DCS.
+
+Adapté à {0} Go de mémoire vive, à raison de 2 km par Go.
+ملائم لذاكرة بسعة ‎{0} GB‎، بمعدل 2 كم لكل GB.
+
+Composant limitant inconnu : Loucetios doit rester ouvert pendant le vol pour surveiller le PC.
+المكوّن المحدِّد غير معروف: يجب أن يبقى Loucetios مفتوحاً أثناء الرحلة لمراقبة الحاسوب.
+
+Carte graphique occupée à {0} %.
+انشغال بطاقة الرسومات: {0}%.
+
+La mémoire vive est presque pleine. {0}
+ذاكرة الوصول العشوائي شبه ممتلئة. {0}
+
+Fermez des logiciels. Si cela se répète, passez à 32 ou 64 Go de mémoire vive.
+أغلق بعض البرامج. إذا تكرر ذلك، فانتقل إلى 32 أو ‎64 GB‎ من الذاكرة.
+
+La mémoire vidéo est pleine à {0} %. {1}
+ذاكرة الفيديو ممتلئة بنسبة {0}%. {1}
+
+Baissez les textures. Pour un achat, visez une carte avec plus de mémoire vidéo.
+خفّض الخامات. عند الشراء، اختر بطاقة بذاكرة فيديو أكبر.
+
+La limite de {0} images/s est atteinte. {1}
+تم بلوغ الحد {0} إطاراً في الثانية. {1}
+
+Ce PC a de la marge : montez la qualité ou relevez la limite.
+لدى هذا الحاسوب هامش: ارفع الجودة أو الحد.
+
+La carte graphique limite. {0}
+بطاقة الرسومات هي الحد. {0}
+
+Baissez l'échelle de rendu, les nuages, l'occlusion ambiante ou les ombres. Pour un achat, la carte graphique passe en premier.
+خفّض مقياس العرض أو السحب أو الإطباق المحيطي أو الظلال. عند الشراء، ابدأ ببطاقة الرسومات.
+
+Le processeur ou les scripts limitent. {0}
+المعالج أو النصوص هي الحد. {0}
+
+Baissez la distance de visibilité, le trafic civil et les scripts d'export. Pour un achat, le processeur passe en premier ; une nouvelle carte graphique n'apporterait presque rien.
+خفّض مدى الرؤية والحركة المدنية ونصوص التصدير. عند الشراء، ابدأ بالمعالج؛ فبطاقة رسومات جديدة لن تضيف شيئاً تقريباً.
+
+Processeur et carte graphique sont proches de l'équilibre. {0}
+المعالج وبطاقة الرسومات قريبان من التوازن. {0}
+
+Aucun composant ne limite nettement.
+لا يوجد مكوّن يحدّ الأداء بوضوح.
+
+Recherche guidée.
+بحث موجّه.
+
+Activé
+مفعّل
+
+Désactivé
+معطّل
+
+{0} km
+{0} كم
+
+Option absente : {0}
+خيار مفقود: {0}
+
+Valeur Lua refusée : {0}
+قيمة Lua مرفوضة: {0}
+
+« options » attendu
+المتوقع «options»
+
+contenu inattendu après la table
+محتوى غير متوقع بعد الجدول
+
+table non fermée
+الجدول غير مغلق
+
+« , » ou « } » attendu
+المتوقع «,» أو «}»
+
+valeur attendue
+قيمة متوقعة
+
+chaîne non fermée
+السلسلة غير مغلقة
+
+« {0} » attendu
+المتوقع «{0}»
+
+commentaire non fermé
+التعليق غير مغلق
+
+options.lua, ligne {0} : {1}
+options.lua، السطر {0}: {1}
+
+Donnez un nom au preset.
+أعطِ الإعداد الجاهز اسماً.
+
+Aucune option à enregistrer.
+لا توجد خيارات للحفظ.
+
+Un preset porte déjà ce nom.
+يوجد إعداد جاهز بهذا الاسم.
+
+Ce fichier n'est pas un preset de Loucetios.
+هذا الملف ليس إعداداً جاهزاً من Loucetios.
+
+Ce code n'est pas un preset de Loucetios.
+هذا الرمز ليس إعداداً جاهزاً من Loucetios.
+
+Ce code est trop grand.
+هذا الرمز كبير جداً.
+
+Ce code est incomplet ou abîmé.
+هذا الرمز ناقص أو تالف.
+
+Preset « {0} ».
+الإعداد الجاهز «{0}».
+
+Sans nom
+بلا اسم
+
+Nom de script non reconnu.
+اسم النص غير معروف.
+
+Aucun script d'export à gérer.
+لا يوجد نص تصدير لإدارته.
+
+Loucetios - rapport du {0}
+Loucetios - تقرير {0}
+
+de type inconnu
+من نوع غير معروف
+
+DCS {0} ({1}), disque {2}, {3} mods dans Saved Games
+DCS {0} ({1})، القرص {2}، عدد التعديلات في Saved Games: {3}
+
+écran
+شاشة
+
+Profil {0} ({1})
+الملف {0} ({1})
+
+  Aucun changement proposé.
+  لا يوجد تغيير مقترح.
+
+Constats
+النتائج
+
+Éléments non détectés
+عناصر لم تُكتشف
+
+non détecté
+لم يُكتشف
+
+{0} ({1} cœurs, {2} threads)
+{0} (الأنوية: {1}، الخيوط: {2})
+
+Processeur : {0}
+المعالج: {0}
+
+, {0} Go
+، ‎{0} GB‎
+
+Carte graphique : {0}
+بطاقة الرسومات: {0}
+
+ du {0}
+ بتاريخ {0}
+
+Pilote : {0}
+برنامج التشغيل: {0}
+
+ à {0} MT/s
+ بسرعة ‎{0} MT/s‎
+
+{0} Go {1}{2}
+‎{0} GB‎ {1}{2}
+
+Mémoire vive : {0}
+ذاكرة الوصول العشوائي: {0}
+
+{0} x {1} à {2} Hz
+{0} x {1} بمعدل {2} هرتز
+
+Écran : {0}
+الشاشة: {0}
+
+Windows : {0}
+Windows: {0}
+
+Performances
+الأداء
+
+Équilibré
+متوازن
+
+Qualité
+الجودة
+
+Fort
+قوي
+
+Moyen
+متوسط
+
+Faible
+ضعيف
+
+Écriture refusée : ce chemin appartient à l'installation de DCS.
+رُفضت الكتابة: هذا المسار تابع لمجلد تثبيت DCS.
+
+Écriture refusée : « {0} » est un lien vers un autre dossier.
+رُفضت الكتابة: «{0}» رابط إلى مجلد آخر.
+
+Processeur
+المعالج
+
+Carte graphique
+بطاقة الرسومات
+
+Mémoire vive
+الذاكرة
+
+Écran
+الشاشة
+
+Dossier DCS
+مجلد DCS
+
+Le plus d'images par seconde. Les effets coûteux sont réduits.
+أعلى عدد إطارات. تُخفَّض التأثيرات المكلفة.
+
+Un jeu fluide qui garde une belle image.
+لعبة سلسة مع صورة جميلة.
+
+La plus belle image que votre PC peut suivre.
+أفضل صورة يتحملها حاسوبك.
+
+Sur écran
+على الشاشة
+
+En VR
+واقع افتراضي
+
+Accueil
+الرئيسية
+
+Réglages DCS
+إعدادات DCS
+
+Mesures
+القياسات
+
+Mode vol
+وضع الطيران
+
+Mes presets
+إعداداتي الجاهزة
+
+Scripts et mods
+النصوص والتعديلات
+
+PC et Windows
+الحاسوب وWindows
+
+Entretien
+الصيانة
+
+Optimiser DCS
+تحسين DCS
+
+Annuler la dernière application
+التراجع عن آخر تغيير
+
+Vider le cache de shaders
+إفراغ ذاكرة التظليل المؤقتة
+
+Exporter le rapport
+تصدير التقرير
+
+Relancer l'analyse
+إعادة الفحص
+
+Tout cocher
+تحديد الكل
+
+Tout décocher
+إلغاء تحديد الكل
+
+Voir le détail
+عرض التفاصيل
+
+Voir les conseils pour le PC
+عرض نصائح الحاسوب
+
+Enregistrer mes réglages actuels
+حفظ إعداداتي الحالية
+
+Enregistrer la proposition cochée
+حفظ الاقتراح المحدد
+
+Appliquer ce preset
+تطبيق هذا الإعداد
+
+Renommer
+إعادة تسمية
+
+Supprimer
+حذف
+
+Importer
+استيراد
+
+Partager
+مشاركة
+
+Votre PC
+حاسوبك
+
+Que voulez-vous privilégier ?
+ما الأهم بالنسبة إليك؟
+
+Comment jouez-vous ?
+كيف تلعب؟
+
+Décochez ce que vous voulez garder tel quel. Le profil se choisit sur l'accueil.
+ألغِ تحديد ما تريد إبقاءه كما هو. يُختار الملف من الصفحة الرئيسية.
+
+Un preset garde toutes vos options graphiques sous un nom. Créez-en autant que vous voulez.
+يحفظ الإعداد الجاهز كل خيارات الرسومات باسم واحد. أنشئ ما تشاء منها.
+
+Version {0}
+الإصدار {0}
+
+Réglage
+الإعداد
+
+Actuel
+الحالي
+
+Proposé
+المقترح
+
+Impact
+الأثر
+
+Pourquoi
+السبب
+
+Priorité
+الأولوية
+
+Constat
+النتيجة
+
+Que faire
+ما العمل
+
+Nom
+الاسم
+
+Enregistré le
+تاريخ الحفظ
+
+Par rapport à vos réglages actuels
+مقارنة بإعداداتك الحالية
+
+Lecture seule : rien n'est modifié pendant l'analyse.
+قراءة فقط: لا يتغير شيء أثناء الفحص.
+
+Analyse en cours...
+جارٍ الفحص...
+
+L'analyse a échoué
+فشل الفحص
+
+Non détecté
+لم يُكتشف
+
+Limité pour DCS
+محدود للعبة DCS
+
+Moyen pour DCS
+متوسط للعبة DCS
+
+Rapide pour DCS
+سريع للعبة DCS
+
+Très rapide pour DCS
+سريع جداً للعبة DCS
+
+Très juste
+بالكاد كافية
+
+Juste
+محدودة
+
+Suffisante
+كافية
+
+Confortable
+مريحة
+
+{0} Go {1}
+‎{0} GB‎ {1}
+
+Juste : 32 Go conseillés
+محدودة: يُنصح بسعة ‎32 GB‎
+
+, objectif {0}
+، الهدف {0} إطاراً/ث
+
+DCS World n'a pas été trouvé
+لم يتم العثور على DCS World
+
+Lancez le jeu une fois, fermez-le, puis cliquez sur « Relancer l'analyse ».
+شغّل اللعبة مرة واحدة ثم أغلقها، ثم انقر «إعادة الفحص».
+
+Vos réglages correspondent déjà à ce profil
+إعداداتك مطابقة لهذا الملف
+
+1 réglage conseillé
+إعداد واحد موصى به
+
+{0} réglages conseillés
+الإعدادات الموصى بها: {0}
+
+, dont {0} à fort impact
+، منها {0} بأثر قوي
+
+DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».
+DCS {0}. لا يتغير شيء حتى تنقر «تحسين DCS».
+
+Lecture des réglages DCS impossible
+تعذرت قراءة إعدادات DCS
+
+Correct
+سليم
+
+À savoir
+للعلم
+
+Conseillé
+موصى به
+
+Important
+مهم
+
+Réglages DCS ({0})
+إعدادات DCS ({0})
+
+PC et Windows ({0})
+الحاسوب وWindows ({0})
+
+Rien d'urgent sur ce PC.
+لا شيء عاجل في هذا الحاسوب.
+
+1 point à revoir. Rien ne change sans votre accord.
+نقطة واحدة للمراجعة. لا يتغير شيء من دون موافقتك.
+
+{0} points à revoir. Rien ne change sans votre accord.
+نقاط للمراجعة: {0}. لا يتغير شيء من دون موافقتك.
+
+  Non détecté : {0}.
+  لم يُكتشف: {0}.
+
+Optimiser DCS (1 réglage)
+تحسين DCS (إعداد واحد)
+
+Optimiser DCS ({0} réglages)
+تحسين DCS (الإعدادات: {0})
+
+Fermez DCS et son lanceur, puis recommencez.
+أغلق DCS ومشغّلها، ثم أعد المحاولة.
+
+{0} réglage(s) appliqué(s). Lancez DCS pour voir le résultat. Vous pouvez tout annuler ici.
+الإعدادات المطبقة: {0}. شغّل DCS لرؤية النتيجة. يمكنك التراجع عن كل شيء هنا.
+
+ {0} modifié(s) depuis dans DCS, laissé(s) tel(s) quel(s).
+ إعدادات تغيّرت لاحقاً في DCS وتُركت كما هي: {0}.
+
+{0} réglage(s) rétabli(s).{1}
+الإعدادات المستعادة: {0}.{1}
+
+Identique
+مطابق
+
+1 réglage différent
+إعداد واحد مختلف
+
+{0} réglages différents
+الإعدادات المختلفة: {0}
+
+Mes presets ({0})
+إعداداتي الجاهزة ({0})
+
+Nom du preset
+اسم الإعداد الجاهز
+
+Le preset « {0} » existe déjà. Le remplacer ?
+الإعداد الجاهز «{0}» موجود بالفعل. هل تريد استبداله؟
+
+Preset « {0} » enregistré.
+حُفظ الإعداد الجاهز «{0}».
+
+Vos réglages sont déjà ceux de « {0} ».
+إعداداتك مطابقة بالفعل لإعداد «{0}».
+
+Preset « {0} » appliqué : {1} réglage(s) modifié(s). L'ancien fichier est sauvegardé.
+طُبّق الإعداد الجاهز «{0}». الإعدادات المتغيرة: {1}. حُفظت نسخة من الملف القديم.
+
+Nouveau nom
+الاسم الجديد
+
+Preset renommé.
+أُعيدت تسمية الإعداد الجاهز.
+
+Supprimer le preset « {0} » ?
+هل تريد حذف الإعداد الجاهز «{0}»؟
+
+Preset supprimé. Vos réglages DCS n'ont pas changé.
+حُذف الإعداد الجاهز. لم تتغير إعدادات DCS لديك.
+
+Preset Loucetios|*{0}
+إعداد Loucetios جاهز|*{0}
+
+Preset importé, sans sa définition d'écran. Rien n'est encore appliqué.
+استُورد الإعداد الجاهز من دون دقة شاشته. لم يُطبَّق شيء بعد.
+
+Preset enregistré dans un fichier à partager.
+حُفظ الإعداد الجاهز في ملف للمشاركة.
+
+Enregistrer
+حفظ
+
+Vider le cache de shaders de DCS ({0} Mo) ?\n\nDCS le recrée tout seul. Le prochain chargement sera plus long.
+هل تريد إفراغ ذاكرة التظليل المؤقتة في DCS (‎{0} MB‎)؟\n\nتعيد DCS إنشاءها تلقائياً. سيستغرق التحميل التالي وقتاً أطول.
+
+{0} fichiers de cache supprimés.
+ملفات الذاكرة المؤقتة المحذوفة: {0}.
+
+Fichier texte|*.txt
+ملف نصي|*.txt
+
+Rapport enregistré. Il ne contient ni votre nom, ni vos dossiers.
+حُفظ التقرير. لا يحتوي على اسمك ولا على مجلداتك.
+
+Passer Windows en « Meilleures performances » pendant le vol
+ضبط Windows على «أفضل أداء» أثناء الرحلة
+
+Donner la priorité à DCS sur les autres logiciels
+إعطاء DCS الأولوية على البرامج الأخرى
+
+Activer la mesure
+تفعيل القياس
+
+Actualiser
+تحديث
+
+Commencer la recherche guidée
+بدء البحث الموجّه
+
+Arrêter la recherche
+إيقاف البحث
+
+Mettre en pause
+إيقاف مؤقت
+
+Mesurer le coût des scripts
+قياس تكلفة النصوص
+
+Lancer DCS
+تشغيل DCS
+
+Actualiser la liste
+تحديث القائمة
+
+Régler Windows pour le jeu
+ضبط Windows للعب
+
+Annuler les réglages Windows
+التراجع عن إعدادات Windows
+
+Créer les presets par situation
+إنشاء إعدادات جاهزة حسب الحالة
+
+Copier le code
+نسخ الرمز
+
+Importer un code
+استيراد رمز
+
+Envoyer à la Corbeille
+نقل إلى سلة المحذوفات
+
+Sauvegarder commandes et réglages
+نسخ احتياطي للأوامر والإعدادات
+
+Restaurer une sauvegarde
+استعادة نسخة احتياطية
+
+Réparer DCS
+إصلاح DCS
+
+Automatique
+تلقائي
+
+{0} images/s
+{0} إطاراً/ث
+
+Objectif
+الهدف
+
+Vol
+الرحلة
+
+Durée
+المدة
+
+Images/s
+إطار/ث
+
+1 % bas
+أدنى 1%
+
+Saccades/min
+تقطّع/دقيقة
+
+Écart avec le vol d'avant
+الفرق عن الرحلة السابقة
+
+Script
+النص
+
+Par seconde
+في الثانية
+
+Pire appel
+أبطأ استدعاء
+
+Script d'export
+نص التصدير
+
+État
+الحالة
+
+Coût au dernier vol mesuré
+التكلفة في آخر رحلة مقيسة
+
+Logiciels ouverts à fermer pendant le vol
+البرامج المفتوحة التي ستُغلق أثناء الرحلة
+
+Fichiers
+الملفات
+
+Lesquels
+أيّها
+
+Taille
+الحجم
+
+Loucetios demande aux logiciels cochés de se fermer, lance DCS, puis remet tout en place quand vous quittez le jeu. Enregistrez votre travail avant.
+يطلب Loucetios من البرامج المحددة أن تُغلق، ثم يشغّل DCS، ثم يعيد كل شيء كما كان عند خروجك من اللعبة. احفظ عملك أولاً.
+
+Un script en pause n'est plus chargé par DCS. Le logiciel concerné ne reçoit alors plus les données du vol.
+لا تحمّل DCS النص الموقوف مؤقتاً، فلا يتلقى البرنامج المرتبط به بيانات الرحلة.
+
+Mods et journal de DCS
+تعديلات DCS وسجلها
+
+Rien n'est effacé définitivement : les fichiers cochés partent à la Corbeille.
+لا يُحذف شيء نهائياً: تنتقل الملفات المحددة إلى سلة المحذوفات.
+
+Commandes, réglages et réparation
+الأوامر والإعدادات والإصلاح
+
+La sauvegarde garde vos touches, vos vues et vos options, sans vos identifiants DCS.
+تحفظ النسخة الاحتياطية مفاتيحك ومناظرك وخياراتك، من دون بيانات دخول DCS.
+
+DCS tourne encore en mode vol. Si vous fermez Loucetios, vos logiciels et le mode d'alimentation seront remis en place au prochain lancement.
+ما زالت DCS تعمل في وضع الطيران. إذا أغلقت Loucetios، فستُستعاد برامجك ووضع الطاقة عند التشغيل التالي.
+
+Le dernier mode vol avait été interrompu. Vos logiciels et le mode d'alimentation sont remis en place.
+انقطع وضع الطيران الأخير. استُعيدت برامجك ووضع الطاقة.
+
+  Réglages Windows non lus ({0}).
+  تعذرت قراءة إعدادات Windows ({0}).
+
+Trop court (moins de 1 min)
+قصيرة جداً (أقل من دقيقة)
+
+, autre mission
+، مهمة أخرى
+
+, multi
+، جماعي
+
+Mesures ({0})
+القياسات ({0})
+
+Désactiver la mesure
+تعطيل القياس
+
+Aucun vol mesuré
+لا توجد رحلة مقيسة
+
+Activez la mesure, laissez Loucetios ouvert, volez au moins une minute, puis revenez ici.
+فعّل القياس، واترك Loucetios مفتوحاً، وطِر دقيقة على الأقل، ثم عُد إلى هنا.
+
+ Carte graphique : {0} °C au maximum.
+ بطاقة الرسومات: {0} °م كحد أقصى.
+
+{0} ms
+{0} مث
+
+Non mesuré pour ce vol
+لم يُقَس في هذه الرحلة
+
+Surveillance : DCS n'est pas lancé.
+المراقبة: DCS لا تعمل.
+
+ Go
+ GB
+
+En direct : carte graphique {0}, {1}, mémoire vidéo {2}, mémoire vive libre {3}.
+مباشر: بطاقة الرسومات {0}، {1}، ذاكرة الفيديو {2}، الذاكرة الحرة {3}.
+
+non lue
+لم تُقرأ
+
+Actif
+نشط
+
+En pause
+موقوف مؤقتاً
+
+Non mesuré
+لم يُقَس
+
+{0} ms par seconde, pire appel {1} ms
+{0} مث في الثانية، أبطأ استدعاء {1} مث
+
+Arrêter la mesure des scripts
+إيقاف قياس النصوص
+
+Réactiver
+إعادة التفعيل
+
+Aucun
+لا شيء
+
+{0} Mo
+‎{0} MB‎
+
+Mesure activée. Laissez Loucetios ouvert, volez au moins une minute, puis cliquez sur « Actualiser ».
+القياس مفعّل. اترك Loucetios مفتوحاً، وطِر دقيقة على الأقل، ثم انقر «تحديث».
+
+Mesure désactivée. Le script de Loucetios est retiré de DCS.
+القياس معطّل. أُزيل نص Loucetios من DCS.
+
+Mesure des scripts activée. Volez au moins une minute, puis regardez la page « Mesures ».
+قياس النصوص مفعّل. طِر دقيقة على الأقل، ثم انظر صفحة «القياسات».
+
+Mesure des scripts arrêtée.
+توقف قياس النصوص.
+
+{0} est en pause. Vous pouvez le réactiver ici.
+{0} موقوف مؤقتاً. يمكنك إعادة تفعيله هنا.
+
+{0} est réactivé.
+أُعيد تفعيل {0}.
+
+Recherche guidée : il faut d'abord un vol mesuré d'au moins une minute.
+البحث الموجّه: تلزم أولاً رحلة مقيسة مدتها دقيقة على الأقل.
+
+Recherche guidée : un seul réglage change entre deux vols. Il est gardé s'il fait gagner au moins 3 %. Refaites toujours le même vol, sinon la comparaison ne vaut rien.
+البحث الموجّه: يتغير إعداد واحد فقط بين رحلتين. يُحتفظ به إذا حقق كسباً لا يقل عن 3%. كرّر الرحلة نفسها دائماً، وإلا فلا قيمة للمقارنة.
+
+Essayer le réglage suivant
+تجربة الإعداد التالي
+
+Comparer et continuer
+المقارنة والمتابعة
+
+{0} réglage(s) essayé(s) sur {1}, {2} gardé(s). Meilleur vol : {3} images/s. 
+الإعدادات المجرّبة: {0} من {1}، المحتفظ بها: {2}. أفضل رحلة: {3} إطاراً/ث. 
+
+ Refaites le même vol, au moins une minute.
+ كرّر الرحلة نفسها لمدة دقيقة على الأقل.
+
+ Vol mesuré : {0} images/s.
+ الرحلة المقيسة: {0} إطاراً/ث.
+
+Essai en cours : {0}.{1}
+قيد التجربة: {0}.{1}
+
+Recherche terminée.
+انتهى البحث.
+
+{0} gardé. 
+احتُفظ بـ {0}. 
+
+{0} : gain inférieur à 3 %, valeur d'origine remise. 
+{0}: الكسب أقل من 3%، أُعيدت القيمة الأصلية. 
+
+Essai suivant : {0}. Refaites le même vol.
+التجربة التالية: {0}. كرّر الرحلة نفسها.
+
+Recherche arrêtée. Les réglages déjà gardés restent en place.
+توقف البحث. تبقى الإعدادات المحتفظ بها كما هي.
+
+DCS est déjà lancé.
+DCS تعمل بالفعل.
+
+DCS est fermé. Vos logiciels et le mode d'alimentation sont remis en place.
+DCS مغلقة. استُعيدت برامجك ووضع الطاقة.
+
+Appliquer ces réglages Windows à votre compte ?\n\n{0}\n\nVous pourrez les annuler ici.
+هل تريد تطبيق إعدادات Windows هذه على حسابك؟\n\n{0}\n\nيمكنك التراجع عنها هنا.
+
+{0} réglage(s) Windows appliqué(s).
+إعدادات Windows المطبقة: {0}.
+
+{0} réglage(s) Windows remis comme avant.
+إعدادات Windows المستعادة: {0}.
+
+Remplacer les presets {0} ?
+هل تريد استبدال الإعدادات الجاهزة {0}؟
+
+Presets Solo, Multijoueur, VR et Carte lourde créés pour ce PC. Rien n'est encore appliqué.
+أُنشئت الإعدادات الجاهزة لهذا الحاسوب: فردي وجماعي وواقع افتراضي وخريطة ثقيلة. لم يُطبَّق شيء بعد.
+
+Code copié. Collez-le dans une discussion pour partager ce preset.
+نُسخ الرمز. ألصقه في محادثة لمشاركة هذا الإعداد الجاهز.
+
+Coller le code du preset
+ألصق رمز الإعداد الجاهز
+
+Envoyer à la Corbeille {0} fichier(s), {1} Mo ?
+هل تريد نقل الملفات إلى سلة المحذوفات؟ العدد: {0}، الحجم: ‎{1} MB‎
+
+{0} fichier(s) envoyé(s) à la Corbeille.
+الملفات المنقولة إلى سلة المحذوفات: {0}.
+
+{0} fichiers sauvegardés.
+الملفات المحفوظة: {0}.
+
+Remplacer vos commandes et réglages actuels par ceux de cette sauvegarde ?\n\nL'état actuel est d'abord sauvegardé.
+هل تريد استبدال أوامرك وإعداداتك الحالية بما في هذه النسخة؟\n\nتُحفظ الحالة الحالية أولاً.
+
+{0} fichiers restaurés. L'état précédent est gardé dans %LOCALAPPDATA%\Loucetios\commandes.
+الملفات المستعادة: {0}. حُفظت الحالة السابقة في %LOCALAPPDATA%\Loucetios\commandes.
+
+Fermez DCS, puis recommencez.
+أغلق DCS ثم أعد المحاولة.
+
+Lancer la réparation officielle de DCS ?\n\nL'outil d'Eagle Dynamics remet les fichiers d'origine du jeu et peut télécharger des données. Les mods placés dans l'installation peuvent être retirés.
+هل تريد بدء إصلاح DCS الرسمي؟\n\nتعيد أداة Eagle Dynamics ملفات اللعبة الأصلية وقد تنزّل بيانات. قد تُزال التعديلات الموضوعة في مجلد التثبيت.
+
+Réparation lancée. Suivez la fenêtre d'Eagle Dynamics.
+بدأ الإصلاح. تابع نافذة Eagle Dynamics.
+
+Aucune mesure
+لا توجد قياسات
+
+Images par seconde, de {0} à {1}
+الإطارات في الثانية، من {0} إلى {1}
+
+Images par seconde pendant le vol
+الإطارات في الثانية أثناء الرحلة
+
+0 min
+0 د
+
+{0} min
+{0} د
+
+Mise à jour de DCS ({0})
+تحديث DCS ({0})
+
+Échec du scan : {0}
+فشل الفحص: {0}
+
+Fermeture de {0}...
+جارٍ إغلاق {0}...
+
+ Restés ouverts : {0}.
+ ما زالت مفتوحة: {0}.
+
+DCS se lance.{0} Laissez Loucetios ouvert : tout sera remis en place à la fin.
+يتم تشغيل DCS.{0} اترك Loucetios مفتوحاً: سيُستعاد كل شيء في النهاية.
+
+DCS ne s'est pas lancé. Tout a été remis en place.
+لم تعمل DCS. استُعيد كل شيء.
+
+Fichier d'échange
+ملف ترحيل الصفحات
+
+Batterie
+البطارية
+
+Mode d'alimentation
+وضع الطاقة
+
+Intégrité de la mémoire
+سلامة الذاكرة
+
+Logiciels ouverts
+البرامج المفتوحة
+
+Cartes graphiques présentes
+بطاقات الرسومات الموجودة
+
+Resizable BAR
+Resizable BAR
+
+Performances élevées
+أداء عالٍ
+
+Performances optimales
+أداء فائق
+
+Économie d'énergie
+توفير الطاقة
+
+Meilleures performances
+أفضل أداء
+
+Dossier Parties enregistrées
+مجلد الألعاب المحفوظة
+
+Installation DCS {0}
+تثبيت DCS {0}
+
+Registre DCS
+سجل Windows الخاص بلعبة DCS
+
+Bibliothèques Steam
+مكتبات Steam
+
+Journal DCS
+سجل DCS
+
+Version de DCS
+إصدار DCS
+
+Compatibilité de DCS.exe
+توافق DCS.exe
+
+Cache de shaders
+ذاكرة التظليل المؤقتة
+
+Disque de DCS
+قرص DCS
+
+Mode d'alimentation « Meilleures performances »
+وضع الطاقة «أفضل أداء»
+
+Consomme plus et chauffe plus, même hors du jeu.
+يستهلك طاقة أكثر ويسخن أكثر، حتى خارج اللعبة.
+
+Mode Jeu de Windows
+وضع الألعاب في Windows
+
+Windows limite ses tâches de fond pendant le jeu.
+يحدّ Windows من مهام الخلفية أثناء اللعب.
+
+Couper l'enregistrement permanent du jeu
+إيقاف التسجيل الدائم للعبة
+
+La Xbox Game Bar n'enregistre plus en continu en arrière-plan.
+لا تسجّل Xbox Game Bar باستمرار في الخلفية.
+
+Imposer la carte graphique dédiée à DCS
+فرض بطاقة الرسومات المنفصلة للعبة DCS
+
+Utile sur un PC portable à deux cartes graphiques.
+مفيد على حاسوب محمول ببطاقتي رسومات.
+
+Windows n'a pas gardé ce réglage : {0}.
+لم يحتفظ Windows بهذا الإعداد: {0}.
+
+Mise à l'échelle (upscaling)
+رفع الدقة (upscaling)
+
+Anti-aliasing
+تنعيم الحواف
+
+Qualité DLSS
+جودة DLSS
+
+Échelle de rendu FSR/NIS
+مقياس العرض FSR/NIS
+
+Occlusion ambiante (SSAO)
+الإطباق المحيطي (SSAO)
+
+Réflexions écran (SSLR)
+انعكاسات الشاشة (SSLR)
+
+Ombres de contact (SSS)
+ظلال التلامس (SSS)
+
+Nuages
+السحب
+
+Eau
+الماء
+
+Ombres
+الظلال
+
+Ombres des objets du terrain
+ظلال أجسام التضاريس
+
+Ombres secondaires
+الظلال الثانوية
+
+Flou des ombres plates
+تمويه الظلال المسطحة
+
+Distance de visibilité
+مدى الرؤية
+
+Distance des forêts
+مسافة الغابات
+
+Herbe et petits objets
+العشب والأجسام الصغيرة
+
+Fumée des cheminées
+دخان المداخن
+
+Trafic civil
+الحركة المدنية
+
+Flou de chaleur
+تمويه الحرارة
+
+Flou de mouvement
+تمويه الحركة
+
+Profondeur de champ
+عمق الميدان
+
+Effets d'objectif
+تأثيرات العدسة
+
+Lumières volumétriques
+الأضواء الحجمية
+
+Gouttes de pluie
+قطرات المطر
+
+Illumination globale du cockpit
+الإضاءة الشاملة للقمرة
+
+Textures
+الخامات
+
+Textures du terrain
+خامات التضاريس
+
+Rayon de préchargement
+نطاق التحميل المسبق
+
+Filtrage anisotrope
+الترشيح متباين الخواص
+
+Synchro verticale (VSync)
+المزامنة العمودية (VSync)
+
+Limite d'images par seconde
+حد الإطارات في الثانية
+
+Rétroviseurs
+المرايا
+
+Écrans du cockpit à chaque image
+شاشات القمرة مع كل إطار
+
+Résolution des écrans du cockpit
+دقة شاشات القمرة
+
+Tacview : précision d'enregistrement
+Tacview: دقة التسجيل
+
+Hors menu : ne plus enregistrer de replay (.trk)
+خارج القائمة: إيقاف تسجيل الإعادات (.trk)
+
+Hors menu : objets affichés jusqu'à 60 km au lieu de 80
+خارج القائمة: عرض الأجسام حتى 60 كم بدلاً من 80
+
+Densité de pixels VR
+كثافة بكسلات الواقع الافتراضي
+
+Bloom VR
+توهج الواقع الافتراضي
+
+Quad Views (rendu fovéal)
+Quad Views (عرض نقري)
+
+Masque du casque VR
+قناع خوذة الواقع الافتراضي
+
+Performance
+الأداء
+
+Ultra performance
+أداء فائق السرعة
+
+Bas
+منخفض
+
+Haut
+عالٍ
+
+Standard
+قياسي
+
+Ultra
+فائق
+
+Plates
+مسطحة
+
+Par défaut
+افتراضي
+
+Bokeh
+بوكيه
+
+Simple
+بسيط
+
+Saleté
+أوساخ
+
+Reflets
+انعكاسات
+
+Saleté + reflets
+أوساخ + انعكاسات
+
+Basse
+منخفضة
+
+Moyenne
+متوسطة
+
+Haute
+عالية
+
+Extrême
+قصوى
+
+Précis
+دقيق
+
+Rapide
+سريع
+
+Solo
+فردي
+
+Multijoueur
+جماعي
+
+VR
+واقع افتراضي
+
+Carte lourde
+خريطة ثقيلة
+
+Langue
+اللغة

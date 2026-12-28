@@ -10,6 +10,8 @@ Il n'écrit jamais dans le dossier d'installation de DCS, pour rester compatible
 
 *Captures réalisées avec un PC et des vols d'exemple. Les chiffres affichés ne sont pas un gain annoncé.*
 
+*Loucetios is a free Windows program that finds the best DCS World settings for your PC without touching the game installation. It is available in French, English, Simplified Chinese, Hindi, Spanish and Arabic.*
+
 ## Sommaire
 
 - [État du projet](#état-du-projet)
@@ -24,7 +26,7 @@ Il n'écrit jamais dans le dossier d'installation de DCS, pour rester compatible
 
 ## État du projet
 
-La version actuelle est la 0.3.1. Le [changelog](CHANGELOG.md) liste les changements de chaque version.
+La version actuelle est la 0.4. Le [changelog](CHANGELOG.md) liste les changements de chaque version.
 
 Loucetios est encore en test. Le gain réel n'a pas été mesuré sur un ensemble de PC, et le passage de la vérification d'intégrité n'a pas encore été testé sur un serveur qui l'impose. Aucun exécutable n'est publié ici pour l'instant : il faut [compiler le programme](#compiler).
 
@@ -33,6 +35,7 @@ Loucetios est encore en test. Le gain réel n'a pas été mesuré sur un ensembl
 | Système | Windows 10 et 11, 64 bits |
 | DCS World | Version Eagle Dynamics ou Steam |
 | Affichage | Écran ou VR |
+| Langues | Français, anglais, chinois simplifié, hindi, espagnol et arabe |
 | Installation | Aucune, un seul exécutable |
 | Droits administrateur | Jamais demandés |
 
@@ -154,6 +157,7 @@ Ouvrez une [issue](https://github.com/Complexfr/Loucetios/issues). Vous pouvez y
 
 - Sauvegardes : `%LOCALAPPDATA%\Loucetios\sauvegardes`
 - Presets : `%LOCALAPPDATA%\Loucetios\presets`
+- Langue choisie : `%LOCALAPPDATA%\Loucetios\langue.txt`
 - Autres données de Loucetios : `%LOCALAPPDATA%\Loucetios`
 - Rapport sans fenêtre : `Loucetios.exe --rapport rapport.txt`
 
@@ -173,6 +177,15 @@ Tests, avec une copie de vos fichiers DCS :
 
     dotnet run --project tests -- options.lua optionsDb.lua
     lua5.1 tests/sonde.lua
+
+Sans fichier de DCS :
+
+    python3 tests/langues.py
+    dotnet run --project captures -- images
+
+## Traduire
+
+Chaque langue est un fichier du dossier `langues` : une ligne de français, sa traduction en dessous, puis une ligne vide. `tests/langues.py` signale les textes oubliés. Les traductions n'ont pas encore été relues par des joueurs de chaque langue : les corrections sont bienvenues.
 
 ## Licence
 

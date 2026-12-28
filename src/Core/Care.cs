@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -33,12 +34,12 @@ namespace Loucetios.Core
             }
             var list = new List<Finding>();
             Action<Severity, string, string> add = (s, t, d) => list.Add(new Finding { Severity = s, Title = t, Detail = d });
-            if (device) add(Severity.Important, "Le pilote graphique a cessé de répondre", "Retirez l'overclocking de la carte graphique et réinstallez son pilote.");
-            if (memory) add(Severity.Important, "Mémoire insuffisante signalée par DCS", "Laissez le fichier d'échange en gestion automatique et baissez les textures.");
-            if (crash != null) add(Severity.Important, "Plantage lors de la dernière session (" + crash + ")", "Lancez la réparation de DCS. Si le plantage revient, essayez sans mods.");
-            else if (!closed) add(Severity.Info, "La dernière session ne s'est pas fermée normalement", "DCS est encore ouvert, ou il s'est arrêté sans écrire la fin de son journal.");
-            foreach (var s in scripts.OrderByDescending(s => s.Value).Take(5)) add(Severity.Advice, "Erreurs du script " + s.Key + " : " + s.Value, "Mettez à jour le logiciel qui l'a installé, ou désinstallez-le si vous ne l'utilisez plus.");
-            if (modules.Count > 0) add(Severity.Info, modules.Values.Sum() + " erreurs dans le journal", "Origines principales : " + string.Join(", ", modules.OrderByDescending(m => m.Value).Take(5).Select(m => m.Key + " (" + m.Value + ")").ToArray()) + ". DCS en écrit aussi sans conséquence visible.");
+            if (device) add(Severity.Important, T("Le pilote graphique a cessé de répondre"), T("Retirez l'overclocking de la carte graphique et réinstallez son pilote."));
+            if (memory) add(Severity.Important, T("Mémoire insuffisante signalée par DCS"), T("Laissez le fichier d'échange en gestion automatique et baissez les textures."));
+            if (crash != null) add(Severity.Important, T("Plantage lors de la dernière session ({0})", crash), T("Lancez la réparation de DCS. Si le plantage revient, essayez sans mods."));
+            else if (!closed) add(Severity.Info, T("La dernière session ne s'est pas fermée normalement"), T("DCS est encore ouvert, ou il s'est arrêté sans écrire la fin de son journal."));
+            foreach (var s in scripts.OrderByDescending(s => s.Value).Take(5)) add(Severity.Advice, T("Erreurs du script {0} : {1}", s.Key, s.Value), T("Mettez à jour le logiciel qui l'a installé, ou désinstallez-le si vous ne l'utilisez plus."));
+            if (modules.Count > 0) add(Severity.Info, T("Erreurs dans le journal : {0}", modules.Values.Sum()), T("Origines principales : {0}. DCS en écrit aussi sans conséquence visible.", string.Join(", ", modules.OrderByDescending(m => m.Value).Take(5).Select(m => m.Key + " (" + m.Value + ")").ToArray())));
             return list;
         }
 
@@ -61,13 +62,13 @@ namespace Loucetios.Core
                     if (File.Exists(Path.Combine(dcs.InstallDir, f))) added.Add(f);
             }
             if (added.Count > 0)
-                list.Add(new Finding { Severity = Severity.Important, Title = "Fichiers ajoutés dans l'installation de DCS", Detail = string.Join(", ", added.ToArray()) + ". Ils peuvent faire échouer la vérification d'intégrité ou coûter des images par seconde. La réparation de DCS les signale." });
-            foreach (var kind in new[] { new[] { "aircraft", "Appareils ajoutés" }, new[] { "tech", "Mods techniques" }, new[] { "services", "Services" } })
+                list.Add(new Finding { Severity = Severity.Important, Title = T("Fichiers ajoutés dans l'installation de DCS"), Detail = T("{0}. Ils peuvent faire échouer la vérification d'intégrité ou coûter des images par seconde. La réparation de DCS les signale.", string.Join(", ", added.ToArray())) });
+            foreach (var kind in new[] { new[] { "aircraft", T("Appareils ajoutés") }, new[] { "tech", T("Mods techniques") }, new[] { "services", T("Services") } })
             {
                 string dir = Path.Combine(dcs.ConfigDir, "Mods", kind[0]);
                 if (!Directory.Exists(dir)) continue;
                 var names = Directory.GetDirectories(dir).Select(Path.GetFileName).OrderBy(n => n).ToArray();
-                if (names.Length > 0) list.Add(new Finding { Severity = Severity.Info, Title = kind[1] + " : " + names.Length, Detail = string.Join(", ", names) + ". Installés dans Saved Games. Un serveur peut refuser un joueur qui a des mods." });
+                if (names.Length > 0) list.Add(new Finding { Severity = Severity.Info, Title = kind[1] + " : " + names.Length, Detail = T("{0}. Installés dans Saved Games. Un serveur peut refuser un joueur qui a des mods.", string.Join(", ", names)) });
             }
             return list;
         }
@@ -87,9 +88,9 @@ namespace Loucetios.Core
         {
             return new List<CleanGroup>
             {
-                Group(dcs, "Anciens journaux et rapports de plantage", "Plus de 7 jours, dans Logs", "Logs", new[] { "*.zip", "*.dmp", "*.crash", "*.old" }, now.AddDays(-7)),
-                Group(dcs, "Replays multijoueur automatiques", "Plus de 30 jours, dans Tracks\\Multiplayer", Path.Combine("Tracks", "Multiplayer"), new[] { "*.trk" }, now.AddDays(-30)),
-                Group(dcs, "Anciennes mesures de Loucetios", "Plus de 90 jours, dans Logs", "Logs", new[] { "loucetios-*.tsv" }, now.AddDays(-90)),
+                Group(dcs, T("Anciens journaux et rapports de plantage"), T("Plus de 7 jours, dans Logs"), "Logs", new[] { "*.zip", "*.dmp", "*.crash", "*.old" }, now.AddDays(-7)),
+                Group(dcs, T("Replays multijoueur automatiques"), T("Plus de 30 jours, dans Tracks\\Multiplayer"), Path.Combine("Tracks", "Multiplayer"), new[] { "*.trk" }, now.AddDays(-30)),
+                Group(dcs, T("Anciennes mesures de Loucetios"), T("Plus de 90 jours, dans Logs"), "Logs", new[] { "loucetios-*.tsv" }, now.AddDays(-90)),
             };
         }
 
@@ -141,7 +142,7 @@ namespace Loucetios.Core
             using (var a = new ZipArchive(File.OpenRead(zip), ZipArchiveMode.Read))
             {
                 var entries = a.Entries.Where(e => e.Name.Length > 0).ToList();
-                if (entries.Count == 0 || entries.Any(e => !Allowed(e.FullName))) throw new InvalidOperationException("Ce fichier n'est pas une sauvegarde de Loucetios.");
+                if (entries.Count == 0 || entries.Any(e => !Allowed(e.FullName))) throw new InvalidOperationException(T("Ce fichier n'est pas une sauvegarde de Loucetios."));
                 foreach (var e in entries) UserFiles.Check(dcs, Path.Combine(dcs.ConfigDir, e.FullName));
                 foreach (var e in entries)
                 {
@@ -173,8 +174,8 @@ namespace Loucetios.Core
                 result = new Finding
                 {
                     Severity = changed.Count > 0 ? Severity.Advice : Severity.Info,
-                    Title = "DCS est passé de la version " + old + " à " + dcs.Version,
-                    Detail = changed.Count == 0 ? "Vos options graphiques n'ont pas changé." : "Options différentes depuis la dernière analyse : " + string.Join(", ", changed.Take(8).ToArray()) + (changed.Count > 8 ? " et " + (changed.Count - 8) + " autres" : "") + "."
+                    Title = T("DCS est passé de la version {0} à {1}", old, dcs.Version),
+                    Detail = changed.Count == 0 ? T("Vos options graphiques n'ont pas changé.") : T("Options différentes depuis la dernière analyse : {0}{1}.", string.Join(", ", changed.Take(8).ToArray()), changed.Count > 8 ? T(" et {0} autres", changed.Count - 8) : "")
                 };
             }
             Directory.CreateDirectory(folder);

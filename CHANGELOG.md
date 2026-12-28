@@ -1,5 +1,13 @@
 # Changelog de Loucetios
 
+## 0.4 (28 décembre 2026)
+
+- Cinq langues en plus du français : anglais, chinois simplifié, hindi, espagnol et arabe. Le choix se fait en bas à gauche.
+- Au premier lancement, Loucetios prend la langue de Windows, ou l'anglais si elle n'est pas proposée.
+- En arabe, l'interface se lit de droite à gauche.
+- Correction : le texte des boutons inactifs était presque illisible.
+- Correction : les colonnes Priorité, Impact et Actuel coupaient certains mots.
+
 ## 0.3.1 (28 décembre 2026)
 
 - Le numéro de version est affiché en haut à gauche, sous le nom et dans la barre de titre.

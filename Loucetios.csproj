@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>Loucetios</AssemblyName>
     <RootNamespace>Loucetios</RootNamespace>
-    <Version>0.3.1</Version>
+    <Version>0.4.0</Version>
     <Product>Loucetios</Product>
     <Company>Loucetios</Company>
     <Copyright>Loucetios</Copyright>
@@ -26,6 +26,7 @@
     <EmbeddedResource Include="assets/fenetre.ico" LogicalName="fenetre.ico" />
     <EmbeddedResource Include="lua/loucetios_mesure.lua" LogicalName="mesure.lua" />
     <EmbeddedResource Include="lua/loucetios_export.lua" LogicalName="export.lua" />
+    <EmbeddedResource Include="langues/*.txt" LogicalName="%(Filename).txt" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />

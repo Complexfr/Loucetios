@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -30,7 +31,7 @@ namespace Loucetios.Core
             UserFiles.Check(_dcs, path);
             bool allowed = UserFiles.SamePath(path, _dcs.OptionsPath) || UserFiles.SamePath(path, _dcs.AutoexecPath)
                 || CacheFolders.Any(f => UserFiles.SamePath(path, Path.Combine(_dcs.ConfigDir, f)));
-            if (!allowed) throw new InvalidOperationException("Écriture refusée : fichier non autorisé.");
+            if (!allowed) throw new InvalidOperationException(T("Écriture refusée : fichier non autorisé."));
         }
 
         static bool IsAutoexec(string key) { return key.StartsWith(Autoexec.Prefix, StringComparison.Ordinal); }
@@ -39,12 +40,12 @@ namespace Loucetios.Core
         public string Apply(IEnumerable<Recommendation> selected)
         {
             var list = selected.ToList();
-            if (list.Count == 0) throw new InvalidOperationException("Aucun réglage sélectionné.");
+            if (list.Count == 0) throw new InvalidOperationException(T("Aucun réglage sélectionné."));
             var options = LuaOptions.Load(_dcs.OptionsPath);
             var auto = Autoexec.Load(_dcs.AutoexecPath);
             foreach (var r in list)
                 if (!LuaValue.Same(IsAutoexec(r.Key) ? auto.Get(r.Key) : options.Get(r.Key), r.Current))
-                    throw new InvalidOperationException("« " + r.Label + " » a changé depuis l'analyse. Relancez l'analyse.");
+                    throw new InvalidOperationException(T("« {0} » a changé depuis l'analyse. Relancez l'analyse.", r.Label));
 
             string dir = Path.Combine(_backupRoot, DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
             Directory.CreateDirectory(dir);
@@ -73,7 +74,7 @@ namespace Loucetios.Core
         {
             skipped = 0;
             string dir = LastBackup();
-            if (dir == null) throw new InvalidOperationException("Aucune modification à annuler.");
+            if (dir == null) throw new InvalidOperationException(T("Aucune modification à annuler."));
             var options = LuaOptions.Load(_dcs.OptionsPath);
             var auto = Autoexec.Load(_dcs.AutoexecPath);
             var changes = new Dictionary<string, string>();
@@ -122,12 +123,12 @@ namespace Loucetios.Core
 
             // Contrôle avant écriture : seules les options demandées ont changé.
             var check = LuaOptions.FromText(options.Text);
-            if (check.Keys.Count() != before.Count) throw new InvalidOperationException("Contrôle du fichier échoué. Rien n'a été modifié.");
+            if (check.Keys.Count() != before.Count) throw new InvalidOperationException(T("Contrôle du fichier échoué. Rien n'a été modifié."));
             foreach (var b in before)
             {
                 string wanted;
                 if (!changes.TryGetValue(b.Key, out wanted)) wanted = b.Value;
-                if (check.Get(b.Key) != wanted) throw new InvalidOperationException("Contrôle du fichier échoué. Rien n'a été modifié.");
+                if (check.Get(b.Key) != wanted) throw new InvalidOperationException(T("Contrôle du fichier échoué. Rien n'a été modifié."));
             }
 
             UserFiles.Replace(path, options.ToBytes());

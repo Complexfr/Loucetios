@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,12 +19,12 @@ namespace Loucetios.UI
         const int Home = 0, Settings = 1, Measures = 2, FlightPage = 3, Presets = 4, Scripts = 5, Pc = 6, CarePage = 7;
 
         static readonly Color Back = Theme.Back, Surface = Theme.Surface, Line = Theme.Line, Ink = Theme.Ink, Muted = Theme.Muted, Accent = Theme.Accent;
-        static readonly Font Body = Theme.Body;
+        static Font Body { get { return Theme.Body; } }
 
         readonly Func<ScanResult> _scan;
-        readonly InfoCard _cpu = new InfoCard("Processeur"), _gpu = new InfoCard("Carte graphique"), _ram = new InfoCard("Mémoire vive"), _screen = new InfoCard("Écran");
-        readonly Label _headline = Caption("", Theme.Heading, Ink), _summary = Caption("", Body, Muted), _status = Caption("", Body, Muted), _pcHint = Caption("", Body, Muted), _dcsCaption = Caption("Dossier DCS", Body, Muted);
-        readonly ComboBox _dcs = new ComboBox();
+        readonly InfoCard _cpu = new InfoCard(T("Processeur")), _gpu = new InfoCard(T("Carte graphique")), _ram = new InfoCard(T("Mémoire vive")), _screen = new InfoCard(T("Écran"));
+        readonly Label _headline = Caption("", Theme.Heading, Ink), _summary = Caption("", Body, Muted), _status = Caption("", Body, Muted), _pcHint = Caption("", Body, Muted), _dcsCaption = Caption(T("Dossier DCS"), Body, Muted);
+        readonly ComboBox _dcs = new ComboBox(), _language = new ComboBox();
         readonly Choice[] _profiles, _usages, _views;
         readonly Control[] _pages = new Control[8];
         readonly DataGridView _settings = Grid(), _findings = Grid(), _presets = Grid();
@@ -34,6 +35,9 @@ namespace Loucetios.UI
         ScanResult _result;
         Analysis _analysis;
         bool _loading;
+
+        /// <summary>Vrai quand la fenêtre se ferme pour se rouvrir dans une autre langue.</summary>
+        public bool Reopen { get; private set; }
 
         public MainForm(Func<ScanResult> scan)
         {
@@ -48,33 +52,34 @@ namespace Loucetios.UI
             StartPosition = FormStartPosition.CenterScreen;
             ClientSize = new Size(1140, 760);
             MinimumSize = new Size(1000, 700);
+            if (Lang.RightToLeft) RightToLeft = RightToLeft.Yes;
 
             _profiles = new[]
             {
-                new Choice("Performances", "Le plus d'images par seconde. Les effets coûteux sont réduits."),
-                new Choice("Équilibré", "Un jeu fluide qui garde une belle image."),
-                new Choice("Qualité", "La plus belle image que votre PC peut suivre.")
+                new Choice(T("Performances"), T("Le plus d'images par seconde. Les effets coûteux sont réduits.")),
+                new Choice(T("Équilibré"), T("Un jeu fluide qui garde une belle image.")),
+                new Choice(T("Qualité"), T("La plus belle image que votre PC peut suivre."))
             };
-            _usages = new[] { new Choice("Sur écran"), new Choice("En VR") };
-            _views = new[] { new Choice("Accueil", null, true), new Choice("Réglages DCS", null, true), new Choice("Mesures", null, true), new Choice("Mode vol", null, true), new Choice("Mes presets", null, true), new Choice("Scripts et mods", null, true), new Choice("PC et Windows", null, true), new Choice("Entretien", null, true) };
+            _usages = new[] { new Choice(T("Sur écran")), new Choice(T("En VR")) };
+            _views = new[] { new Choice(T("Accueil"), null, true), new Choice(T("Réglages DCS"), null, true), new Choice(T("Mesures"), null, true), new Choice(T("Mode vol"), null, true), new Choice(T("Mes presets"), null, true), new Choice(T("Scripts et mods"), null, true), new Choice(T("PC et Windows"), null, true), new Choice(T("Entretien"), null, true) };
             _profiles[0].Checked = _usages[0].Checked = _views[Home].Checked = true;
 
-            _apply = Action("Optimiser DCS", true, Apply);
-            _undo = Action("Annuler la dernière application", false, Undo);
-            _cache = Action("Vider le cache de shaders", false, ClearCache);
-            _report = Action("Exporter le rapport", false, Export);
-            _rescan = Action("Relancer l'analyse", false, StartScan);
-            _all = Action("Tout cocher", false, () => CheckAll(true));
-            _none = Action("Tout décocher", false, () => CheckAll(false));
-            _seeSettings = Action("Voir le détail", false, () => _views[Settings].Checked = true);
-            _seePc = Action("Voir les conseils pour le PC", false, () => _views[Pc].Checked = true);
-            _saveCurrent = Action("Enregistrer mes réglages actuels", false, () => SavePreset(false));
-            _saveProposal = Action("Enregistrer la proposition cochée", false, () => SavePreset(true));
-            _load = Action("Appliquer ce preset", true, LoadPreset);
-            _rename = Action("Renommer", false, RenamePreset);
-            _delete = Action("Supprimer", false, DeletePreset);
-            _import = Action("Importer", false, ImportPreset);
-            _export = Action("Partager", false, ExportPreset);
+            _apply = Action(T("Optimiser DCS"), true, Apply);
+            _undo = Action(T("Annuler la dernière application"), false, Undo);
+            _cache = Action(T("Vider le cache de shaders"), false, ClearCache);
+            _report = Action(T("Exporter le rapport"), false, Export);
+            _rescan = Action(T("Relancer l'analyse"), false, StartScan);
+            _all = Action(T("Tout cocher"), false, () => CheckAll(true));
+            _none = Action(T("Tout décocher"), false, () => CheckAll(false));
+            _seeSettings = Action(T("Voir le détail"), false, () => _views[Settings].Checked = true);
+            _seePc = Action(T("Voir les conseils pour le PC"), false, () => _views[Pc].Checked = true);
+            _saveCurrent = Action(T("Enregistrer mes réglages actuels"), false, () => SavePreset(false));
+            _saveProposal = Action(T("Enregistrer la proposition cochée"), false, () => SavePreset(true));
+            _load = Action(T("Appliquer ce preset"), true, LoadPreset);
+            _rename = Action(T("Renommer"), false, RenamePreset);
+            _delete = Action(T("Supprimer"), false, DeletePreset);
+            _import = Action(T("Importer"), false, ImportPreset);
+            _export = Action(T("Partager"), false, ExportPreset);
 
             CreatePages();
             Build();
@@ -95,7 +100,7 @@ namespace Loucetios.UI
 
         static Button Action(string text, bool primary, Action run)
         {
-            var b = new Button
+            var b = new FlatButton
             {
                 Text = text, AutoSize = true, FlatStyle = FlatStyle.Flat, Padding = new Padding(10, 5, 10, 5), Margin = new Padding(0, 0, 8, 0),
                 BackColor = primary ? Accent : Surface, ForeColor = primary ? Back : Ink, Enabled = false
@@ -122,9 +127,9 @@ namespace Loucetios.UI
             return g;
         }
 
-        static DataGridViewTextBoxColumn Column(string title, float weight)
+        static DataGridViewTextBoxColumn Column(string title, float weight, int least = 5)
         {
-            return new DataGridViewTextBoxColumn { HeaderText = title, ReadOnly = true, FillWeight = weight, AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill, SortMode = DataGridViewColumnSortMode.NotSortable };
+            return new DataGridViewTextBoxColumn { HeaderText = title, ReadOnly = true, FillWeight = weight, MinimumWidth = Theme.Px(least), AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill, SortMode = DataGridViewColumnSortMode.NotSortable };
         }
 
         static FlowLayoutPanel Row(params Control[] controls)
@@ -179,16 +184,16 @@ namespace Loucetios.UI
             play.Margin = new Padding(0, 0, 0, 22);
             _summary.MaximumSize = new Size(860, 0);
             _pages[Home] = Stack(
-                Caption("Votre PC", Theme.Heading, Ink), Columns(92, _cpu, _gpu, _ram, _screen),
-                Caption("Que voulez-vous privilégier ?", Theme.Heading, Ink), Columns(98, _profiles),
-                Caption("Comment jouez-vous ?", Theme.Heading, Ink), play,
+                Caption(T("Votre PC"), Theme.Heading, Ink), Columns(92, _cpu, _gpu, _ram, _screen),
+                Caption(T("Que voulez-vous privilégier ?"), Theme.Heading, Ink), Columns(98, _profiles),
+                Caption(T("Comment jouez-vous ?"), Theme.Heading, Ink), play,
                 _headline, _summary, Row(_seeSettings, _seePc));
 
             // Autres pages
-            _pages[Settings] = Stack(Caption("Décochez ce que vous voulez garder tel quel. Le profil se choisit sur l'accueil.", Body, Muted), Row(_all, _none), _settings);
+            _pages[Settings] = Stack(Caption(T("Décochez ce que vous voulez garder tel quel. Le profil se choisit sur l'accueil."), Body, Muted), Row(_all, _none), _settings);
             _pages[Pc] = Stack(_pcHint, _findings, Below(_windows, _undoWindows, _report));
             BuildPages();
-            _pages[Presets] = Stack(Caption("Un preset garde toutes vos options graphiques sous un nom. Créez-en autant que vous voulez.", Body, Muted), Row(_saveCurrent, _saveProposal, _situations), _presets, Below(_load, _rename, _delete, _export, _copyCode), Below(_import, _pasteCode));
+            _pages[Presets] = Stack(Caption(T("Un preset garde toutes vos options graphiques sous un nom. Créez-en autant que vous voulez."), Body, Muted), Row(_saveCurrent, _saveProposal, _situations), _presets, Below(_load, _rename, _delete, _export, _copyCode), Below(_import, _pasteCode));
 
             var pages = new Panel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 14) };
             foreach (var p in _pages) pages.Controls.Add(p);
@@ -209,7 +214,7 @@ namespace Loucetios.UI
             var logo = new PictureBox { Image = Theme.Logo(), SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(52, 52), Margin = new Padding(0, 0, 10, 0) };
             var name = Caption("Loucetios", Theme.Title, Ink);
             name.Margin = new Padding(0);
-            var version = Caption("Version " + Application.ProductVersion, Body, Muted);
+            var version = Caption(T("Version {0}", Application.ProductVersion), Body, Muted);
             version.Margin = new Padding(3, 0, 0, 0);
             var title = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = new Padding(0) };
             title.Controls.Add(name);
@@ -232,6 +237,8 @@ namespace Loucetios.UI
             side.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             side.Controls.Add(new Panel { Margin = new Padding(0), Size = new Size(1, 1) });
             side.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            side.Controls.Add(LanguageBox());
+            side.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             _rescan.Margin = new Padding(0);
             side.Controls.Add(_rescan);
 
@@ -244,6 +251,31 @@ namespace Loucetios.UI
             Controls.Add(root);
         }
 
+        Control LanguageBox()
+        {
+            _language.DropDownStyle = ComboBoxStyle.DropDownList;
+            _language.FlatStyle = FlatStyle.Flat;
+            _language.BackColor = Surface;
+            _language.ForeColor = Ink;
+            _language.Width = 140;
+            _language.Margin = new Padding(0, 0, 0, 12);
+            _language.AccessibleName = T("Langue");
+            _language.Items.AddRange(Lang.Names);
+            _language.SelectedIndex = Array.IndexOf(Lang.Codes, Lang.Code);
+            _language.SelectionChangeCommitted += (s, e) =>
+            {
+                string code = Lang.Codes[_language.SelectedIndex];
+                if (code == Lang.Code) return;
+                try { Languages.Save(code); }
+                catch (Exception x) { Tell(x.Message, MessageBoxIcon.Error); return; }
+                Reopen = true;
+                Close();
+            };
+            return _language;
+        }
+
+        static MessageBoxOptions Reading { get { return Lang.RightToLeft ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : 0; } }
+
         static FlowLayoutPanel Below(params Control[] controls)
         {
             var p = Row(controls);
@@ -254,7 +286,7 @@ namespace Loucetios.UI
         void BuildGrids()
         {
             _settings.Columns.Add(new DataGridViewCheckBoxColumn { HeaderText = "", Width = 44, AutoSizeMode = DataGridViewAutoSizeColumnMode.None });
-            _settings.Columns.AddRange(Column("Réglage", 24), Column("Actuel", 13), Column("Proposé", 13), Column("Impact", 9), Column("Pourquoi", 50));
+            _settings.Columns.AddRange(Column(T("Réglage"), 24), Column(T("Actuel"), 13, 106), Column(T("Proposé"), 13, 106), Column(T("Impact"), 9, 88), Column(T("Pourquoi"), 50));
             _settings.Columns[3].DefaultCellStyle.ForeColor = _settings.Columns[3].DefaultCellStyle.SelectionForeColor = Accent;
             _settings.Columns[5].DefaultCellStyle.ForeColor = _settings.Columns[5].DefaultCellStyle.SelectionForeColor = Muted;
             _settings.CurrentCellDirtyStateChanged += (s, e) => { if (_settings.IsCurrentCellDirty) _settings.CommitEdit(DataGridViewDataErrorContexts.Commit); };
@@ -265,14 +297,14 @@ namespace Loucetios.UI
                 RefreshButtons();
             };
 
-            _findings.Columns.AddRange(Column("Priorité", 11), Column("Constat", 32), Column("Que faire", 50));
+            _findings.Columns.AddRange(Column(T("Priorité"), 11, 118), Column(T("Constat"), 32), Column(T("Que faire"), 50));
             _findings.Columns.Add(Column("", 18));
             _findings.Columns[3].DefaultCellStyle.ForeColor = _findings.Columns[3].DefaultCellStyle.SelectionForeColor = Accent;
             _findings.Columns[3].DefaultCellStyle.Font = new Font(Body, FontStyle.Underline);
             _findings.CellClick += (s, e) => { if (e.RowIndex >= 0 && e.ColumnIndex == 3) Open(((Finding)_findings.Rows[e.RowIndex].Tag).ActionUri); };
             _findings.CellMouseMove += (s, e) => _findings.Cursor = e.RowIndex >= 0 && e.ColumnIndex == 3 && ((Finding)_findings.Rows[e.RowIndex].Tag).ActionUri != null ? Cursors.Hand : Cursors.Default;
 
-            _presets.Columns.AddRange(Column("Nom", 45), Column("Enregistré le", 25), Column("Par rapport à vos réglages actuels", 40));
+            _presets.Columns.AddRange(Column(T("Nom"), 45), Column(T("Enregistré le"), 25), Column(T("Par rapport à vos réglages actuels"), 40));
             _presets.SelectionChanged += (s, e) => RefreshPresetButtons();
         }
 
@@ -284,17 +316,17 @@ namespace Loucetios.UI
 
         void StartScan()
         {
-            _status.Text = "Lecture seule : rien n'est modifié pendant l'analyse.";
+            _status.Text = T("Lecture seule : rien n'est modifié pendant l'analyse.");
             foreach (var b in new[] { _apply, _undo, _cache, _report, _rescan }) b.Enabled = false;
             DisablePages();
-            _headline.Text = "Analyse en cours...";
+            _headline.Text = T("Analyse en cours...");
             var worker = new BackgroundWorker();
             worker.DoWork += (s, e) => e.Result = _scan();
             worker.RunWorkerCompleted += (s, e) =>
             {
                 worker.Dispose();
                 _rescan.Enabled = true;
-                if (e.Error != null) { _headline.Text = "L'analyse a échoué"; _summary.Text = e.Error.Message; return; }
+                if (e.Error != null) { _headline.Text = T("L'analyse a échoué"); _summary.Text = e.Error.Message; return; }
                 _result = (ScanResult)e.Result;
                 _loading = true;
                 _dcs.Items.Clear();
@@ -317,14 +349,14 @@ namespace Loucetios.UI
         void ShowHardware()
         {
             var pc = _result.Pc;
-            const string none = "Non détecté";
-            string[] cpu = { "Limité pour DCS", "Moyen pour DCS", "Rapide pour DCS", "Très rapide pour DCS" };
-            string[] gpu = { "Très juste", "Juste", "Suffisante", "Confortable" };
+            string none = T("Non détecté");
+            string[] cpu = { T("Limité pour DCS"), T("Moyen pour DCS"), T("Rapide pour DCS"), T("Très rapide pour DCS") };
+            string[] gpu = { T("Très juste"), T("Juste"), T("Suffisante"), T("Confortable") };
             bool known = _analysis != null;
             _cpu.Show(pc.CpuName == "" ? none : ShortName(pc.CpuName), known ? cpu[_analysis.CpuLevel] : "");
             _gpu.Show(pc.GpuName == "" ? none : ShortName(pc.GpuName), known ? gpu[_analysis.GpuLevel] : "");
-            _ram.Show(pc.RamGb <= 0 ? none : (Math.Round(pc.RamGb) + " Go " + pc.RamType).Trim(), pc.RamGb <= 0 ? "" : pc.RamGb < 31 ? "Juste : 32 Go conseillés" : pc.RamGb < 60 ? "Suffisante" : "Confortable");
-            _screen.Show(pc.ScreenWidth <= 0 ? none : pc.ScreenWidth + " x " + pc.ScreenHeight, (pc.RefreshHz > 0 ? pc.RefreshHz + " Hz" : "") + (known ? ", objectif " + _analysis.TargetFps + " images/s" : ""));
+            _ram.Show(pc.RamGb <= 0 ? none : (T("{0} Go {1}", Math.Round(pc.RamGb), pc.RamType)).Trim(), pc.RamGb <= 0 ? "" : pc.RamGb < 31 ? T("Juste : 32 Go conseillés") : pc.RamGb < 60 ? T("Suffisante") : T("Confortable"));
+            _screen.Show(pc.ScreenWidth <= 0 ? none : pc.ScreenWidth + " × " + pc.ScreenHeight, (pc.RefreshHz > 0 ? Lang.Ltr(pc.RefreshHz + " Hz") : "") + (known ? T(", objectif {0}", _analysis.TargetFps) : ""));
         }
 
         void DetectUsage()
@@ -352,30 +384,30 @@ namespace Loucetios.UI
             {
                 if (Dcs == null || Dcs.InstallDir == null)
                 {
-                    _headline.Text = "DCS World n'a pas été trouvé";
-                    _summary.Text = "Lancez le jeu une fois, fermez-le, puis cliquez sur « Relancer l'analyse ».";
+                    _headline.Text = T("DCS World n'a pas été trouvé");
+                    _summary.Text = T("Lancez le jeu une fois, fermez-le, puis cliquez sur « Relancer l'analyse ».");
                 }
                 else
                 {
                     _analysis = _result.Analyse(Dcs, CurrentProfile, CurrentUsage, Target);
                     int strong = _analysis.Items.Count(r => r.Impact == Impact.High), n = _analysis.Items.Count(r => r.Selected);
-                    _headline.Text = n == 0 ? "Vos réglages correspondent déjà à ce profil" : n + (n == 1 ? " réglage conseillé" : " réglages conseillés") + (strong > 0 ? ", dont " + strong + " à fort impact" : "");
+                    _headline.Text = n == 0 ? T("Vos réglages correspondent déjà à ce profil") : (n == 1 ? T("1 réglage conseillé") : T("{0} réglages conseillés", n)) + (strong > 0 ? T(", dont {0} à fort impact", strong) : "");
                     _summary.Text = _analysis.Summary;
                     foreach (var r in _analysis.Items)
                     {
                         int i = _settings.Rows.Add(r.Selected, r.Label, r.CurrentText, r.ProposedText, Report.ImpactName(r.Impact), r.Reason);
                         _settings.Rows[i].Tag = r;
                     }
-                    status = "DCS " + Dcs.Version + ". Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».";
+                    status = T("DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».", Dcs.Version);
                 }
             }
-            catch (Exception e) { _headline.Text = "Lecture des réglages DCS impossible"; _summary.Text = e.Message; }
+            catch (Exception e) { _headline.Text = T("Lecture des réglages DCS impossible"); _summary.Text = e.Message; }
             ShowHardware();
 
             var findings = Advisor.Check(_result.Pc, Dcs);
             Finding update;
             if (Dcs != null && _result.Updates.TryGetValue(Dcs.ConfigDir, out update)) findings.Insert(0, update);
-            string[] names = { "Correct", "À savoir", "Conseillé", "Important" };
+            string[] names = { T("Correct"), T("À savoir"), T("Conseillé"), T("Important") };
             foreach (var f in findings)
             {
                 int i = _findings.Rows.Add(names[(int)f.Severity], f.Title, f.Detail, f.ActionLabel ?? "");
@@ -385,12 +417,12 @@ namespace Loucetios.UI
             _settings.ClearSelection();
             _findings.ClearSelection();
             int important = findings.Count(f => f.Severity >= Severity.Advice);
-            _views[Settings].Text = "Réglages DCS (" + (_analysis == null ? 0 : _analysis.Items.Count(r => r.Selected)) + ")";
-            _views[Pc].Text = "PC et Windows (" + important + ")";
-            _pcHint.Text = important == 0 ? "Rien d'urgent sur ce PC." : important == 1 ? "1 point à revoir. Rien ne change sans votre accord." : important + " points à revoir. Rien ne change sans votre accord.";
+            _views[Settings].Text = T("Réglages DCS ({0})", _analysis == null ? 0 : _analysis.Items.Count(r => r.Selected));
+            _views[Pc].Text = T("PC et Windows ({0})", important);
+            _pcHint.Text = important == 0 ? T("Rien d'urgent sur ce PC.") : important == 1 ? T("1 point à revoir. Rien ne change sans votre accord.") : T("{0} points à revoir. Rien ne change sans votre accord.", important);
             _seePc.Visible = important > 0;
             _seeSettings.Visible = _analysis != null && _analysis.Items.Count > 0;
-            if (_result.Errors.Count > 0) status += "  Non détecté : " + string.Join(", ", _result.Errors.ToArray()) + ".";
+            if (_result.Errors.Count > 0) status += T("  Non détecté : {0}.", string.Join(", ", _result.Errors.ToArray()));
             _status.Text = status;
             _loading = false;
             FillPresets(null);
@@ -414,7 +446,7 @@ namespace Loucetios.UI
         void RefreshButtons()
         {
             int n = _analysis == null ? 0 : _analysis.Items.Count(r => r.Selected);
-            _apply.Text = n == 0 ? "Optimiser DCS" : "Optimiser DCS (" + n + (n == 1 ? " réglage)" : " réglages)");
+            _apply.Text = n == 0 ? T("Optimiser DCS") : n == 1 ? T("Optimiser DCS (1 réglage)") : T("Optimiser DCS ({0} réglages)", n);
             _all.Enabled = _none.Enabled = _analysis != null && _analysis.Items.Count > 0;
             _apply.Enabled = n > 0;
             _undo.Enabled = Ready && NewApplier().LastBackup() != null;
@@ -430,7 +462,7 @@ namespace Loucetios.UI
         /// <summary>DCS réécrit options.lua en se fermant : toute modification faite pendant qu'il tourne serait perdue.</summary>
         void Change(Func<string> work)
         {
-            if (Scanner.DcsIsRunning()) { Tell("Fermez DCS et son lanceur, puis recommencez.", MessageBoxIcon.Warning); return; }
+            if (Scanner.DcsIsRunning()) { Tell(T("Fermez DCS et son lanceur, puis recommencez."), MessageBoxIcon.Warning); return; }
             string message;
             try { message = work(); }
             catch (Exception e) { Tell(e.Message, MessageBoxIcon.Error); Analyse(); return; }
@@ -438,7 +470,7 @@ namespace Loucetios.UI
             _status.Text = message;
         }
 
-        void Tell(string text, MessageBoxIcon icon) { MessageBox.Show(this, text, "Loucetios", MessageBoxButtons.OK, icon); }
+        void Tell(string text, MessageBoxIcon icon) { MessageBox.Show(this, text, "Loucetios", MessageBoxButtons.OK, icon, MessageBoxDefaultButton.Button1, Reading); }
 
         void Apply()
         {
@@ -446,7 +478,7 @@ namespace Loucetios.UI
             {
                 var chosen = _analysis.Items.Where(r => r.Selected).ToList();
                 NewApplier().Apply(chosen);
-                return chosen.Count + " réglage(s) appliqué(s). Lancez DCS pour voir le résultat. Vous pouvez tout annuler ici.";
+                return T("{0} réglage(s) appliqué(s). Lancez DCS pour voir le résultat. Vous pouvez tout annuler ici.", chosen.Count);
             });
         }
 
@@ -455,7 +487,7 @@ namespace Loucetios.UI
             Change(() =>
             {
                 int skipped, n = NewApplier().Undo(out skipped);
-                return n + " réglage(s) rétabli(s)." + (skipped > 0 ? " " + skipped + " modifié(s) depuis dans DCS, laissé(s) tel(s) quel(s)." : "");
+                return T("{0} réglage(s) rétabli(s).{1}", n, skipped > 0 ? T(" {0} modifié(s) depuis dans DCS, laissé(s) tel(s) quel(s).", skipped) : "");
             });
         }
 
@@ -485,13 +517,13 @@ namespace Loucetios.UI
             foreach (var p in all)
             {
                 int n = options == null ? -1 : PresetStore.Compare(p, options, schema).Count;
-                int i = _presets.Rows.Add(p.Name, p.Saved.ToString("dd/MM/yyyy HH:mm"), n < 0 ? "" : n == 0 ? "Identique" : n == 1 ? "1 réglage différent" : n + " réglages différents");
+                int i = _presets.Rows.Add(p.Name, p.Saved.ToString("dd/MM/yyyy HH:mm"), n < 0 ? "" : n == 0 ? T("Identique") : n == 1 ? T("1 réglage différent") : T("{0} réglages différents", n));
                 _presets.Rows[i].Tag = p;
             }
             _presets.ClearSelection();
             foreach (DataGridViewRow r in _presets.Rows)
                 if (((Preset)r.Tag).Name == select) r.Selected = true;
-            _views[Presets].Text = "Mes presets (" + all.Count + ")";
+            _views[Presets].Text = T("Mes presets ({0})", all.Count);
             RefreshPresetButtons();
         }
 
@@ -506,14 +538,14 @@ namespace Loucetios.UI
             catch (Exception e) { Tell(e.Message, MessageBoxIcon.Error); }
         }
 
-        bool Confirm(string text) { return MessageBox.Show(this, text, "Loucetios", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK; }
+        bool Confirm(string text) { return MessageBox.Show(this, text, "Loucetios", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1, Reading) == DialogResult.OK; }
 
         void SavePreset(bool proposal)
         {
-            string name = AskName("Nom du preset", proposal ? Report.ProfileName(CurrentProfile) : "");
+            string name = AskName(T("Nom du preset"), proposal ? Report.ProfileName(CurrentProfile) : "");
             if (name == null) return;
-            if (_store.Find(name) != null && !Confirm("Le preset « " + name + " » existe déjà. Le remplacer ?")) return;
-            OnPresets(() => _store.Save(name, LuaOptions.Load(Dcs.OptionsPath), ScanResult.SchemaOf(Dcs), proposal ? _analysis.Items.Where(r => r.Selected) : null).Name, "Preset « " + name + " » enregistré.");
+            if (_store.Find(name) != null && !Confirm(T("Le preset « {0} » existe déjà. Le remplacer ?", name))) return;
+            OnPresets(() => _store.Save(name, LuaOptions.Load(Dcs.OptionsPath), ScanResult.SchemaOf(Dcs), proposal ? _analysis.Items.Where(r => r.Selected) : null).Name, T("Preset « {0} » enregistré.", name));
         }
 
         void LoadPreset()
@@ -522,44 +554,44 @@ namespace Loucetios.UI
             Change(() =>
             {
                 var changes = PresetStore.Compare(p, LuaOptions.Load(Dcs.OptionsPath), ScanResult.SchemaOf(Dcs));
-                if (changes.Count == 0) return "Vos réglages sont déjà ceux de « " + p.Name + " ».";
+                if (changes.Count == 0) return T("Vos réglages sont déjà ceux de « {0} ».", p.Name);
                 NewApplier().Apply(changes);
-                return "Preset « " + p.Name + " » appliqué : " + changes.Count + " réglage(s) modifié(s). L'ancien fichier est sauvegardé.";
+                return T("Preset « {0} » appliqué : {1} réglage(s) modifié(s). L'ancien fichier est sauvegardé.", p.Name, changes.Count);
             });
         }
 
         void RenamePreset()
         {
             var p = SelectedPreset;
-            string name = AskName("Nouveau nom", p.Name);
-            if (name != null) OnPresets(() => { _store.Rename(p, name); return p.Name; }, "Preset renommé.");
+            string name = AskName(T("Nouveau nom"), p.Name);
+            if (name != null) OnPresets(() => { _store.Rename(p, name); return p.Name; }, T("Preset renommé."));
         }
 
         void DeletePreset()
         {
             var p = SelectedPreset;
-            if (Confirm("Supprimer le preset « " + p.Name + " » ?")) OnPresets(() => { _store.Delete(p); return null; }, "Preset supprimé. Vos réglages DCS n'ont pas changé.");
+            if (Confirm(T("Supprimer le preset « {0} » ?", p.Name))) OnPresets(() => { _store.Delete(p); return null; }, T("Preset supprimé. Vos réglages DCS n'ont pas changé."));
         }
 
         void ImportPreset()
         {
-            using (var d = new OpenFileDialog { Filter = "Preset Loucetios|*" + PresetStore.Extension })
-                if (d.ShowDialog(this) == DialogResult.OK) OnPresets(() => _store.Import(d.FileName).Name, "Preset importé, sans sa définition d'écran. Rien n'est encore appliqué.");
+            using (var d = new OpenFileDialog { Filter = T("Preset Loucetios|*{0}", PresetStore.Extension) })
+                if (d.ShowDialog(this) == DialogResult.OK) OnPresets(() => _store.Import(d.FileName).Name, T("Preset importé, sans sa définition d'écran. Rien n'est encore appliqué."));
         }
 
         void ExportPreset()
         {
             var p = SelectedPreset;
             string file = string.Join("_", p.Name.Split(Path.GetInvalidFileNameChars())) + PresetStore.Extension;
-            using (var d = new SaveFileDialog { FileName = file, Filter = "Preset Loucetios|*" + PresetStore.Extension })
-                if (d.ShowDialog(this) == DialogResult.OK) OnPresets(() => { _store.Export(p, d.FileName); return p.Name; }, "Preset enregistré dans un fichier à partager.");
+            using (var d = new SaveFileDialog { FileName = file, Filter = T("Preset Loucetios|*{0}", PresetStore.Extension) })
+                if (d.ShowDialog(this) == DialogResult.OK) OnPresets(() => { _store.Export(p, d.FileName); return p.Name; }, T("Preset enregistré dans un fichier à partager."));
         }
 
-        string AskName(string title, string initial) { return Ask(title, initial, "Enregistrer", 60, PresetStore.CleanName); }
+        string AskName(string title, string initial) { return Ask(title, initial, T("Enregistrer"), 60, PresetStore.CleanName); }
 
         string Ask(string title, string initial, string button, int max, Func<string, string> clean)
         {
-            using (var f = new Form { Text = title, Font = Body, BackColor = Back, ForeColor = Ink, FormBorderStyle = FormBorderStyle.FixedDialog, MinimizeBox = false, MaximizeBox = false, StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(400, 110), ShowInTaskbar = false })
+            using (var f = new Form { Text = title, Font = Body, BackColor = Back, ForeColor = Ink, FormBorderStyle = FormBorderStyle.FixedDialog, MinimizeBox = false, MaximizeBox = false, StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(400, 110), ShowInTaskbar = false, RightToLeft = RightToLeft })
             {
                 var box = new TextBox { Text = initial, MaxLength = max, Left = 16, Top = 16, Width = 368, BackColor = Surface, ForeColor = Ink, BorderStyle = BorderStyle.FixedSingle };
                 var ok = Action(button, true, () => { });
@@ -571,31 +603,32 @@ namespace Loucetios.UI
                 f.Controls.Add(box);
                 f.Controls.Add(ok);
                 f.AcceptButton = ok;
+                if (Lang.RightToLeft) ok.Left = f.ClientSize.Width - 16 - ok.Width;
                 return f.ShowDialog(this) == DialogResult.OK ? clean(box.Text) : null;
             }
         }
 
         void ClearCache()
         {
-            if (MessageBox.Show(this, "Vider le cache de shaders de DCS (" + Dcs.ShaderCacheMb.ToString("0") + " Mo) ?\n\nDCS le recrée tout seul. Le prochain chargement sera plus long.", "Loucetios", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK) return;
+            if (MessageBox.Show(this, T("Vider le cache de shaders de DCS ({0} Mo) ?\n\nDCS le recrée tout seul. Le prochain chargement sera plus long.", Dcs.ShaderCacheMb.ToString("0")), "Loucetios", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1, Reading) != DialogResult.OK) return;
             Change(() =>
             {
                 int n = NewApplier().ClearShaderCache();
                 Dcs.ShaderCacheMb = 0;
                 Dcs.ShaderCacheOlderThanGame = false;
-                return n + " fichiers de cache supprimés.";
+                return T("{0} fichiers de cache supprimés.", n);
             });
         }
 
         void Export()
         {
-            using (var d = new SaveFileDialog { FileName = "Loucetios-rapport.txt", Filter = "Fichier texte|*.txt" })
+            using (var d = new SaveFileDialog { FileName = "Loucetios-rapport.txt", Filter = T("Fichier texte|*.txt") })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 try
                 {
                     File.WriteAllText(d.FileName, _result.ReportText(Dcs, CurrentUsage), new UTF8Encoding(true));
-                    _status.Text = "Rapport enregistré. Il ne contient ni votre nom, ni vos dossiers.";
+                    _status.Text = T("Rapport enregistré. Il ne contient ni votre nom, ni vos dossiers.");
                 }
                 catch (Exception e) { Tell(e.Message, MessageBoxIcon.Error); }
             }

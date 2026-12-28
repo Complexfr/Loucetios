@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -165,16 +166,16 @@ namespace Loucetios.Core
             double gpu = Middle(s.Select(x => x.Gpu)), vram = Middle(s.Select(x => x.VramMb)), ram = Middle(s.Select(x => x.FreeRamMb));
             if (s.Count < 10 || gpu < 0)
             {
-                f.Diagnosis = "Composant limitant inconnu : Loucetios doit rester ouvert pendant le vol pour surveiller le PC.";
+                f.Diagnosis = T("Composant limitant inconnu : Loucetios doit rester ouvert pendant le vol pour surveiller le PC.");
                 return;
             }
-            string load = "Carte graphique occupée à " + gpu.ToString("0") + " %.";
-            if (ram >= 0 && ram < 1500) { f.Limit = Limit.Ram; f.Diagnosis = "La mémoire vive est presque pleine. " + load; f.Advice = "Fermez des logiciels. Si cela se répète, passez à 32 ou 64 Go de mémoire vive."; }
-            else if (vramGb > 0 && vram >= vramGb * 1024 * 0.95) { f.Limit = Limit.Vram; f.Diagnosis = "La mémoire vidéo est pleine à " + (100 * vram / (vramGb * 1024)).ToString("0") + " %. " + load; f.Advice = "Baissez les textures. Pour un achat, visez une carte avec plus de mémoire vidéo."; }
-            else if (cap > 0 && f.Fps >= cap * 0.97) { f.Limit = Limit.Cap; f.Diagnosis = "La limite de " + cap.ToString("0") + " images/s est atteinte. " + load; f.Advice = "Ce PC a de la marge : montez la qualité ou relevez la limite."; }
-            else if (gpu >= 93) { f.Limit = Limit.Gpu; f.Diagnosis = "La carte graphique limite. " + load; f.Advice = "Baissez l'échelle de rendu, les nuages, l'occlusion ambiante ou les ombres. Pour un achat, la carte graphique passe en premier."; }
-            else if (gpu < 85) { f.Limit = Limit.Cpu; f.Diagnosis = "Le processeur ou les scripts limitent. " + load; f.Advice = "Baissez la distance de visibilité, le trafic civil et les scripts d'export. Pour un achat, le processeur passe en premier ; une nouvelle carte graphique n'apporterait presque rien."; }
-            else { f.Diagnosis = "Processeur et carte graphique sont proches de l'équilibre. " + load; f.Advice = "Aucun composant ne limite nettement."; }
+            string load = T("Carte graphique occupée à {0} %.", gpu.ToString("0"));
+            if (ram >= 0 && ram < 1500) { f.Limit = Limit.Ram; f.Diagnosis = T("La mémoire vive est presque pleine. {0}", load); f.Advice = T("Fermez des logiciels. Si cela se répète, passez à 32 ou 64 Go de mémoire vive."); }
+            else if (vramGb > 0 && vram >= vramGb * 1024 * 0.95) { f.Limit = Limit.Vram; f.Diagnosis = T("La mémoire vidéo est pleine à {0} %. {1}", (100 * vram / (vramGb * 1024)).ToString("0"), load); f.Advice = T("Baissez les textures. Pour un achat, visez une carte avec plus de mémoire vidéo."); }
+            else if (cap > 0 && f.Fps >= cap * 0.97) { f.Limit = Limit.Cap; f.Diagnosis = T("La limite de {0} images/s est atteinte. {1}", cap.ToString("0"), load); f.Advice = T("Ce PC a de la marge : montez la qualité ou relevez la limite."); }
+            else if (gpu >= 93) { f.Limit = Limit.Gpu; f.Diagnosis = T("La carte graphique limite. {0}", load); f.Advice = T("Baissez l'échelle de rendu, les nuages, l'occlusion ambiante ou les ombres. Pour un achat, la carte graphique passe en premier."); }
+            else if (gpu < 85) { f.Limit = Limit.Cpu; f.Diagnosis = T("Le processeur ou les scripts limitent. {0}", load); f.Advice = T("Baissez la distance de visibilité, le trafic civil et les scripts d'export. Pour un achat, le processeur passe en premier ; une nouvelle carte graphique n'apporterait presque rien."); }
+            else { f.Diagnosis = T("Processeur et carte graphique sont proches de l'équilibre. {0}", load); f.Advice = T("Aucun composant ne limite nettement."); }
         }
     }
 
@@ -192,7 +193,7 @@ namespace Loucetios.Core
             public List<Recommendation> Changes(bool forward)
             {
                 string[] k = Key.Split(';'), a = (forward ? From : To).Split(';'), b = (forward ? To : From).Split(';');
-                return k.Select((key, i) => new Recommendation { Key = key, Label = Labels.Name(key), Current = a[i], Proposed = b[i], Reason = "Recherche guidée." }).ToList();
+                return k.Select((key, i) => new Recommendation { Key = key, Label = Labels.Name(key), Current = a[i], Proposed = b[i], Reason = T("Recherche guidée.") }).ToList();
             }
 
             public bool Fits(LuaOptions o) { return Changes(true).All(c => o.Get(c.Key) != null && LuaValue.Same(o.Get(c.Key), c.Current)); }

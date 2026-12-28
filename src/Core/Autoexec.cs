@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -55,7 +56,7 @@ namespace Loucetios.Core
 
         public void Set(string key, string value)
         {
-            if (!Tweaks.ContainsKey(key)) throw new KeyNotFoundException("Réglage inconnu : " + key);
+            if (!Tweaks.ContainsKey(key)) throw new KeyNotFoundException(T("Réglage inconnu : {0}", key));
             if (value == "true") _on.Add(key); else _on.Remove(key);
         }
 

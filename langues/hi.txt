@@ -1,0 +1,1598 @@
+Écran réglé à {0} Hz au lieu de {1} Hz
+स्क्रीन {1} Hz की जगह {0} Hz पर है
+
+Votre écran accepte une fréquence plus élevée à cette définition.
+आपकी स्क्रीन इस रिज़ॉल्यूशन पर ज़्यादा रिफ़्रेश रेट चला सकती है।
+
+Ouvrir l'affichage
+डिस्प्ले सेटिंग खोलें
+
+PC portable sur batterie
+लैपटॉप बैटरी पर चल रहा है
+
+Les performances sont réduites. Branchez le secteur avant de voler.
+परफ़ॉर्मेंस कम हो जाती है। उड़ान से पहले चार्जर लगाएँ।
+
+Mode d'alimentation : {0}
+पावर मोड: {0}
+
+Choisissez « Meilleures performances » pendant vos vols.
+उड़ान के दौरान "सर्वश्रेष्ठ परफ़ॉर्मेंस" चुनें।
+
+Ouvrir l'alimentation
+पावर सेटिंग खोलें
+
+Deux cartes graphiques détectées
+दो ग्राफ़िक्स कार्ड मिले
+
+Ajoutez DCS.exe dans les paramètres graphiques et choisissez « Performances élevées » pour imposer la carte dédiée.
+ग्राफ़िक्स सेटिंग में DCS.exe जोड़ें और डेडिकेटेड कार्ड इस्तेमाल कराने के लिए "उच्च परफ़ॉर्मेंस" चुनें।
+
+Ouvrir les graphiques
+ग्राफ़िक्स सेटिंग खोलें
+
+Resizable BAR (Smart Access Memory) semble désactivé
+Resizable BAR (Smart Access Memory) बंद लगता है
+
+Activez « Above 4G Decoding » et « Re-Size BAR » dans le BIOS. Gain moyen de 3 % sur 36 jeux chez TechSpot, résultats partagés dans DCS.
+BIOS में "Above 4G Decoding" और "Re-Size BAR" चालू करें। TechSpot के 36 गेम में औसतन 3% फ़ायदा, DCS में मिले-जुले नतीजे।
+
+{0} Go de mémoire vive
+{0} GB रैम
+
+32 Go sont conseillés pour DCS, 64 Go pour les grosses missions multijoueur.
+DCS के लिए 32 GB और बड़े मल्टीप्लेयर मिशन के लिए 64 GB की सलाह है।
+
+Une seule barrette de mémoire
+मेमोरी की सिर्फ़ एक स्टिक
+
+Deux barrettes activent le double canal, ce qui aide le processeur.
+दो स्टिक से ड्युअल चैनल चालू होता है, जिससे प्रोसेसर को मदद मिलती है।
+
+Mémoire {0} à {1} MT/s
+{0} मेमोरी {1} MT/s पर
+
+C'est une vitesse de base. Si vos barrettes sont vendues plus rapides, activez XMP ou EXPO dans le BIOS.
+यह बेस स्पीड है। अगर आपकी स्टिक ज़्यादा तेज़ बताई गई हैं, तो BIOS में XMP या EXPO चालू करें।
+
+Mémoire à {0} MT/s pour {1} annoncés
+मेमोरी {0} MT/s पर, बताई गई स्पीड {1}
+
+Activez XMP ou EXPO dans le BIOS.
+BIOS में XMP या EXPO चालू करें।
+
+Fichier d'échange désactivé
+पेज फ़ाइल बंद है
+
+DCS peut planter quand la mémoire est pleine. Remettez la gestion automatique.
+मेमोरी भर जाने पर DCS क्रैश हो सकता है। इसे फिर से ऑटोमैटिक करें।
+
+Ouvrir les réglages
+सेटिंग खोलें
+
+Fichier d'échange de {0} Go
+{0} GB की पेज फ़ाइल
+
+Avec moins de 64 Go de mémoire vive, le guide de dépannage du forum DCS conseille 32 Go sur le disque le plus rapide.
+64 GB से कम रैम होने पर, DCS फ़ोरम की समस्या-निवारण गाइड सबसे तेज़ डिस्क पर 32 GB की सलाह देती है।
+
+DCS est installé sur un disque dur mécanique
+DCS मैकेनिकल हार्ड डिस्क पर इंस्टॉल है
+
+Déplacez le jeu sur un SSD : les textures et le terrain sont chargés en plein vol.
+गेम को SSD पर ले जाएँ: टेक्सचर और इलाका उड़ान के दौरान लोड होते हैं।
+
+Il reste {0} Go sur le disque de DCS
+DCS की डिस्क पर {0} GB बचा है
+
+Gardez au moins 30 Go libres.
+कम से कम 30 GB खाली रखें।
+
+Ouvrir le stockage
+स्टोरेज सेटिंग खोलें
+
+DCS.exe est lancé en administrateur
+DCS.exe एडमिनिस्ट्रेटर के रूप में चलता है
+
+Décochez cette case dans Propriétés > Compatibilité de DCS.exe.
+DCS.exe के गुण > संगतता में यह बॉक्स हटाएँ।
+
+Optimisations plein écran désactivées pour DCS
+DCS के लिए फ़ुलस्क्रीन ऑप्टिमाइज़ेशन बंद हैं
+
+Cache de shaders antérieur à la dernière mise à jour de DCS
+शेडर कैश DCS के पिछले अपडेट से पुराना है
+
+{0} Mo. Le vider peut supprimer des saccades. Le premier chargement suivant sera plus long.
+{0} MB। इसे खाली करने से अटकना कम हो सकता है। अगली बार लोड होने में ज़्यादा समय लगेगा।
+
+Scripts d'export de mitrailleur (OH-6 ou UH-60) présents
+गनर एक्सपोर्ट स्क्रिप्ट (OH-6 या UH-60) मौजूद हैं
+
+Le guide de dépannage du forum DCS conseille de les retirer si vous n'utilisez pas ces mods.
+अगर आप ये मॉड इस्तेमाल नहीं करते, तो DCS फ़ोरम की समस्या-निवारण गाइड इन्हें हटाने की सलाह देती है।
+
+autoexec.cfg remplace des options graphiques
+autoexec.cfg ग्राफ़िक्स विकल्पों को बदल देता है
+
+{0}. Ces valeurs passent avant le menu de DCS et avant Loucetios.
+{0}। ये मान DCS के मेन्यू और Loucetios से पहले लागू होते हैं।
+
+{0} scripts d'export actifs
+{0} एक्सपोर्ट स्क्रिप्ट सक्रिय
+
+{0}. Ils ralentissent DCS pendant le vol, surtout en multijoueur. Dans chaque logiciel concerné, coupez l'export DCS que vous n'utilisez pas, puis comparez.
+{0}। ये उड़ान के दौरान DCS को धीमा करती हैं, ख़ासकर मल्टीप्लेयर में। हर सॉफ़्टवेयर में वह DCS एक्सपोर्ट बंद करें जो काम का नहीं, फिर तुलना करें।
+
+Scripts d'export actifs : {0}
+सक्रिय एक्सपोर्ट स्क्रिप्ट: {0}
+
+Ils ralentissent DCS pendant le vol. En cas de saccades, testez sans.
+ये उड़ान के दौरान DCS को धीमा करती हैं। गेम अटके तो इनके बिना जाँचें।
+
+Pilote graphique du {0}
+ग्राफ़िक्स ड्राइवर की तारीख: {0}
+
+Il a plus de neuf mois. Installez la dernière version depuis le site du fabricant.
+यह नौ महीने से ज़्यादा पुराना है। निर्माता की साइट से नया संस्करण इंस्टॉल करें।
+
+Génération d'images possible avec {0}
+{0} से फ़्रेम जनरेशन संभव है
+
+Le pilote ajoute des images intermédiaires : l'image paraît plus fluide, mais DCS ne calcule pas plus vite et la latence augmente. À essayer au-dessus de 50 images/s. Des défauts autour du cockpit sont possibles.
+ड्राइवर बीच के फ़्रेम जोड़ता है: तस्वीर ज़्यादा स्मूद लगती है, पर DCS तेज़ नहीं चलता और लेटेंसी बढ़ती है। 50 FPS से ऊपर आज़माएँ। कॉकपिट के आसपास गड़बड़ी दिख सकती है।
+
+OpenXR actif : {0}
+सक्रिय OpenXR: {0}
+
+Aucune couche OpenXR ajoutée.
+कोई OpenXR लेयर नहीं जोड़ी गई।
+
+Couches ajoutées : {0}. En VR, désactivez celles que vous n'utilisez pas.
+जोड़ी गई लेयर: {0}। VR में, जो काम की नहीं उन्हें बंद करें।
+
+Logiciels ouverts : {0}
+खुले सॉफ़्टवेयर: {0}
+
+En cas de saccades, fermez-les pour comparer.
+गेम अटके तो तुलना के लिए इन्हें बंद करें।
+
+Intégrité de la mémoire Windows activée
+Windows मेमोरी इंटीग्रिटी चालू है
+
+La couper a fait gagner environ 5 % en moyenne et 10 % dans Flight Simulator chez Tom's Hardware, mais réduit la protection contre les logiciels malveillants. Loucetios conseille de la garder. Sans rapport avec la vérification d'intégrité de DCS.
+Tom's Hardware के अनुसार इसे बंद करने से औसतन लगभग 5% और Flight Simulator में 10% फ़ायदा हुआ, पर मैलवेयर से सुरक्षा घटती है। Loucetios इसे चालू रखने की सलाह देता है। इसका DCS की इंटीग्रिटी जाँच से कोई संबंध नहीं।
+
+Rien à signaler
+सब ठीक है
+
+Aucun problème connu détecté sur ce PC.
+इस पीसी पर कोई ज्ञात समस्या नहीं मिली।
+
+Écriture refusée : fichier non autorisé.
+लिखने से मना किया गया: इस फ़ाइल की अनुमति नहीं है।
+
+Aucun réglage sélectionné.
+कोई सेटिंग नहीं चुनी गई।
+
+« {0} » a changé depuis l'analyse. Relancez l'analyse.
+"{0}" स्कैन के बाद बदल गया है। फिर से स्कैन करें।
+
+Aucune modification à annuler.
+वापस लेने के लिए कोई बदलाव नहीं है।
+
+Contrôle du fichier échoué. Rien n'a été modifié.
+फ़ाइल की जाँच असफल रही। कुछ नहीं बदला गया।
+
+Réglage inconnu : {0}
+अज्ञात सेटिंग: {0}
+
+Le pilote graphique a cessé de répondre
+ग्राफ़िक्स ड्राइवर ने जवाब देना बंद कर दिया
+
+Retirez l'overclocking de la carte graphique et réinstallez son pilote.
+ग्राफ़िक्स कार्ड की ओवरक्लॉकिंग हटाएँ और ड्राइवर फिर से इंस्टॉल करें।
+
+Mémoire insuffisante signalée par DCS
+DCS ने मेमोरी कम होने की सूचना दी
+
+Laissez le fichier d'échange en gestion automatique et baissez les textures.
+पेज फ़ाइल को ऑटोमैटिक रहने दें और टेक्सचर कम करें।
+
+Plantage lors de la dernière session ({0})
+पिछले सत्र में क्रैश ({0})
+
+Lancez la réparation de DCS. Si le plantage revient, essayez sans mods.
+DCS रिपेयर चलाएँ। अगर क्रैश फिर हो, तो मॉड के बिना आज़माएँ।
+
+La dernière session ne s'est pas fermée normalement
+पिछला सत्र सामान्य रूप से बंद नहीं हुआ
+
+DCS est encore ouvert, ou il s'est arrêté sans écrire la fin de son journal.
+DCS अब भी खुला है, या वह लॉग का अंत लिखे बिना रुक गया।
+
+Erreurs du script {0} : {1}
+स्क्रिप्ट {0} की त्रुटियाँ: {1}
+
+Mettez à jour le logiciel qui l'a installé, ou désinstallez-le si vous ne l'utilisez plus.
+जिस सॉफ़्टवेयर ने इसे इंस्टॉल किया उसे अपडेट करें, या काम का न हो तो हटा दें।
+
+Erreurs dans le journal : {0}
+लॉग में त्रुटियाँ: {0}
+
+Origines principales : {0}. DCS en écrit aussi sans conséquence visible.
+मुख्य स्रोत: {0}। DCS ऐसी त्रुटियाँ भी लिखता है जिनका कोई असर नहीं दिखता।
+
+Fichiers ajoutés dans l'installation de DCS
+DCS इंस्टॉलेशन में जोड़ी गई फ़ाइलें
+
+{0}. Ils peuvent faire échouer la vérification d'intégrité ou coûter des images par seconde. La réparation de DCS les signale.
+{0}। इनसे इंटीग्रिटी जाँच असफल हो सकती है या FPS घट सकता है। DCS रिपेयर इन्हें दिखाता है।
+
+Appareils ajoutés
+जोड़े गए विमान
+
+Mods techniques
+तकनीकी मॉड
+
+Services
+सेवाएँ
+
+{0}. Installés dans Saved Games. Un serveur peut refuser un joueur qui a des mods.
+{0}। Saved Games में इंस्टॉल हैं। कोई सर्वर मॉड वाले खिलाड़ी को मना कर सकता है।
+
+Anciens journaux et rapports de plantage
+पुराने लॉग और क्रैश रिपोर्ट
+
+Plus de 7 jours, dans Logs
+7 दिन से पुराने, Logs में
+
+Replays multijoueur automatiques
+ऑटोमैटिक मल्टीप्लेयर रीप्ले
+
+Plus de 30 jours, dans Tracks\Multiplayer
+30 दिन से पुराने, Tracks\Multiplayer में
+
+Anciennes mesures de Loucetios
+Loucetios के पुराने माप
+
+Plus de 90 jours, dans Logs
+90 दिन से पुराने, Logs में
+
+Ce fichier n'est pas une sauvegarde de Loucetios.
+यह फ़ाइल Loucetios का बैकअप नहीं है।
+
+DCS est passé de la version {0} à {1}
+DCS संस्करण {0} से {1} पर आ गया है
+
+Vos options graphiques n'ont pas changé.
+आपके ग्राफ़िक्स विकल्प नहीं बदले हैं।
+
+ et {0} autres
+ और {0} अन्य
+
+Options différentes depuis la dernière analyse : {0}{1}.
+पिछले स्कैन के बाद बदले विकल्प: {0}{1}।
+
+ Préréglages officiels de DCS : 
+ DCS के आधिकारिक प्रीसेट: 
+
+Environ 15 % du temps de rendu sur un banc d'essai public.{0}désactivé en Bas et Moyen.
+एक सार्वजनिक बेंचमार्क में रेंडर समय का लगभग 15%।{0}निम्न और मध्यम में बंद।
+
+Environ 10 % du temps de rendu sur un banc d'essai public.
+एक सार्वजनिक बेंचमार्क में रेंडर समय का लगभग 10%।
+
+Environ 8 % du temps de rendu sur un banc d'essai public.
+एक सार्वजनिक बेंचमार्क में रेंडर समय का लगभग 8%।
+
+Charge la carte graphique et crée des artefacts.{0}désactivé en Bas, Moyen et VR.
+ग्राफ़िक्स कार्ड पर भार डालता है और तस्वीर में गड़बड़ी लाता है।{0}निम्न, मध्यम और VR में बंद।
+
+Charge la carte graphique et le processeur. La résolution des ombres double à chaque cran (1024, 2048, 4096, 8192).
+ग्राफ़िक्स कार्ड और प्रोसेसर पर भार डालता है। हर स्तर पर छाया का रिज़ॉल्यूशन दोगुना होता है (1024, 2048, 4096, 8192)।
+
+Gain visuel faible selon les retours de joueurs.
+खिलाड़ियों के अनुसार दिखने में मामूली फ़ायदा।
+
+DCS le désactive lui-même quand les ombres sont plates ou coupées.
+जब छाया सपाट या बंद हो, तो DCS इसे ख़ुद बंद कर देता है।
+
+Gain visuel faible.{0}désactivé en Bas, Moyen et VR.
+दिखने में मामूली फ़ायदा।{0}निम्न, मध्यम और VR में बंद।
+
+Effet de lumière calculé par la carte graphique.{0}désactivé en Bas.
+ग्राफ़िक्स कार्ड से बनने वाला प्रकाश प्रभाव।{0}निम्न में बंद।
+
+Éclairage indirect du cockpit.{0}désactivé en Bas, Moyen et VR.
+कॉकपिट की अप्रत्यक्ष रोशनी।{0}निम्न, मध्यम और VR में बंद।
+
+Effet derrière les réacteurs, visible surtout en vue externe.
+इंजनों के पीछे का प्रभाव, जो ज़्यादातर बाहरी दृश्य में दिखता है।
+
+Coûte du rendu et réduit la netteté. Désactivé dans tous les préréglages de DCS.
+रेंडर समय लेता है और स्पष्टता घटाता है। DCS के सभी प्रीसेट में बंद।
+
+Coûte du rendu et floute l'image. Désactivé dans tous les préréglages de DCS.
+रेंडर समय लेता है और तस्वीर धुंधली करता है। DCS के सभी प्रीसेट में बंद।
+
+Désactivé dans tous les préréglages de DCS.
+DCS के सभी प्रीसेट में बंद।
+
+Chaque véhicule est simulé par le processeur.
+हर वाहन का सिमुलेशन प्रोसेसर करता है।
+
+Moins d'arbres à afficher au loin. DCS utilise 0,7 en préréglage Moyen.
+दूर के कम पेड़ दिखाने पड़ते हैं। DCS मध्यम प्रीसेट में 0.7 रखता है।
+
+L'herbe n'est visible qu'au ras du sol.
+घास सिर्फ़ ज़मीन के बहुत पास दिखती है।
+
+Peu visible en vol. DCS utilise 1 en préréglage Bas.
+उड़ान में मुश्किल से दिखता है। DCS निम्न प्रीसेट में 1 रखता है।
+
+Les rétroviseurs redessinent la scène une seconde fois.
+शीशे पूरे दृश्य को दूसरी बार बनाते हैं।
+
+Les écrans du cockpit ne sont plus redessinés à chaque image. Ils peuvent paraître moins fluides.
+कॉकपिट के डिस्प्ले हर फ़्रेम पर दोबारा नहीं बनते। वे कम स्मूद लग सकते हैं।
+
+Réduit la définition des écrans du cockpit.
+कॉकपिट डिस्प्ले का रिज़ॉल्यूशन घटाता है।
+
+Coût très faible sur une carte récente : inutile de s'en priver.
+नए कार्ड पर इसका ख़र्च बहुत कम है: इसे छोड़ने की ज़रूरत नहीं।
+
+La synchro verticale peut diviser la cadence par deux dès que l'écran n'est plus suivi. Des déchirures d'image sont possibles sans écran FreeSync ou G-Sync.
+जब पीसी स्क्रीन की रफ़्तार नहीं पकड़ पाता, तो वर्टिकल सिंक FPS को आधा कर सकता है। FreeSync या G-Sync स्क्रीन के बिना तस्वीर कटी हुई दिख सकती है।
+
+La limite actuelle ({0}) est inférieure à ce que l'affichage peut montrer.
+मौजूदा सीमा ({0}) स्क्रीन की क्षमता से कम है।
+
+Le coût augmente avec le carré de la valeur : {0} = {1} fois plus de pixels.
+ख़र्च मान के वर्ग के साथ बढ़ता है: {0} = {1} गुना पिक्सेल।
+
+Effet lumineux facultatif.
+वैकल्पिक चमक प्रभाव।
+
+Ne calcule pas les pixels que les lentilles cachent.
+लेंस से छिपे पिक्सेल की गणना नहीं करता।
+
+Net au centre, allégé sur les bords. Le casque ou son logiciel OpenXR doit le prendre en charge. Aide la carte graphique, mais charge plus le processeur.
+बीच में स्पष्ट, किनारों पर हल्का। हेडसेट या उसके OpenXR सॉफ़्टवेयर में इसका समर्थन होना चाहिए। ग्राफ़िक्स कार्ड को मदद मिलती है, पर प्रोसेसर पर भार बढ़ता है।
+
+Mode le moins coûteux selon l'éditeur. Les trajectoires sont un peu moins précises. Pour un gain maximal, coupez l'enregistrement dans les options Tacview.
+निर्माता के अनुसार सबसे कम ख़र्च वाला मोड। उड़ान-पथ थोड़े कम सटीक होते हैं। सबसे ज़्यादा फ़ायदे के लिए Tacview विकल्पों में रिकॉर्डिंग बंद करें।
+
+Expérimental : moins d'objets lointains à traiter. Des joueurs signalent moins de saccades, sans mesure publiée. Peut réduire la portée des nacelles de visée.
+प्रायोगिक: दूर की कम वस्तुएँ। खिलाड़ी कम अटकने की बात कहते हैं, पर कोई प्रकाशित माप नहीं है। टारगेटिंग पॉड की रेंज घट सकती है।
+
+Moins d'écritures disque en vol. Gain faible selon Eagle Dynamics. Vous n'aurez plus de replays exploitables.
+उड़ान में डिस्क पर कम लिखा जाता है। Eagle Dynamics के अनुसार मामूली फ़ायदा। इसके बाद काम के रीप्ले नहीं मिलेंगे।
+
+très juste
+बहुत मुश्किल से पर्याप्त
+
+juste
+मुश्किल से पर्याप्त
+
+suffisante
+पर्याप्त
+
+confortable
+आरामदायक
+
+limité
+सीमित
+
+moyen
+औसत
+
+rapide
+तेज़
+
+très rapide
+बहुत तेज़
+
+Objectif visé : {0} images/s. Carte graphique {1} pour cette définition, processeur {2} pour DCS.
+लक्ष्य: {0} FPS। इस रिज़ॉल्यूशन के लिए ग्राफ़िक्स कार्ड {1}, DCS के लिए प्रोसेसर {2}।
+
+ Carte graphique non répertoriée : estimation d'après sa mémoire.
+ ग्राफ़िक्स कार्ड सूची में नहीं है: उसकी मेमोरी से अनुमान लगाया गया।
+
+ Processeur non répertorié : niveau moyen supposé.
+ प्रोसेसर सूची में नहीं है: औसत स्तर माना गया।
+
+Le jeu est calculé en définition réduite puis agrandi. Gain net si la carte graphique est la limite, nul si c'est le processeur.
+गेम कम रिज़ॉल्यूशन पर बनता है, फिर बड़ा किया जाता है। अगर ग्राफ़िक्स कार्ड सीमा है तो साफ़ फ़ायदा, प्रोसेसर सीमा है तो कोई फ़ायदा नहीं।
+
+DCS associe toujours cet anti-aliasing à ce type de mise à l'échelle.
+DCS इस तरह की अपस्केलिंग के साथ हमेशा यही एंटी-एलियासिंग लगाता है।
+
+Le MSAA est l'anti-aliasing le plus coûteux de DCS.
+MSAA, DCS की सबसे ज़्यादा ख़र्च वाली एंटी-एलियासिंग है।
+
+{0} En dessous de 0,6, les écrans du cockpit deviennent difficiles à lire.
+{0} 0.6 से नीचे कॉकपिट के डिस्प्ले पढ़ना मुश्किल हो जाता है।
+
+Gain important signalé au-dessus des villes et des forêts. DCS utilise « Plates » en préréglages Bas, Moyen et VR.
+शहरों और जंगलों के ऊपर बड़ा फ़ायदा बताया गया है। DCS निम्न, मध्यम और VR प्रीसेट में "सपाट" रखता है।
+
+Réglage qui pèse le plus sur le processeur. Bâtiments affichés jusqu'à 10 km (Basse), 15 (Moyenne), 20 (Haute), 25 (Ultra) ou 30 (Extrême).
+प्रोसेसर पर सबसे ज़्यादा भार डालने वाली सेटिंग। इमारतें 10 किमी (निम्न), 15 (मध्यम), 20 (उच्च), 25 (अल्ट्रा) या 30 (एक्सट्रीम) तक दिखती हैं।
+
+{0} Go de mémoire vidéo. Quand elle déborde, DCS saccade.
+{0} GB वीडियो मेमोरी। इसके भर जाने पर DCS अटकता है।
+
+Adapté à {0} Go de mémoire vive, à raison de 2 km par Go.
+{0} GB रैम के हिसाब से, हर GB पर 2 किमी।
+
+Composant limitant inconnu : Loucetios doit rester ouvert pendant le vol pour surveiller le PC.
+सीमित करने वाला हिस्सा अज्ञात: पीसी की निगरानी के लिए उड़ान के दौरान Loucetios खुला रहना चाहिए।
+
+Carte graphique occupée à {0} %.
+ग्राफ़िक्स कार्ड {0}% व्यस्त।
+
+La mémoire vive est presque pleine. {0}
+रैम लगभग भर चुकी है। {0}
+
+Fermez des logiciels. Si cela se répète, passez à 32 ou 64 Go de mémoire vive.
+कुछ सॉफ़्टवेयर बंद करें। अगर ऐसा बार-बार हो, तो 32 या 64 GB रैम लें।
+
+La mémoire vidéo est pleine à {0} %. {1}
+वीडियो मेमोरी {0}% भरी है। {1}
+
+Baissez les textures. Pour un achat, visez une carte avec plus de mémoire vidéo.
+टेक्सचर कम करें। नया कार्ड लेना हो तो ज़्यादा वीडियो मेमोरी वाला लें।
+
+La limite de {0} images/s est atteinte. {1}
+{0} FPS की सीमा तक पहुँच गए। {1}
+
+Ce PC a de la marge : montez la qualité ou relevez la limite.
+इस पीसी में गुंजाइश है: क्वालिटी या सीमा बढ़ाएँ।
+
+La carte graphique limite. {0}
+ग्राफ़िक्स कार्ड सीमा है। {0}
+
+Baissez l'échelle de rendu, les nuages, l'occlusion ambiante ou les ombres. Pour un achat, la carte graphique passe en premier.
+रेंडर स्केल, बादल, एम्बिएंट ऑक्लूज़न या छाया कम करें। ख़रीदना हो तो पहले ग्राफ़िक्स कार्ड।
+
+Le processeur ou les scripts limitent. {0}
+प्रोसेसर या स्क्रिप्ट सीमा हैं। {0}
+
+Baissez la distance de visibilité, le trafic civil et les scripts d'export. Pour un achat, le processeur passe en premier ; une nouvelle carte graphique n'apporterait presque rien.
+दृश्यता दूरी, नागरिक यातायात और एक्सपोर्ट स्क्रिप्ट कम करें। ख़रीदना हो तो पहले प्रोसेसर; नए ग्राफ़िक्स कार्ड से लगभग कुछ नहीं मिलेगा।
+
+Processeur et carte graphique sont proches de l'équilibre. {0}
+प्रोसेसर और ग्राफ़िक्स कार्ड लगभग संतुलित हैं। {0}
+
+Aucun composant ne limite nettement.
+कोई भी हिस्सा साफ़ तौर पर सीमा नहीं है।
+
+Recherche guidée.
+निर्देशित खोज।
+
+Activé
+चालू
+
+Désactivé
+बंद
+
+{0} km
+{0} किमी
+
+Option absente : {0}
+विकल्प नहीं मिला: {0}
+
+Valeur Lua refusée : {0}
+Lua मान अस्वीकार: {0}
+
+« options » attendu
+"options" अपेक्षित था
+
+contenu inattendu après la table
+टेबल के बाद अनपेक्षित सामग्री
+
+table non fermée
+टेबल बंद नहीं है
+
+« , » ou « } » attendu
+"," या "}" अपेक्षित था
+
+valeur attendue
+मान अपेक्षित था
+
+chaîne non fermée
+स्ट्रिंग बंद नहीं है
+
+« {0} » attendu
+"{0}" अपेक्षित था
+
+commentaire non fermé
+टिप्पणी बंद नहीं है
+
+options.lua, ligne {0} : {1}
+options.lua, पंक्ति {0}: {1}
+
+Donnez un nom au preset.
+प्रीसेट को एक नाम दें।
+
+Aucune option à enregistrer.
+सेव करने के लिए कोई विकल्प नहीं है।
+
+Un preset porte déjà ce nom.
+इस नाम का प्रीसेट पहले से है।
+
+Ce fichier n'est pas un preset de Loucetios.
+यह फ़ाइल Loucetios का प्रीसेट नहीं है।
+
+Ce code n'est pas un preset de Loucetios.
+यह कोड Loucetios का प्रीसेट नहीं है।
+
+Ce code est trop grand.
+यह कोड बहुत बड़ा है।
+
+Ce code est incomplet ou abîmé.
+यह कोड अधूरा या ख़राब है।
+
+Preset « {0} ».
+प्रीसेट "{0}"।
+
+Sans nom
+बिना नाम
+
+Nom de script non reconnu.
+स्क्रिप्ट का नाम पहचाना नहीं गया।
+
+Aucun script d'export à gérer.
+संभालने के लिए कोई एक्सपोर्ट स्क्रिप्ट नहीं है।
+
+Loucetios - rapport du {0}
+Loucetios - {0} की रिपोर्ट
+
+de type inconnu
+अज्ञात प्रकार की
+
+DCS {0} ({1}), disque {2}, {3} mods dans Saved Games
+DCS {0} ({1}), डिस्क {2}, Saved Games में {3} मॉड
+
+écran
+स्क्रीन
+
+Profil {0} ({1})
+प्रोफ़ाइल {0} ({1})
+
+  Aucun changement proposé.
+  कोई बदलाव सुझाया नहीं गया।
+
+Constats
+नतीजे
+
+Éléments non détectés
+जो नहीं मिला
+
+non détecté
+नहीं मिला
+
+{0} ({1} cœurs, {2} threads)
+{0} ({1} कोर, {2} थ्रेड)
+
+Processeur : {0}
+प्रोसेसर: {0}
+
+, {0} Go
+, {0} GB
+
+Carte graphique : {0}
+ग्राफ़िक्स कार्ड: {0}
+
+ du {0}
+, तारीख {0}
+
+Pilote : {0}
+ड्राइवर: {0}
+
+ à {0} MT/s
+, {0} MT/s पर
+
+{0} Go {1}{2}
+{0} GB {1}{2}
+
+Mémoire vive : {0}
+रैम: {0}
+
+{0} x {1} à {2} Hz
+{0} x {1}, {2} Hz पर
+
+Écran : {0}
+स्क्रीन: {0}
+
+Windows : {0}
+Windows: {0}
+
+Performances
+परफ़ॉर्मेंस
+
+Équilibré
+संतुलित
+
+Qualité
+क्वालिटी
+
+Fort
+ज़्यादा
+
+Moyen
+मध्यम
+
+Faible
+कम
+
+Écriture refusée : ce chemin appartient à l'installation de DCS.
+लिखने से मना किया गया: यह पथ DCS इंस्टॉलेशन का है।
+
+Écriture refusée : « {0} » est un lien vers un autre dossier.
+लिखने से मना किया गया: "{0}" किसी दूसरे फ़ोल्डर का लिंक है।
+
+Processeur
+प्रोसेसर
+
+Carte graphique
+ग्राफ़िक्स कार्ड
+
+Mémoire vive
+रैम
+
+Écran
+स्क्रीन
+
+Dossier DCS
+DCS फ़ोल्डर
+
+Le plus d'images par seconde. Les effets coûteux sont réduits.
+सबसे ज़्यादा FPS। भारी प्रभाव कम किए जाते हैं।
+
+Un jeu fluide qui garde une belle image.
+अच्छी तस्वीर के साथ स्मूद गेम।
+
+La plus belle image que votre PC peut suivre.
+आपके पीसी के लिए सबसे अच्छी तस्वीर।
+
+Sur écran
+स्क्रीन पर
+
+En VR
+VR में
+
+Accueil
+होम
+
+Réglages DCS
+DCS सेटिंग
+
+Mesures
+माप
+
+Mode vol
+उड़ान मोड
+
+Mes presets
+मेरे प्रीसेट
+
+Scripts et mods
+स्क्रिप्ट और मॉड
+
+PC et Windows
+पीसी और Windows
+
+Entretien
+रखरखाव
+
+Optimiser DCS
+DCS ऑप्टिमाइज़ करें
+
+Annuler la dernière application
+पिछला बदलाव वापस लें
+
+Vider le cache de shaders
+शेडर कैश खाली करें
+
+Exporter le rapport
+रिपोर्ट एक्सपोर्ट करें
+
+Relancer l'analyse
+फिर से स्कैन करें
+
+Tout cocher
+सभी चुनें
+
+Tout décocher
+सभी हटाएँ
+
+Voir le détail
+विवरण देखें
+
+Voir les conseils pour le PC
+पीसी के लिए सलाह देखें
+
+Enregistrer mes réglages actuels
+मेरी मौजूदा सेटिंग सेव करें
+
+Enregistrer la proposition cochée
+चुना हुआ सुझाव सेव करें
+
+Appliquer ce preset
+यह प्रीसेट लागू करें
+
+Renommer
+नाम बदलें
+
+Supprimer
+हटाएँ
+
+Importer
+इंपोर्ट करें
+
+Partager
+शेयर करें
+
+Votre PC
+आपका पीसी
+
+Que voulez-vous privilégier ?
+आपके लिए क्या ज़्यादा ज़रूरी है?
+
+Comment jouez-vous ?
+आप कैसे खेलते हैं?
+
+Décochez ce que vous voulez garder tel quel. Le profil se choisit sur l'accueil.
+जो वैसा ही रखना है उसका निशान हटाएँ। प्रोफ़ाइल होम पेज पर चुनी जाती है।
+
+Un preset garde toutes vos options graphiques sous un nom. Créez-en autant que vous voulez.
+प्रीसेट आपके सभी ग्राफ़िक्स विकल्प एक नाम से रखता है। जितने चाहें उतने बनाएँ।
+
+Version {0}
+संस्करण {0}
+
+Réglage
+सेटिंग
+
+Actuel
+मौजूदा
+
+Proposé
+सुझाव
+
+Impact
+असर
+
+Pourquoi
+क्यों
+
+Priorité
+प्राथमिकता
+
+Constat
+नतीजा
+
+Que faire
+क्या करें
+
+Nom
+नाम
+
+Enregistré le
+सेव की तारीख
+
+Par rapport à vos réglages actuels
+आपकी मौजूदा सेटिंग की तुलना में
+
+Lecture seule : rien n'est modifié pendant l'analyse.
+सिर्फ़ पढ़ना: स्कैन के दौरान कुछ नहीं बदलता।
+
+Analyse en cours...
+स्कैन हो रहा है...
+
+L'analyse a échoué
+स्कैन असफल रहा
+
+Non détecté
+नहीं मिला
+
+Limité pour DCS
+DCS के लिए सीमित
+
+Moyen pour DCS
+DCS के लिए औसत
+
+Rapide pour DCS
+DCS के लिए तेज़
+
+Très rapide pour DCS
+DCS के लिए बहुत तेज़
+
+Très juste
+बहुत मुश्किल से पर्याप्त
+
+Juste
+मुश्किल से पर्याप्त
+
+Suffisante
+पर्याप्त
+
+Confortable
+आरामदायक
+
+{0} Go {1}
+{0} GB {1}
+
+Juste : 32 Go conseillés
+कम: 32 GB की सलाह
+
+, objectif {0}
+, लक्ष्य {0} FPS
+
+DCS World n'a pas été trouvé
+DCS World नहीं मिला
+
+Lancez le jeu une fois, fermez-le, puis cliquez sur « Relancer l'analyse ».
+गेम एक बार चलाएँ, बंद करें, फिर "फिर से स्कैन करें" पर क्लिक करें।
+
+Vos réglages correspondent déjà à ce profil
+आपकी सेटिंग पहले से इस प्रोफ़ाइल जैसी हैं
+
+1 réglage conseillé
+1 सेटिंग की सलाह
+
+{0} réglages conseillés
+{0} सेटिंग की सलाह
+
+, dont {0} à fort impact
+, जिनमें {0} का असर ज़्यादा है
+
+DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».
+DCS {0}। जब तक आप "DCS ऑप्टिमाइज़ करें" पर क्लिक नहीं करते, कुछ नहीं बदलता।
+
+Lecture des réglages DCS impossible
+DCS की सेटिंग पढ़ी नहीं जा सकीं
+
+Correct
+ठीक
+
+À savoir
+जानकारी
+
+Conseillé
+सलाह
+
+Important
+ज़रूरी
+
+Réglages DCS ({0})
+DCS सेटिंग ({0})
+
+PC et Windows ({0})
+पीसी और Windows ({0})
+
+Rien d'urgent sur ce PC.
+इस पीसी पर कुछ भी ज़रूरी नहीं है।
+
+1 point à revoir. Rien ne change sans votre accord.
+1 बात देखने लायक है। आपकी सहमति के बिना कुछ नहीं बदलता।
+
+{0} points à revoir. Rien ne change sans votre accord.
+{0} बातें देखने लायक हैं। आपकी सहमति के बिना कुछ नहीं बदलता।
+
+  Non détecté : {0}.
+  नहीं मिला: {0}।
+
+Optimiser DCS (1 réglage)
+DCS ऑप्टिमाइज़ करें (1 सेटिंग)
+
+Optimiser DCS ({0} réglages)
+DCS ऑप्टिमाइज़ करें ({0} सेटिंग)
+
+Fermez DCS et son lanceur, puis recommencez.
+DCS और उसका लॉन्चर बंद करें, फिर दोबारा कोशिश करें।
+
+{0} réglage(s) appliqué(s). Lancez DCS pour voir le résultat. Vous pouvez tout annuler ici.
+{0} सेटिंग लागू हुईं। नतीजा देखने के लिए DCS चलाएँ। आप यहाँ सब वापस ले सकते हैं।
+
+ {0} modifié(s) depuis dans DCS, laissé(s) tel(s) quel(s).
+ {0} सेटिंग बाद में DCS में बदली गई थीं, इसलिए वैसी ही छोड़ी गईं।
+
+{0} réglage(s) rétabli(s).{1}
+{0} सेटिंग वापस लाई गईं।{1}
+
+Identique
+एक जैसा
+
+1 réglage différent
+1 सेटिंग अलग
+
+{0} réglages différents
+{0} सेटिंग अलग
+
+Mes presets ({0})
+मेरे प्रीसेट ({0})
+
+Nom du preset
+प्रीसेट का नाम
+
+Le preset « {0} » existe déjà. Le remplacer ?
+प्रीसेट "{0}" पहले से है। क्या इसे बदलें?
+
+Preset « {0} » enregistré.
+प्रीसेट "{0}" सेव हुआ।
+
+Vos réglages sont déjà ceux de « {0} ».
+आपकी सेटिंग पहले से "{0}" जैसी हैं।
+
+Preset « {0} » appliqué : {1} réglage(s) modifié(s). L'ancien fichier est sauvegardé.
+प्रीसेट "{0}" लागू हुआ: {1} सेटिंग बदलीं। पुरानी फ़ाइल का बैकअप रखा गया है।
+
+Nouveau nom
+नया नाम
+
+Preset renommé.
+प्रीसेट का नाम बदला गया।
+
+Supprimer le preset « {0} » ?
+क्या प्रीसेट "{0}" हटाएँ?
+
+Preset supprimé. Vos réglages DCS n'ont pas changé.
+प्रीसेट हटाया गया। आपकी DCS सेटिंग नहीं बदलीं।
+
+Preset Loucetios|*{0}
+Loucetios प्रीसेट|*{0}
+
+Preset importé, sans sa définition d'écran. Rien n'est encore appliqué.
+प्रीसेट इंपोर्ट हुआ, स्क्रीन रिज़ॉल्यूशन के बिना। अभी कुछ लागू नहीं हुआ।
+
+Preset enregistré dans un fichier à partager.
+प्रीसेट शेयर करने लायक फ़ाइल में सेव हुआ।
+
+Enregistrer
+सेव करें
+
+Vider le cache de shaders de DCS ({0} Mo) ?\n\nDCS le recrée tout seul. Le prochain chargement sera plus long.
+क्या DCS का शेडर कैश ({0} MB) खाली करें?\n\nDCS इसे ख़ुद दोबारा बनाता है। अगली बार लोड होने में ज़्यादा समय लगेगा।
+
+{0} fichiers de cache supprimés.
+{0} कैश फ़ाइलें हटाई गईं।
+
+Fichier texte|*.txt
+टेक्स्ट फ़ाइल|*.txt
+
+Rapport enregistré. Il ne contient ni votre nom, ni vos dossiers.
+रिपोर्ट सेव हुई। इसमें न आपका नाम है, न आपके फ़ोल्डर।
+
+Passer Windows en « Meilleures performances » pendant le vol
+उड़ान के दौरान Windows को "सर्वश्रेष्ठ परफ़ॉर्मेंस" पर रखें
+
+Donner la priorité à DCS sur les autres logiciels
+DCS को दूसरे सॉफ़्टवेयर से ज़्यादा प्राथमिकता दें
+
+Activer la mesure
+माप चालू करें
+
+Actualiser
+रिफ़्रेश करें
+
+Commencer la recherche guidée
+निर्देशित खोज शुरू करें
+
+Arrêter la recherche
+खोज रोकें
+
+Mettre en pause
+रोकें
+
+Mesurer le coût des scripts
+स्क्रिप्ट का ख़र्च मापें
+
+Lancer DCS
+DCS चलाएँ
+
+Actualiser la liste
+सूची रिफ़्रेश करें
+
+Régler Windows pour le jeu
+गेम के लिए Windows सेट करें
+
+Annuler les réglages Windows
+Windows सेटिंग वापस लें
+
+Créer les presets par situation
+स्थिति के अनुसार प्रीसेट बनाएँ
+
+Copier le code
+कोड कॉपी करें
+
+Importer un code
+कोड इंपोर्ट करें
+
+Envoyer à la Corbeille
+रीसायकल बिन में भेजें
+
+Sauvegarder commandes et réglages
+कंट्रोल और सेटिंग का बैकअप लें
+
+Restaurer une sauvegarde
+बैकअप वापस लाएँ
+
+Réparer DCS
+DCS रिपेयर करें
+
+Automatique
+ऑटोमैटिक
+
+{0} images/s
+{0} FPS
+
+Objectif
+लक्ष्य
+
+Vol
+उड़ान
+
+Durée
+अवधि
+
+Images/s
+FPS
+
+1 % bas
+सबसे कम 1%
+
+Saccades/min
+अटकना/मिनट
+
+Écart avec le vol d'avant
+पिछली उड़ान से अंतर
+
+Script
+स्क्रिप्ट
+
+Par seconde
+प्रति सेकंड
+
+Pire appel
+सबसे धीमी कॉल
+
+Script d'export
+एक्सपोर्ट स्क्रिप्ट
+
+État
+स्थिति
+
+Coût au dernier vol mesuré
+पिछली मापी गई उड़ान में ख़र्च
+
+Logiciels ouverts à fermer pendant le vol
+उड़ान के दौरान बंद किए जाने वाले सॉफ़्टवेयर
+
+Fichiers
+फ़ाइलें
+
+Lesquels
+कौन सी
+
+Taille
+साइज़
+
+Loucetios demande aux logiciels cochés de se fermer, lance DCS, puis remet tout en place quand vous quittez le jeu. Enregistrez votre travail avant.
+Loucetios चुने हुए सॉफ़्टवेयर को बंद होने को कहता है, DCS चलाता है, और गेम छोड़ने पर सब कुछ वापस रख देता है। पहले अपना काम सेव करें।
+
+Un script en pause n'est plus chargé par DCS. Le logiciel concerné ne reçoit alors plus les données du vol.
+रोकी गई स्क्रिप्ट को DCS लोड नहीं करता। तब उससे जुड़े सॉफ़्टवेयर को उड़ान का डेटा नहीं मिलता।
+
+Mods et journal de DCS
+DCS के मॉड और लॉग
+
+Rien n'est effacé définitivement : les fichiers cochés partent à la Corbeille.
+कुछ भी हमेशा के लिए नहीं मिटता: चुनी हुई फ़ाइलें रीसायकल बिन में जाती हैं।
+
+Commandes, réglages et réparation
+कंट्रोल, सेटिंग और रिपेयर
+
+La sauvegarde garde vos touches, vos vues et vos options, sans vos identifiants DCS.
+बैकअप में आपके बटन, दृश्य और विकल्प रहते हैं, DCS लॉगिन नहीं।
+
+DCS tourne encore en mode vol. Si vous fermez Loucetios, vos logiciels et le mode d'alimentation seront remis en place au prochain lancement.
+DCS अब भी उड़ान मोड में चल रहा है। अगर आप Loucetios बंद करते हैं, तो आपके सॉफ़्टवेयर और पावर मोड अगली बार चलाने पर वापस आएँगे।
+
+Le dernier mode vol avait été interrompu. Vos logiciels et le mode d'alimentation sont remis en place.
+पिछला उड़ान मोड बीच में रुक गया था। आपके सॉफ़्टवेयर और पावर मोड वापस रख दिए गए हैं।
+
+  Réglages Windows non lus ({0}).
+  Windows सेटिंग पढ़ी नहीं जा सकीं ({0})।
+
+Trop court (moins de 1 min)
+बहुत छोटी (1 मिनट से कम)
+
+, autre mission
+, दूसरा मिशन
+
+, multi
+, मल्टी
+
+Mesures ({0})
+माप ({0})
+
+Désactiver la mesure
+माप बंद करें
+
+Aucun vol mesuré
+कोई मापी गई उड़ान नहीं
+
+Activez la mesure, laissez Loucetios ouvert, volez au moins une minute, puis revenez ici.
+माप चालू करें, Loucetios खुला रखें, कम से कम एक मिनट उड़ें, फिर यहाँ लौटें।
+
+ Carte graphique : {0} °C au maximum.
+ ग्राफ़िक्स कार्ड: अधिकतम {0} °C।
+
+{0} ms
+{0} ms
+
+Non mesuré pour ce vol
+इस उड़ान में नहीं मापा गया
+
+Surveillance : DCS n'est pas lancé.
+निगरानी: DCS नहीं चल रहा है।
+
+ Go
+ GB
+
+En direct : carte graphique {0}, {1}, mémoire vidéo {2}, mémoire vive libre {3}.
+लाइव: ग्राफ़िक्स कार्ड {0}, {1}, वीडियो मेमोरी {2}, खाली रैम {3}।
+
+non lue
+पढ़ा नहीं गया
+
+Actif
+सक्रिय
+
+En pause
+रुकी हुई
+
+Non mesuré
+नहीं मापा गया
+
+{0} ms par seconde, pire appel {1} ms
+{0} ms प्रति सेकंड, सबसे धीमी कॉल {1} ms
+
+Arrêter la mesure des scripts
+स्क्रिप्ट मापना रोकें
+
+Réactiver
+फिर चालू करें
+
+Aucun
+कोई नहीं
+
+{0} Mo
+{0} MB
+
+Mesure activée. Laissez Loucetios ouvert, volez au moins une minute, puis cliquez sur « Actualiser ».
+माप चालू है। Loucetios खुला रखें, कम से कम एक मिनट उड़ें, फिर "रिफ़्रेश करें" पर क्लिक करें।
+
+Mesure désactivée. Le script de Loucetios est retiré de DCS.
+माप बंद है। Loucetios की स्क्रिप्ट DCS से हटा दी गई है।
+
+Mesure des scripts activée. Volez au moins une minute, puis regardez la page « Mesures ».
+स्क्रिप्ट का माप चालू है। कम से कम एक मिनट उड़ें, फिर "माप" पेज देखें।
+
+Mesure des scripts arrêtée.
+स्क्रिप्ट का माप रोका गया।
+
+{0} est en pause. Vous pouvez le réactiver ici.
+{0} रुकी हुई है। आप इसे यहाँ फिर चालू कर सकते हैं।
+
+{0} est réactivé.
+{0} फिर से चालू है।
+
+Recherche guidée : il faut d'abord un vol mesuré d'au moins une minute.
+निर्देशित खोज: पहले कम से कम एक मिनट की मापी गई उड़ान चाहिए।
+
+Recherche guidée : un seul réglage change entre deux vols. Il est gardé s'il fait gagner au moins 3 %. Refaites toujours le même vol, sinon la comparaison ne vaut rien.
+निर्देशित खोज: दो उड़ानों के बीच सिर्फ़ एक सेटिंग बदलती है। कम से कम 3% फ़ायदा हो तो उसे रखा जाता है। हमेशा वही उड़ान दोहराएँ, वरना तुलना बेकार है।
+
+Essayer le réglage suivant
+अगली सेटिंग आज़माएँ
+
+Comparer et continuer
+तुलना करें और आगे बढ़ें
+
+{0} réglage(s) essayé(s) sur {1}, {2} gardé(s). Meilleur vol : {3} images/s. 
+{1} में से {0} सेटिंग आज़माई गईं, {2} रखी गईं। सबसे अच्छी उड़ान: {3} FPS। 
+
+ Refaites le même vol, au moins une minute.
+ वही उड़ान दोहराएँ, कम से कम एक मिनट।
+
+ Vol mesuré : {0} images/s.
+ मापी गई उड़ान: {0} FPS।
+
+Essai en cours : {0}.{1}
+अभी जाँच में: {0}।{1}
+
+Recherche terminée.
+खोज पूरी हुई।
+
+{0} gardé. 
+{0} रखी गई। 
+
+{0} : gain inférieur à 3 %, valeur d'origine remise. 
+{0}: फ़ायदा 3% से कम, मूल मान वापस रखा गया। 
+
+Essai suivant : {0}. Refaites le même vol.
+अगली जाँच: {0}। वही उड़ान दोहराएँ।
+
+Recherche arrêtée. Les réglages déjà gardés restent en place.
+खोज रोकी गई। जो सेटिंग रखी जा चुकी हैं वे बनी रहेंगी।
+
+DCS est déjà lancé.
+DCS पहले से चल रहा है।
+
+DCS est fermé. Vos logiciels et le mode d'alimentation sont remis en place.
+DCS बंद है। आपके सॉफ़्टवेयर और पावर मोड वापस रख दिए गए हैं।
+
+Appliquer ces réglages Windows à votre compte ?\n\n{0}\n\nVous pourrez les annuler ici.
+क्या ये Windows सेटिंग आपके खाते पर लागू करें?\n\n{0}\n\nआप इन्हें यहाँ वापस ले सकते हैं।
+
+{0} réglage(s) Windows appliqué(s).
+{0} Windows सेटिंग लागू हुईं।
+
+{0} réglage(s) Windows remis comme avant.
+{0} Windows सेटिंग पहले जैसी की गईं।
+
+Remplacer les presets {0} ?
+क्या प्रीसेट {0} बदलें?
+
+Presets Solo, Multijoueur, VR et Carte lourde créés pour ce PC. Rien n'est encore appliqué.
+इस पीसी के लिए सोलो, मल्टीप्लेयर, VR और भारी मैप प्रीसेट बनाए गए। अभी कुछ लागू नहीं हुआ।
+
+Code copié. Collez-le dans une discussion pour partager ce preset.
+कोड कॉपी हुआ। यह प्रीसेट शेयर करने के लिए उसे चैट में पेस्ट करें।
+
+Coller le code du preset
+प्रीसेट का कोड पेस्ट करें
+
+Envoyer à la Corbeille {0} fichier(s), {1} Mo ?
+क्या {0} फ़ाइलें ({1} MB) रीसायकल बिन में भेजें?
+
+{0} fichier(s) envoyé(s) à la Corbeille.
+{0} फ़ाइलें रीसायकल बिन में भेजी गईं।
+
+{0} fichiers sauvegardés.
+{0} फ़ाइलों का बैकअप लिया गया।
+
+Remplacer vos commandes et réglages actuels par ceux de cette sauvegarde ?\n\nL'état actuel est d'abord sauvegardé.
+क्या आपके मौजूदा कंट्रोल और सेटिंग को इस बैकअप से बदलें?\n\nपहले मौजूदा स्थिति का बैकअप लिया जाता है।
+
+{0} fichiers restaurés. L'état précédent est gardé dans %LOCALAPPDATA%\Loucetios\commandes.
+{0} फ़ाइलें वापस लाई गईं। पिछली स्थिति %LOCALAPPDATA%\Loucetios\commandes में रखी है।
+
+Fermez DCS, puis recommencez.
+DCS बंद करें, फिर दोबारा कोशिश करें।
+
+Lancer la réparation officielle de DCS ?\n\nL'outil d'Eagle Dynamics remet les fichiers d'origine du jeu et peut télécharger des données. Les mods placés dans l'installation peuvent être retirés.
+क्या DCS का आधिकारिक रिपेयर शुरू करें?\n\nEagle Dynamics का टूल गेम की मूल फ़ाइलें वापस रखता है और डेटा डाउनलोड कर सकता है। इंस्टॉलेशन में रखे मॉड हट सकते हैं।
+
+Réparation lancée. Suivez la fenêtre d'Eagle Dynamics.
+रिपेयर शुरू हुआ। Eagle Dynamics की विंडो देखें।
+
+Aucune mesure
+कोई माप नहीं
+
+Images par seconde, de {0} à {1}
+FPS, {0} से {1} तक
+
+Images par seconde pendant le vol
+उड़ान के दौरान FPS
+
+0 min
+0 मिनट
+
+{0} min
+{0} मिनट
+
+Mise à jour de DCS ({0})
+DCS अपडेट ({0})
+
+Échec du scan : {0}
+स्कैन असफल: {0}
+
+Fermeture de {0}...
+{0} बंद हो रहा है...
+
+ Restés ouverts : {0}.
+ अब भी खुले: {0}।
+
+DCS se lance.{0} Laissez Loucetios ouvert : tout sera remis en place à la fin.
+DCS शुरू हो रहा है।{0} Loucetios खुला रखें: अंत में सब वापस रख दिया जाएगा।
+
+DCS ne s'est pas lancé. Tout a été remis en place.
+DCS शुरू नहीं हुआ। सब कुछ वापस रख दिया गया है।
+
+Fichier d'échange
+पेज फ़ाइल
+
+Batterie
+बैटरी
+
+Mode d'alimentation
+पावर मोड
+
+Intégrité de la mémoire
+मेमोरी इंटीग्रिटी
+
+Logiciels ouverts
+खुले सॉफ़्टवेयर
+
+Cartes graphiques présentes
+मौजूद ग्राफ़िक्स कार्ड
+
+Resizable BAR
+Resizable BAR
+
+Performances élevées
+उच्च परफ़ॉर्मेंस
+
+Performances optimales
+अल्टीमेट परफ़ॉर्मेंस
+
+Économie d'énergie
+पावर सेवर
+
+Meilleures performances
+सर्वश्रेष्ठ परफ़ॉर्मेंस
+
+Dossier Parties enregistrées
+Saved Games फ़ोल्डर
+
+Installation DCS {0}
+DCS इंस्टॉलेशन {0}
+
+Registre DCS
+DCS रजिस्ट्री
+
+Bibliothèques Steam
+Steam लाइब्रेरी
+
+Journal DCS
+DCS लॉग
+
+Version de DCS
+DCS संस्करण
+
+Compatibilité de DCS.exe
+DCS.exe संगतता
+
+Cache de shaders
+शेडर कैश
+
+Disque de DCS
+DCS की डिस्क
+
+Mode d'alimentation « Meilleures performances »
+"सर्वश्रेष्ठ परफ़ॉर्मेंस" पावर मोड
+
+Consomme plus et chauffe plus, même hors du jeu.
+गेम के बाहर भी ज़्यादा बिजली लेता है और ज़्यादा गर्म होता है।
+
+Mode Jeu de Windows
+Windows गेम मोड
+
+Windows limite ses tâches de fond pendant le jeu.
+गेम के दौरान Windows बैकग्राउंड के काम सीमित रखता है।
+
+Couper l'enregistrement permanent du jeu
+गेम की लगातार रिकॉर्डिंग बंद करें
+
+La Xbox Game Bar n'enregistre plus en continu en arrière-plan.
+Xbox Game Bar बैकग्राउंड में लगातार रिकॉर्ड नहीं करता।
+
+Imposer la carte graphique dédiée à DCS
+DCS के लिए डेडिकेटेड ग्राफ़िक्स कार्ड तय करें
+
+Utile sur un PC portable à deux cartes graphiques.
+दो ग्राफ़िक्स कार्ड वाले लैपटॉप पर उपयोगी।
+
+Windows n'a pas gardé ce réglage : {0}.
+Windows ने यह सेटिंग नहीं रखी: {0}।
+
+Mise à l'échelle (upscaling)
+अपस्केलिंग
+
+Anti-aliasing
+एंटी-एलियासिंग
+
+Qualité DLSS
+DLSS क्वालिटी
+
+Échelle de rendu FSR/NIS
+FSR/NIS रेंडर स्केल
+
+Occlusion ambiante (SSAO)
+एम्बिएंट ऑक्लूज़न (SSAO)
+
+Réflexions écran (SSLR)
+स्क्रीन प्रतिबिंब (SSLR)
+
+Ombres de contact (SSS)
+कॉन्टैक्ट छाया (SSS)
+
+Nuages
+बादल
+
+Eau
+पानी
+
+Ombres
+छाया
+
+Ombres des objets du terrain
+इलाके की वस्तुओं की छाया
+
+Ombres secondaires
+द्वितीयक छाया
+
+Flou des ombres plates
+सपाट छाया का धुंधलापन
+
+Distance de visibilité
+दृश्यता दूरी
+
+Distance des forêts
+जंगलों की दूरी
+
+Herbe et petits objets
+घास और छोटी वस्तुएँ
+
+Fumée des cheminées
+चिमनी का धुआँ
+
+Trafic civil
+नागरिक यातायात
+
+Flou de chaleur
+गर्मी का धुंधलापन
+
+Flou de mouvement
+मोशन ब्लर
+
+Profondeur de champ
+डेप्थ ऑफ़ फ़ील्ड
+
+Effets d'objectif
+लेंस प्रभाव
+
+Lumières volumétriques
+वॉल्यूमेट्रिक रोशनी
+
+Gouttes de pluie
+बारिश की बूँदें
+
+Illumination globale du cockpit
+कॉकपिट ग्लोबल इल्यूमिनेशन
+
+Textures
+टेक्सचर
+
+Textures du terrain
+इलाके के टेक्सचर
+
+Rayon de préchargement
+प्रीलोड दायरा
+
+Filtrage anisotrope
+एनाइसोट्रॉपिक फ़िल्टरिंग
+
+Synchro verticale (VSync)
+वर्टिकल सिंक (VSync)
+
+Limite d'images par seconde
+FPS सीमा
+
+Rétroviseurs
+शीशे
+
+Écrans du cockpit à chaque image
+हर फ़्रेम पर कॉकपिट डिस्प्ले
+
+Résolution des écrans du cockpit
+कॉकपिट डिस्प्ले का रिज़ॉल्यूशन
+
+Tacview : précision d'enregistrement
+Tacview: रिकॉर्डिंग की सटीकता
+
+Hors menu : ne plus enregistrer de replay (.trk)
+मेन्यू से बाहर: रीप्ले रिकॉर्ड न करें (.trk)
+
+Hors menu : objets affichés jusqu'à 60 km au lieu de 80
+मेन्यू से बाहर: वस्तुएँ 80 की जगह 60 किमी तक
+
+Densité de pixels VR
+VR पिक्सेल घनत्व
+
+Bloom VR
+VR ब्लूम
+
+Quad Views (rendu fovéal)
+Quad Views (फ़ोविएटेड रेंडरिंग)
+
+Masque du casque VR
+VR हेडसेट मास्क
+
+Performance
+परफ़ॉर्मेंस
+
+Ultra performance
+अल्ट्रा परफ़ॉर्मेंस
+
+Bas
+निम्न
+
+Haut
+उच्च
+
+Standard
+स्टैंडर्ड
+
+Ultra
+अल्ट्रा
+
+Plates
+सपाट
+
+Par défaut
+डिफ़ॉल्ट
+
+Bokeh
+बोकेह
+
+Simple
+सरल
+
+Saleté
+धूल
+
+Reflets
+चमक
+
+Saleté + reflets
+धूल + चमक
+
+Basse
+निम्न
+
+Moyenne
+मध्यम
+
+Haute
+उच्च
+
+Extrême
+एक्सट्रीम
+
+Précis
+सटीक
+
+Rapide
+तेज़
+
+Solo
+सोलो
+
+Multijoueur
+मल्टीप्लेयर
+
+VR
+VR
+
+Carte lourde
+भारी मैप
+
+Langue
+भाषा

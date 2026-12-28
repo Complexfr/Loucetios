@@ -1,5 +1,8 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
@@ -29,7 +32,7 @@ namespace Loucetios.UI
                     var update = UpdateWatch.Check(d, Data("etat"));
                     if (update != null) r.Updates[d.ConfigDir] = update;
                 }
-                catch (Exception e) { s.Errors.Add("Mise à jour de DCS (" + e.GetType().Name + ")"); }
+                catch (Exception e) { s.Errors.Add(T("Mise à jour de DCS ({0})", e.GetType().Name)); }
             }
             return r;
         }
@@ -79,11 +82,37 @@ namespace Loucetios.UI
         }
     }
 
+    /// <summary>Choix de la langue, gardé dans le dossier de travail de Loucetios.</summary>
+    static class Languages
+    {
+        static string FilePath { get { return ScanResult.Data("langue.txt"); } }
+
+        public static void Load()
+        {
+            string saved = null;
+            try { if (File.Exists(FilePath)) saved = File.ReadAllText(FilePath).Trim(); } catch (IOException) { }
+            Use(Lang.Pick(saved, CultureInfo.CurrentUICulture.TwoLetterISOLanguageName));
+        }
+
+        public static void Use(string code)
+        {
+            using (var s = typeof(Languages).Assembly.GetManifestResourceStream(code + ".txt")) Lang.Use(code, s);
+            Theme.UseFonts();
+        }
+
+        public static void Save(string code)
+        {
+            Directory.CreateDirectory(ScanResult.Data(""));
+            File.WriteAllText(FilePath, code);
+        }
+    }
+
     static class Program
     {
         [STAThread]
         static int Main(string[] args)
         {
+            Languages.Load();
             // Loucetios.exe --rapport fichier.txt : scan sans fenêtre et sans modification.
             if (args.Length == 2 && args[0] == "--rapport")
             {
@@ -97,14 +126,25 @@ namespace Loucetios.UI
                 }
                 catch (Exception e)
                 {
-                    File.WriteAllText(args[1], "Échec du scan : " + e, new UTF8Encoding(true));
+                    File.WriteAllText(args[1], T("Échec du scan : {0}", e), new UTF8Encoding(true));
                     return 1;
                 }
             }
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm(ScanResult.Run));
+            Rectangle? place = null;
+            for (bool again = true; again;)
+            {
+                Languages.Load();
+                using (var form = new MainForm(ScanResult.Run))
+                {
+                    if (place != null) { form.StartPosition = FormStartPosition.Manual; form.Bounds = place.Value; }
+                    Application.Run(form);
+                    again = form.Reopen;
+                    place = form.WindowState == FormWindowState.Normal ? form.Bounds : form.RestoreBounds;
+                }
+            }
             return 0;
         }
     }

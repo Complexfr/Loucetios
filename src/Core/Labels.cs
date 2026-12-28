@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System.Collections.Generic;
 
 namespace Loucetios.Core
@@ -45,23 +46,23 @@ namespace Loucetios.Core
             "graphics.SSLR","graphics.SSS","graphics.secondaryShadows","graphics.BlurFlatShadows","graphics.volumetricLights","graphics.cockpitGI"
         };
 
-        public static string Name(string key) { string n; return Names.TryGetValue(key, out n) ? n : key; }
+        public static string Name(string key) { string n; return Names.TryGetValue(key, out n) ? T(n) : key; }
 
         public static string Value(string key, string literal)
         {
             string text = LuaValue.ToText(literal), map;
-            if (text == "true") return "Activé";
-            if (text == "false") return "Désactivé";
+            if (text == "true") return T("Activé");
+            if (text == "false") return T("Désactivé");
             double d;
-            if (OnOff.Contains(key)) return LuaValue.TryNumber(text, out d) && d > 0 ? "Activé" : "Désactivé";
+            if (OnOff.Contains(key)) return LuaValue.TryNumber(text, out d) && d > 0 ? T("Activé") : T("Désactivé");
             if (Values.TryGetValue(key, out map))
                 foreach (string pair in map.Split(';'))
                 {
                     int eq = pair.IndexOf('=');
-                    if (LuaValue.Same(pair.Substring(0, eq), text)) return pair.Substring(eq + 1);
+                    if (LuaValue.Same(pair.Substring(0, eq), text)) return T(pair.Substring(eq + 1));
                 }
-            if (key == "graphics.preloadRadius" && LuaValue.TryNumber(text, out d)) return (d / 1000).ToString("0") + " km";
-            if (key == "graphics.clutterMaxDistance") return LuaValue.Same(text, "0") ? "Désactivé" : text + " m";
+            if (key == "graphics.preloadRadius" && LuaValue.TryNumber(text, out d)) return T("{0} km", (d / 1000).ToString("0"));
+            if (key == "graphics.clutterMaxDistance") return LuaValue.Same(text, "0") ? T("Désactivé") : Ltr(text + " m");
             if (LuaValue.TryNumber(text, out d)) return d.ToString("0.##");
             return text;
         }

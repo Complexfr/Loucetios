@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -53,7 +54,7 @@ namespace Loucetios.Windows
         public PcInfo ScanPc(DcsInstall dcs)
         {
             var pc = new PcInfo();
-            Try("Processeur", () =>
+            Try(T("Processeur"), () =>
             {
                 foreach (var o in Wmi("SELECT Name, NumberOfCores, NumberOfLogicalProcessors FROM Win32_Processor"))
                 {
@@ -62,7 +63,7 @@ namespace Loucetios.Windows
                     pc.Threads += Convert.ToInt32(o["NumberOfLogicalProcessors"]);
                 }
             });
-            Try("Mémoire vive", () =>
+            Try(T("Mémoire vive"), () =>
             {
                 foreach (var o in Wmi("SELECT Capacity, Speed, ConfiguredClockSpeed, SMBIOSMemoryType FROM Win32_PhysicalMemory"))
                 {
@@ -74,13 +75,13 @@ namespace Loucetios.Windows
                     pc.RamType = type == 26 ? "DDR4" : type == 34 ? "DDR5" : type == 24 ? "DDR3" : "";
                 }
             });
-            Try("Fichier d'échange", () =>
+            Try(T("Fichier d'échange"), () =>
             {
                 double mb = 0;
                 foreach (var o in Wmi("SELECT AllocatedBaseSize FROM Win32_PageFileUsage")) mb += Convert.ToDouble(o["AllocatedBaseSize"]);
                 pc.PagefileGb = mb / 1024;
             });
-            Try("Écran", () =>
+            Try(T("Écran"), () =>
             {
                 foreach (var screen in Screen.AllScreens)
                 {
@@ -119,20 +120,20 @@ namespace Loucetios.Windows
                 int.TryParse(Text(Reg(RegistryHive.LocalMachine, k, "CurrentBuild")), out build);
                 if (build > 0) pc.Windows = "Windows " + (build >= 22000 ? "11 " : "10 ") + Text(Reg(RegistryHive.LocalMachine, k, "DisplayVersion")) + " (" + build + ")";
             });
-            Try("Batterie", () =>
+            Try(T("Batterie"), () =>
             {
                 var s = SystemInformation.PowerStatus;
                 pc.IsLaptop = (s.BatteryChargeStatus & (BatteryChargeStatus.NoSystemBattery | BatteryChargeStatus.Unknown)) == 0;
                 pc.PowerSource = pc.IsLaptop && s.PowerLineStatus == PowerLineStatus.Offline ? "battery" : "ac";
             });
-            Try("Carte graphique", () => Gpu(pc, dcs));
-            Try("Mode d'alimentation", () => Power(pc));
-            Try("Intégrité de la mémoire", () =>
+            Try(T("Carte graphique"), () => Gpu(pc, dcs));
+            Try(T("Mode d'alimentation"), () => Power(pc));
+            Try(T("Intégrité de la mémoire"), () =>
             {
                 object v = Reg(RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity", "Enabled");
                 if (v != null) pc.MemoryIntegrity = Convert.ToInt32(v) == 1;
             });
-            Try("Logiciels ouverts", () =>
+            Try(T("Logiciels ouverts"), () =>
             {
                 var known = new Dictionary<string, string>
                 {
@@ -170,7 +171,7 @@ namespace Loucetios.Windows
 
             // La classe du registre garde les anciennes cartes : ne retenir que celles présentes.
             var present = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            Try("Cartes graphiques présentes", () => { foreach (var o in Wmi("SELECT Name FROM Win32_VideoController")) present.Add(Text(o["Name"])); });
+            Try(T("Cartes graphiques présentes"), () => { foreach (var o in Wmi("SELECT Name FROM Win32_VideoController")) present.Add(Text(o["Name"])); });
             var live = found.Where(a => present.Contains(a.Name)).ToList();
             if (live.Count > 0) found = live;
             if (found.Count == 0) throw new InvalidOperationException();
@@ -179,7 +180,7 @@ namespace Loucetios.Windows
             var pick = found.FirstOrDefault(a => a.Name == used) ?? found.OrderByDescending(a => a.Vram).First();
             pc.GpuName = pick.Name; pc.VramGb = pick.Vram; pc.GpuDriver = pick.Driver; pc.GpuDriverDate = pick.Date;
 
-            Try("Resizable BAR", () => pc.ResizableBar = LargeBar(pick));
+            Try(T("Resizable BAR"), () => pc.ResizableBar = LargeBar(pick));
 
             if (pc.IsLaptop && found.Select(a => a.Name).Distinct().Count() > 1 && dcs != null && dcs.InstallDir != null)
             {
@@ -206,13 +207,13 @@ namespace Loucetios.Windows
         {
             Guid scheme = Native.ActiveScheme(), overlay = Guid.Empty;
             try { overlay = Native.Overlay(); } catch (EntryPointNotFoundException) { }
-            if (scheme == new Guid("8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c")) { pc.PowerMode = "Performances élevées"; pc.PowerModeIsBest = true; }
-            else if (scheme == new Guid("e9a42b02-d5df-448d-aa00-03f14749eb61")) { pc.PowerMode = "Performances optimales"; pc.PowerModeIsBest = true; }
-            else if (scheme == new Guid("a1841308-3541-4fab-bc81-f71556f20b4a")) { pc.PowerMode = "Économie d'énergie"; pc.PowerModeIsBest = false; }
+            if (scheme == new Guid("8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c")) { pc.PowerMode = T("Performances élevées"); pc.PowerModeIsBest = true; }
+            else if (scheme == new Guid("e9a42b02-d5df-448d-aa00-03f14749eb61")) { pc.PowerMode = T("Performances optimales"); pc.PowerModeIsBest = true; }
+            else if (scheme == new Guid("a1841308-3541-4fab-bc81-f71556f20b4a")) { pc.PowerMode = T("Économie d'énergie"); pc.PowerModeIsBest = false; }
             else if (scheme == new Guid("381b4222-f694-41f0-9685-ff5bb260df2e"))
             {
                 pc.PowerModeIsBest = overlay == new Guid("ded574b5-45a0-4f42-8737-46345c09c238");
-                pc.PowerMode = pc.PowerModeIsBest == true ? "Meilleures performances" : "Équilibré";
+                pc.PowerMode = pc.PowerModeIsBest == true ? T("Meilleures performances") : T("Équilibré");
             }
             // Mode du fabricant ou personnalisé : ne rien conclure.
         }
@@ -231,7 +232,7 @@ namespace Loucetios.Windows
         {
             var result = new List<DcsInstall>();
             string saved = null;
-            Try("Dossier Parties enregistrées", () => saved = Native.SavedGames());
+            Try(T("Dossier Parties enregistrées"), () => saved = Native.SavedGames());
             if (saved == null) saved = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Saved Games");
             if (!Directory.Exists(saved)) return result;
             var installs = InstallDirs();
@@ -241,7 +242,7 @@ namespace Loucetios.Windows
                 if (!File.Exists(d.OptionsPath)) continue;
                 string fromLog = LogInstall(d);
                 d.InstallDir = IsInstall(fromLog) ? fromLog : installs.FirstOrDefault();
-                Try("Installation DCS " + d, () => Inspect(d));
+                Try(T("Installation DCS {0}", d), () => Inspect(d));
                 result.Add(d);
             }
             // Le profil utilisé le plus récemment en premier.
@@ -251,12 +252,12 @@ namespace Loucetios.Windows
         List<string> InstallDirs()
         {
             var dirs = new List<string>();
-            Try("Registre DCS", () =>
+            Try(T("Registre DCS"), () =>
             {
                 foreach (string n in new[] { "DCS World", "DCS World OpenBeta" })
                     dirs.Add(Text(Reg(RegistryHive.CurrentUser, @"Software\Eagle Dynamics\" + n, "Path")));
             });
-            Try("Bibliothèques Steam", () =>
+            Try(T("Bibliothèques Steam"), () =>
             {
                 string steam = Text(Reg(RegistryHive.CurrentUser, @"Software\Valve\Steam", "SteamPath"));
                 if (steam == "") return;
@@ -292,7 +293,7 @@ namespace Loucetios.Windows
         string LogInstall(DcsInstall d)
         {
             string dir = null;
-            Try("Journal DCS", () =>
+            Try(T("Journal DCS"), () =>
             {
                 Match m = Regex.Match(LogHead(d), "Command line: \"([^\"]+?)[\\\\/]bin(-mt)?[\\\\/]+DCS\\.exe\"", RegexOptions.IgnoreCase);
                 if (m.Success) dir = m.Groups[1].Value.Replace('/', '\\');
@@ -333,13 +334,13 @@ foreach (string line in File.ReadAllLines(export).Where(l => !l.TrimStart().Star
             if (d.InstallDir == null) return;
 
             string exe = Exe(d.InstallDir);
-            Try("Version de DCS", () =>
+            Try(T("Version de DCS"), () =>
             {
                 string cfg = Path.Combine(d.InstallDir, "autoupdate.cfg");
                 Match m = File.Exists(cfg) ? Regex.Match(File.ReadAllText(cfg), "\"version\"\\s*:\\s*\"([\\d.]+)\"") : Match.Empty;
                 d.Version = m.Success ? m.Groups[1].Value : Text(FileVersionInfo.GetVersionInfo(exe).FileVersion);
             });
-            Try("Compatibilité de DCS.exe", () =>
+            Try(T("Compatibilité de DCS.exe"), () =>
             {
                 foreach (var hive in new[] { RegistryHive.CurrentUser, RegistryHive.LocalMachine })
                 {
@@ -348,7 +349,7 @@ foreach (string line in File.ReadAllLines(export).Where(l => !l.TrimStart().Star
                     d.FullscreenOptimizationsDisabled |= flags.Contains("DISABLEDXMAXIMIZEDWINDOWEDMODE");
                 }
             });
-            Try("Cache de shaders", () =>
+            Try(T("Cache de shaders"), () =>
             {
                 long size = 0;
                 DateTime oldest = DateTime.MaxValue;
@@ -365,7 +366,7 @@ foreach (string line in File.ReadAllLines(export).Where(l => !l.TrimStart().Star
                 d.ShaderCacheMb = size / 1048576.0;
                 d.ShaderCacheOlderThanGame = size > 0 && oldest < File.GetLastWriteTimeUtc(exe);
             });
-            Try("Disque de DCS", () => Drive(d));
+            Try(T("Disque de DCS"), () => Drive(d));
         }
 
         static void Drive(DcsInstall d)

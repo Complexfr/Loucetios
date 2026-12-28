@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -67,8 +68,8 @@ namespace Loucetios.Core
 
         Preset Store(Preset p)
         {
-            if (p.Name.Length == 0) throw new ArgumentException("Donnez un nom au preset.");
-            if (p.Values.Count == 0) throw new InvalidOperationException("Aucune option à enregistrer.");
+            if (p.Name.Length == 0) throw new ArgumentException(T("Donnez un nom au preset."));
+            if (p.Values.Count == 0) throw new InvalidOperationException(T("Aucune option à enregistrer."));
             var same = Find(p.Name);
             Directory.CreateDirectory(_dir);
             p.File = same != null ? same.File : Path.Combine(_dir, Guid.NewGuid().ToString("N") + Extension);
@@ -79,9 +80,9 @@ namespace Loucetios.Core
         public void Rename(Preset p, string name)
         {
             name = CleanName(name);
-            if (name.Length == 0) throw new ArgumentException("Donnez un nom au preset.");
+            if (name.Length == 0) throw new ArgumentException(T("Donnez un nom au preset."));
             var same = Find(name);
-            if (same != null && same.File != p.File) throw new InvalidOperationException("Un preset porte déjà ce nom.");
+            if (same != null && same.File != p.File) throw new InvalidOperationException(T("Un preset porte déjà ce nom."));
             p.Name = name;
             Write(p, p.File);
         }
@@ -89,7 +90,7 @@ namespace Loucetios.Core
         public void Delete(Preset p)
         {
             if (!string.Equals(Path.GetFullPath(Path.GetDirectoryName(p.File)), Path.GetFullPath(_dir), StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Ce fichier n'est pas un preset de Loucetios.");
+                throw new InvalidOperationException(T("Ce fichier n'est pas un preset de Loucetios."));
             File.Delete(p.File);
         }
 
@@ -132,7 +133,7 @@ namespace Loucetios.Core
         public Preset ImportCode(string code)
         {
             code = new string((code ?? "").Where(c => !char.IsWhiteSpace(c)).ToArray());
-            if (!code.StartsWith(CodePrefix, StringComparison.Ordinal)) throw new FormatException("Ce code n'est pas un preset de Loucetios.");
+            if (!code.StartsWith(CodePrefix, StringComparison.Ordinal)) throw new FormatException(T("Ce code n'est pas un preset de Loucetios."));
             string b = code.Substring(CodePrefix.Length).Replace('-', '+').Replace('_', '/');
             try
             {
@@ -144,14 +145,14 @@ namespace Loucetios.Core
                     while ((n = z.Read(buffer, 0, buffer.Length)) > 0)
                     {
                         m.Write(buffer, 0, n);
-                        if (m.Length > MaxSize) throw new FormatException("Ce code est trop grand.");
+                        if (m.Length > MaxSize) throw new FormatException(T("Ce code est trop grand."));
                     }
                     string text = Encoding.UTF8.GetString(m.ToArray());
                     if (!text.EndsWith("\n" + CodeEnd, StringComparison.Ordinal)) throw new InvalidDataException();
                     return Add(Parse(text.Split('\n')));
                 }
             }
-            catch (InvalidDataException) { throw new FormatException("Ce code est incomplet ou abîmé."); }
+            catch (InvalidDataException) { throw new FormatException(T("Ce code est incomplet ou abîmé.")); }
         }
 
         /// <summary>Différences avec les réglages actuels, prêtes à être appliquées.</summary>
@@ -162,7 +163,7 @@ namespace Loucetios.Core
             {
                 string now = options.Get(v.Key);
                 if (now == null || LuaValue.Same(now, v.Value) || !Allowed(v.Key, v.Value, schema)) continue;
-                list.Add(new Recommendation { Key = v.Key, Label = Labels.Name(v.Key), Current = now, Proposed = v.Value, Reason = "Preset « " + p.Name + " »." });
+                list.Add(new Recommendation { Key = v.Key, Label = Labels.Name(v.Key), Current = now, Proposed = v.Value, Reason = T("Preset « {0} ».", p.Name) });
             }
             return list;
         }
@@ -196,7 +197,7 @@ namespace Loucetios.Core
 
         static Preset Read(string file)
         {
-            if (new FileInfo(file).Length > MaxSize) throw new FormatException("Ce fichier n'est pas un preset de Loucetios.");
+            if (new FileInfo(file).Length > MaxSize) throw new FormatException(T("Ce fichier n'est pas un preset de Loucetios."));
             var p = Parse(File.ReadAllLines(file, Encoding.UTF8));
             p.File = file;
             return p;
@@ -205,9 +206,9 @@ namespace Loucetios.Core
         static Preset Parse(string[] lines)
         {
             if (lines.Length < 3 || lines[0] != Header || !lines[1].StartsWith("nom\t") || !lines[2].StartsWith("date\t"))
-                throw new FormatException("Ce fichier n'est pas un preset de Loucetios.");
+                throw new FormatException(T("Ce fichier n'est pas un preset de Loucetios."));
             var p = new Preset { Name = CleanName(lines[1].Substring(4)) };
-            if (p.Name.Length == 0) p.Name = "Sans nom";
+            if (p.Name.Length == 0) p.Name = T("Sans nom");
             DateTime.TryParse(lines[2].Substring(5), CultureInfo.InvariantCulture, DateTimeStyles.None, out p.Saved);
             foreach (string l in lines.Skip(3))
             {

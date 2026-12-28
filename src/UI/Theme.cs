@@ -1,4 +1,5 @@
 using System;
+using Loucetios.Core;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -9,7 +10,19 @@ namespace Loucetios.UI
     {
         public static readonly Color Back = Color.FromArgb(22, 26, 31), Side = Color.FromArgb(16, 19, 23), Surface = Color.FromArgb(31, 37, 44), Hover = Color.FromArgb(40, 47, 56);
         public static readonly Color Line = Color.FromArgb(58, 67, 78), Ink = Color.FromArgb(232, 236, 240), Muted = Color.FromArgb(164, 174, 185), Accent = Color.FromArgb(245, 176, 65);
-        public static readonly Font Body = new Font("Segoe UI", 9.75f), Strong = new Font("Segoe UI Semibold", 10.5f), Heading = new Font("Segoe UI Semibold", 12f), Title = new Font("Segoe UI Semibold", 18f);
+        public static readonly Font Title = new Font("Segoe UI Semibold", 18f);
+        public static Font Body, Strong, Heading;
+
+        static Theme() { UseFonts(); }
+
+        /// <summary>Segoe UI ne contient ni les caractères chinois, ni le devanagari.</summary>
+        public static void UseFonts()
+        {
+            string family = Lang.Code == "zh" ? "Microsoft YaHei UI" : Lang.Code == "hi" ? "Nirmala UI" : null;
+            Body = new Font(family ?? "Segoe UI", 9.75f);
+            Strong = family == null ? new Font("Segoe UI Semibold", 10.5f) : new Font(family, 10.5f, FontStyle.Bold);
+            Heading = family == null ? new Font("Segoe UI Semibold", 12f) : new Font(family, 12f, FontStyle.Bold);
+        }
 
         public static Image Logo()
         {
@@ -37,7 +50,15 @@ namespace Loucetios.UI
             }
         }
 
+        /// <summary>Texte de l'interface. En arabe, il part de la droite.</summary>
         public static void Text(Graphics g, string s, Font f, Rectangle r, Color c, TextFormatFlags extra = 0)
+        {
+            if (Lang.RightToLeft) extra |= TextFormatFlags.RightToLeft | ((extra & TextFormatFlags.HorizontalCenter) == 0 ? TextFormatFlags.Right : 0);
+            Draw(g, s, f, r, c, extra);
+        }
+
+        /// <summary>Texte dont la place ne dépend pas de la langue, comme les axes d'un graphique.</summary>
+        public static void Draw(Graphics g, string s, Font f, Rectangle r, Color c, TextFormatFlags extra = 0)
         {
             TextRenderer.DrawText(g, s, f, r, c, TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | extra);
         }
@@ -45,6 +66,20 @@ namespace Loucetios.UI
         static readonly float Dpi = ScreenDpi();
         static float ScreenDpi() { using (var g = Graphics.FromHwnd(IntPtr.Zero)) return g.DpiX; }
         public static int Px(int value) { return (int)Math.Round(value * Dpi / 96); }
+    }
+
+    /// <summary>Bouton plat. Windows écrit le texte d'un bouton inactif en noir, illisible sur un fond sombre.</summary>
+    sealed class FlatButton : Button
+    {
+        static readonly Color Off = Color.FromArgb(122, 132, 143);
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            if (Enabled) { base.OnPaint(e); return; }
+            e.Graphics.Clear(Theme.Back);
+            using (var pen = new Pen(Theme.Line)) e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
+            Theme.Text(e.Graphics, Text, Font, ClientRectangle, Off, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
     }
 
     /// <summary>Carte d'information : intitulé, valeur, commentaire.</summary>
@@ -74,7 +109,7 @@ namespace Loucetios.UI
             Theme.Rounded(e.Graphics, new Rectangle(0, 0, Width - 1, Height - 1), Theme.Px(8), Theme.Surface, Theme.Surface, 1);
             int x = Theme.Px(14), y = Theme.Px(10), w = Width - 2 * x, h = Theme.Px(24);
             Theme.Text(e.Graphics, _caption, Theme.Body, new Rectangle(x, y, w, h), Theme.Muted);
-            Theme.Text(e.Graphics, _value, Theme.Strong, new Rectangle(x, y + h, w, h), Theme.Ink);
+            Theme.Text(e.Graphics, Lang.Ltr(_value), Theme.Strong, new Rectangle(x, y + h, w, h), Theme.Ink);
             Theme.Text(e.Graphics, _note, Theme.Body, new Rectangle(x, y + 2 * h, w, h), Theme.Muted);
         }
     }

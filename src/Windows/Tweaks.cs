@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -29,11 +30,11 @@ namespace Loucetios.Windows
         public Tweaks(string journal, DcsInstall dcs, bool twoCards)
         {
             _journal = journal;
-            All.Add(new Tweak { Id = "alimentation", Title = "Mode d'alimentation « Meilleures performances »", Detail = "Consomme plus et chauffe plus, même hors du jeu.", Get = Power, Set = SetPower, Wanted = Balanced + "|" + Best });
-            All.Add(Value("mode-jeu", "Mode Jeu de Windows", "Windows limite ses tâches de fond pendant le jeu.", @"Software\Microsoft\GameBar", "AutoGameModeEnabled", "1"));
-            All.Add(Value("captures", "Couper l'enregistrement permanent du jeu", "La Xbox Game Bar n'enregistre plus en continu en arrière-plan.", @"Software\Microsoft\Windows\CurrentVersion\GameDVR", "HistoricalCaptureEnabled", "0"));
+            All.Add(new Tweak { Id = "alimentation", Title = T("Mode d'alimentation « Meilleures performances »"), Detail = T("Consomme plus et chauffe plus, même hors du jeu."), Get = Power, Set = SetPower, Wanted = Balanced + "|" + Best });
+            All.Add(Value("mode-jeu", T("Mode Jeu de Windows"), T("Windows limite ses tâches de fond pendant le jeu."), @"Software\Microsoft\GameBar", "AutoGameModeEnabled", "1"));
+            All.Add(Value("captures", T("Couper l'enregistrement permanent du jeu"), T("La Xbox Game Bar n'enregistre plus en continu en arrière-plan."), @"Software\Microsoft\Windows\CurrentVersion\GameDVR", "HistoricalCaptureEnabled", "0"));
             if (twoCards && dcs != null && dcs.InstallDir != null)
-                All.Add(Value("carte", "Imposer la carte graphique dédiée à DCS", "Utile sur un PC portable à deux cartes graphiques.", @"Software\Microsoft\DirectX\UserGpuPreferences", Scanner.Exe(dcs.InstallDir), "GpuPreference=2;"));
+                All.Add(Value("carte", T("Imposer la carte graphique dédiée à DCS"), T("Utile sur un PC portable à deux cartes graphiques."), @"Software\Microsoft\DirectX\UserGpuPreferences", Scanner.Exe(dcs.InstallDir), "GpuPreference=2;"));
         }
 
         /// <summary>Plan actif et mode choisi dans les paramètres Windows.</summary>
@@ -86,7 +87,7 @@ namespace Loucetios.Windows
             var j = Journal();
             if (!j.ContainsKey(t.Id)) { j[t.Id] = t.Get(); Save(j); }
             t.Set(t.Wanted);
-            if (!t.Done) throw new InvalidOperationException("Windows n'a pas gardé ce réglage : " + t.Title + ".");
+            if (!t.Done) throw new InvalidOperationException(T("Windows n'a pas gardé ce réglage : {0}.", t.Title));
         }
 
         public int Undo()

@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -75,7 +76,7 @@ namespace Loucetios.Core
 
         public void SetEnabled(string key, bool on)
         {
-            if (!Regex.IsMatch(key, @"^[\w \-/.]+\.lua$")) throw new InvalidOperationException("Nom de script non reconnu.");
+            if (!Regex.IsMatch(key, @"^[\w \-/.]+\.lua$")) throw new InvalidOperationException(T("Nom de script non reconnu."));
             var off = Off();
             if (on) off.Remove(key); else off.Add(key);
             Write(off, ScriptsOn);
@@ -95,7 +96,7 @@ namespace Loucetios.Core
         void Write(HashSet<string> off, bool measure)
         {
             string export = WithoutBlock(UserFiles.ReadText(Export));
-            if (!File.Exists(Export) || export.Trim().Length == 0) throw new InvalidOperationException("Aucun script d'export à gérer.");
+            if (!File.Exists(Export) || export.Trim().Length == 0) throw new InvalidOperationException(T("Aucun script d'export à gérer."));
             UserFiles.Check(_dcs, Export);
             UserFiles.Check(_dcs, Helper);
             if (off.Count == 0 && !measure)

@@ -1,0 +1,1598 @@
+Écran réglé à {0} Hz au lieu de {1} Hz
+屏幕当前为 {0} Hz，最高可达 {1} Hz
+
+Votre écran accepte une fréquence plus élevée à cette définition.
+您的屏幕在此分辨率下支持更高的刷新率。
+
+Ouvrir l'affichage
+打开显示设置
+
+PC portable sur batterie
+笔记本正在使用电池
+
+Les performances sont réduites. Branchez le secteur avant de voler.
+性能会降低。飞行前请接通电源。
+
+Mode d'alimentation : {0}
+电源模式：{0}
+
+Choisissez « Meilleures performances » pendant vos vols.
+飞行时请选择“最佳性能”。
+
+Ouvrir l'alimentation
+打开电源设置
+
+Deux cartes graphiques détectées
+检测到两块显卡
+
+Ajoutez DCS.exe dans les paramètres graphiques et choisissez « Performances élevées » pour imposer la carte dédiée.
+在图形设置中添加 DCS.exe，并选择“高性能”，以强制使用独立显卡。
+
+Ouvrir les graphiques
+打开图形设置
+
+Resizable BAR (Smart Access Memory) semble désactivé
+Resizable BAR（Smart Access Memory）似乎未启用
+
+Activez « Above 4G Decoding » et « Re-Size BAR » dans le BIOS. Gain moyen de 3 % sur 36 jeux chez TechSpot, résultats partagés dans DCS.
+在 BIOS 中启用“Above 4G Decoding”和“Re-Size BAR”。TechSpot 测试的 36 款游戏平均提升 3%，在 DCS 中效果不一。
+
+{0} Go de mémoire vive
+{0} GB 内存
+
+32 Go sont conseillés pour DCS, 64 Go pour les grosses missions multijoueur.
+DCS 建议 32 GB 内存，大型多人任务建议 64 GB。
+
+Une seule barrette de mémoire
+只有一根内存条
+
+Deux barrettes activent le double canal, ce qui aide le processeur.
+两根内存条可启用双通道，对处理器有帮助。
+
+Mémoire {0} à {1} MT/s
+{0} 内存运行在 {1} MT/s
+
+C'est une vitesse de base. Si vos barrettes sont vendues plus rapides, activez XMP ou EXPO dans le BIOS.
+这是基础频率。如果您的内存标称更高，请在 BIOS 中启用 XMP 或 EXPO。
+
+Mémoire à {0} MT/s pour {1} annoncés
+内存运行在 {0} MT/s，标称 {1}
+
+Activez XMP ou EXPO dans le BIOS.
+请在 BIOS 中启用 XMP 或 EXPO。
+
+Fichier d'échange désactivé
+页面文件已禁用
+
+DCS peut planter quand la mémoire est pleine. Remettez la gestion automatique.
+内存用尽时 DCS 可能崩溃。请恢复自动管理。
+
+Ouvrir les réglages
+打开设置
+
+Fichier d'échange de {0} Go
+页面文件为 {0} GB
+
+Avec moins de 64 Go de mémoire vive, le guide de dépannage du forum DCS conseille 32 Go sur le disque le plus rapide.
+内存少于 64 GB 时，DCS 论坛的故障排除指南建议在最快的磁盘上设置 32 GB。
+
+DCS est installé sur un disque dur mécanique
+DCS 安装在机械硬盘上
+
+Déplacez le jeu sur un SSD : les textures et le terrain sont chargés en plein vol.
+请将游戏移到 SSD：纹理和地形会在飞行中加载。
+
+Il reste {0} Go sur le disque de DCS
+DCS 所在磁盘剩余 {0} GB
+
+Gardez au moins 30 Go libres.
+请至少保留 30 GB 可用空间。
+
+Ouvrir le stockage
+打开存储设置
+
+DCS.exe est lancé en administrateur
+DCS.exe 以管理员身份运行
+
+Décochez cette case dans Propriétés > Compatibilité de DCS.exe.
+请在 DCS.exe 的“属性 > 兼容性”中取消勾选此项。
+
+Optimisations plein écran désactivées pour DCS
+DCS 的全屏优化已禁用
+
+Cache de shaders antérieur à la dernière mise à jour de DCS
+着色器缓存早于 DCS 的最近一次更新
+
+{0} Mo. Le vider peut supprimer des saccades. Le premier chargement suivant sera plus long.
+{0} MB。清空后可能减少卡顿。下一次加载会更久。
+
+Scripts d'export de mitrailleur (OH-6 ou UH-60) présents
+存在炮手导出脚本（OH-6 或 UH-60）
+
+Le guide de dépannage du forum DCS conseille de les retirer si vous n'utilisez pas ces mods.
+如果您不使用这些模组，DCS 论坛的故障排除指南建议删除它们。
+
+autoexec.cfg remplace des options graphiques
+autoexec.cfg 覆盖了图形选项
+
+{0}. Ces valeurs passent avant le menu de DCS et avant Loucetios.
+{0}。这些值优先于 DCS 菜单和 Loucetios。
+
+{0} scripts d'export actifs
+{0} 个导出脚本正在运行
+
+{0}. Ils ralentissent DCS pendant le vol, surtout en multijoueur. Dans chaque logiciel concerné, coupez l'export DCS que vous n'utilisez pas, puis comparez.
+{0}。它们会在飞行中拖慢 DCS，多人游戏中尤其明显。请在各软件中关闭不用的 DCS 导出，然后比较。
+
+Scripts d'export actifs : {0}
+正在运行的导出脚本：{0}
+
+Ils ralentissent DCS pendant le vol. En cas de saccades, testez sans.
+它们会在飞行中拖慢 DCS。如有卡顿，请关闭后测试。
+
+Pilote graphique du {0}
+显卡驱动日期：{0}
+
+Il a plus de neuf mois. Installez la dernière version depuis le site du fabricant.
+该驱动已超过九个月。请从厂商网站安装最新版本。
+
+Génération d'images possible avec {0}
+可使用 {0} 生成帧
+
+Le pilote ajoute des images intermédiaires : l'image paraît plus fluide, mais DCS ne calcule pas plus vite et la latence augmente. À essayer au-dessus de 50 images/s. Des défauts autour du cockpit sont possibles.
+驱动会插入中间帧：画面看起来更流畅，但 DCS 的计算并不会变快，延迟还会增加。建议在 50 FPS 以上尝试。座舱周围可能出现画面瑕疵。
+
+OpenXR actif : {0}
+当前 OpenXR：{0}
+
+Aucune couche OpenXR ajoutée.
+没有附加的 OpenXR 层。
+
+Couches ajoutées : {0}. En VR, désactivez celles que vous n'utilisez pas.
+附加层：{0}。使用 VR 时，请关闭不用的层。
+
+Logiciels ouverts : {0}
+已打开的软件：{0}
+
+En cas de saccades, fermez-les pour comparer.
+如有卡顿，请关闭它们进行比较。
+
+Intégrité de la mémoire Windows activée
+Windows 内存完整性已启用
+
+La couper a fait gagner environ 5 % en moyenne et 10 % dans Flight Simulator chez Tom's Hardware, mais réduit la protection contre les logiciels malveillants. Loucetios conseille de la garder. Sans rapport avec la vérification d'intégrité de DCS.
+据 Tom's Hardware 测试，关闭后平均提升约 5%，在 Flight Simulator 中为 10%，但会降低对恶意软件的防护。Loucetios 建议保持启用。这与 DCS 的完整性检查无关。
+
+Rien à signaler
+一切正常
+
+Aucun problème connu détecté sur ce PC.
+未在此电脑上发现已知问题。
+
+Écriture refusée : fichier non autorisé.
+写入被拒绝：文件未获允许。
+
+Aucun réglage sélectionné.
+未选择任何设置。
+
+« {0} » a changé depuis l'analyse. Relancez l'analyse.
+“{0}”在扫描后已改变。请重新扫描。
+
+Aucune modification à annuler.
+没有可撤销的更改。
+
+Contrôle du fichier échoué. Rien n'a été modifié.
+文件检查失败。未做任何更改。
+
+Réglage inconnu : {0}
+未知设置：{0}
+
+Le pilote graphique a cessé de répondre
+显卡驱动曾停止响应
+
+Retirez l'overclocking de la carte graphique et réinstallez son pilote.
+请取消显卡超频并重新安装驱动。
+
+Mémoire insuffisante signalée par DCS
+DCS 报告内存不足
+
+Laissez le fichier d'échange en gestion automatique et baissez les textures.
+请让页面文件保持自动管理，并降低纹理。
+
+Plantage lors de la dernière session ({0})
+上次运行时崩溃（{0}）
+
+Lancez la réparation de DCS. Si le plantage revient, essayez sans mods.
+请运行 DCS 修复。如果再次崩溃，请在没有模组的情况下测试。
+
+La dernière session ne s'est pas fermée normalement
+上次运行没有正常关闭
+
+DCS est encore ouvert, ou il s'est arrêté sans écrire la fin de son journal.
+DCS 仍在运行，或停止时未写完日志。
+
+Erreurs du script {0} : {1}
+脚本 {0} 的错误：{1}
+
+Mettez à jour le logiciel qui l'a installé, ou désinstallez-le si vous ne l'utilisez plus.
+请更新安装该脚本的软件；如不再使用，请将其卸载。
+
+Erreurs dans le journal : {0}
+日志中的错误数：{0}
+
+Origines principales : {0}. DCS en écrit aussi sans conséquence visible.
+主要来源：{0}。DCS 也会写入一些没有明显影响的错误。
+
+Fichiers ajoutés dans l'installation de DCS
+DCS 安装目录中有新增文件
+
+{0}. Ils peuvent faire échouer la vérification d'intégrité ou coûter des images par seconde. La réparation de DCS les signale.
+{0}。它们可能导致完整性检查失败，或降低帧率。DCS 修复工具会列出它们。
+
+Appareils ajoutés
+新增的飞机
+
+Mods techniques
+技术模组
+
+Services
+服务
+
+{0}. Installés dans Saved Games. Un serveur peut refuser un joueur qui a des mods.
+{0}。安装在 Saved Games 中。服务器可能拒绝使用模组的玩家。
+
+Anciens journaux et rapports de plantage
+旧日志和崩溃报告
+
+Plus de 7 jours, dans Logs
+超过 7 天，位于 Logs
+
+Replays multijoueur automatiques
+自动保存的多人回放
+
+Plus de 30 jours, dans Tracks\Multiplayer
+超过 30 天，位于 Tracks\Multiplayer
+
+Anciennes mesures de Loucetios
+Loucetios 的旧测量数据
+
+Plus de 90 jours, dans Logs
+超过 90 天，位于 Logs
+
+Ce fichier n'est pas une sauvegarde de Loucetios.
+此文件不是 Loucetios 的备份。
+
+DCS est passé de la version {0} à {1}
+DCS 已从版本 {0} 更新到 {1}
+
+Vos options graphiques n'ont pas changé.
+您的图形选项没有改变。
+
+ et {0} autres
+以及其他 {0} 项
+
+Options différentes depuis la dernière analyse : {0}{1}.
+自上次扫描以来发生变化的选项：{0}{1}。
+
+ Préréglages officiels de DCS : 
+DCS 官方预设：
+
+Environ 15 % du temps de rendu sur un banc d'essai public.{0}désactivé en Bas et Moyen.
+在一项公开测试中约占渲染时间的 15%。{0}在“低”和“中”中关闭。
+
+Environ 10 % du temps de rendu sur un banc d'essai public.
+在一项公开测试中约占渲染时间的 10%。
+
+Environ 8 % du temps de rendu sur un banc d'essai public.
+在一项公开测试中约占渲染时间的 8%。
+
+Charge la carte graphique et crée des artefacts.{0}désactivé en Bas, Moyen et VR.
+增加显卡负担并产生瑕疵。{0}在“低”、“中”和 VR 中关闭。
+
+Charge la carte graphique et le processeur. La résolution des ombres double à chaque cran (1024, 2048, 4096, 8192).
+增加显卡和处理器负担。阴影分辨率每升一级翻倍（1024、2048、4096、8192）。
+
+Gain visuel faible selon les retours de joueurs.
+据玩家反馈，画质提升很小。
+
+DCS le désactive lui-même quand les ombres sont plates ou coupées.
+当阴影为平面或关闭时，DCS 会自动将其关闭。
+
+Gain visuel faible.{0}désactivé en Bas, Moyen et VR.
+画质提升很小。{0}在“低”、“中”和 VR 中关闭。
+
+Effet de lumière calculé par la carte graphique.{0}désactivé en Bas.
+由显卡计算的光照效果。{0}在“低”中关闭。
+
+Éclairage indirect du cockpit.{0}désactivé en Bas, Moyen et VR.
+座舱的间接光照。{0}在“低”、“中”和 VR 中关闭。
+
+Effet derrière les réacteurs, visible surtout en vue externe.
+发动机后方的效果，主要在外部视角可见。
+
+Coûte du rendu et réduit la netteté. Désactivé dans tous les préréglages de DCS.
+占用渲染时间并降低清晰度。在所有 DCS 预设中均关闭。
+
+Coûte du rendu et floute l'image. Désactivé dans tous les préréglages de DCS.
+占用渲染时间并使画面模糊。在所有 DCS 预设中均关闭。
+
+Désactivé dans tous les préréglages de DCS.
+在所有 DCS 预设中均关闭。
+
+Chaque véhicule est simulé par le processeur.
+每辆车都由处理器模拟。
+
+Moins d'arbres à afficher au loin. DCS utilise 0,7 en préréglage Moyen.
+减少远处需要显示的树木。DCS 在“中”预设中使用 0.7。
+
+L'herbe n'est visible qu'au ras du sol.
+草地只有在贴近地面时才可见。
+
+Peu visible en vol. DCS utilise 1 en préréglage Bas.
+飞行中不易察觉。DCS 在“低”预设中使用 1。
+
+Les rétroviseurs redessinent la scène une seconde fois.
+后视镜会将场景再绘制一次。
+
+Les écrans du cockpit ne sont plus redessinés à chaque image. Ils peuvent paraître moins fluides.
+座舱显示屏不再每帧重绘，看起来可能不够流畅。
+
+Réduit la définition des écrans du cockpit.
+降低座舱显示屏的分辨率。
+
+Coût très faible sur une carte récente : inutile de s'en priver.
+在较新的显卡上开销极小，没有必要关闭。
+
+La synchro verticale peut diviser la cadence par deux dès que l'écran n'est plus suivi. Des déchirures d'image sont possibles sans écran FreeSync ou G-Sync.
+当帧率跟不上屏幕时，垂直同步可能使帧率减半。没有 FreeSync 或 G-Sync 屏幕时可能出现画面撕裂。
+
+La limite actuelle ({0}) est inférieure à ce que l'affichage peut montrer.
+当前上限（{0}）低于屏幕可显示的帧率。
+
+Le coût augmente avec le carré de la valeur : {0} = {1} fois plus de pixels.
+开销随数值的平方增长：{0} = 像素为 {1} 倍。
+
+Effet lumineux facultatif.
+可选的光晕效果。
+
+Ne calcule pas les pixels que les lentilles cachent.
+不计算被镜片遮挡的像素。
+
+Net au centre, allégé sur les bords. Le casque ou son logiciel OpenXR doit le prendre en charge. Aide la carte graphique, mais charge plus le processeur.
+中心清晰，边缘简化。头显或其 OpenXR 软件必须支持。可减轻显卡负担，但会增加处理器负担。
+
+Mode le moins coûteux selon l'éditeur. Les trajectoires sont un peu moins précises. Pour un gain maximal, coupez l'enregistrement dans les options Tacview.
+据开发商称，这是开销最小的模式。轨迹精度略低。要获得最大提升，请在 Tacview 选项中关闭录制。
+
+Expérimental : moins d'objets lointains à traiter. Des joueurs signalent moins de saccades, sans mesure publiée. Peut réduire la portée des nacelles de visée.
+实验性：减少需要处理的远处物体。有玩家反馈卡顿减少，但没有公开测量数据。可能缩短瞄准吊舱的有效距离。
+
+Moins d'écritures disque en vol. Gain faible selon Eagle Dynamics. Vous n'aurez plus de replays exploitables.
+减少飞行中的磁盘写入。据 Eagle Dynamics 称提升很小。之后将没有可用的回放。
+
+très juste
+非常勉强
+
+juste
+勉强
+
+suffisante
+足够
+
+confortable
+充裕
+
+limité
+受限
+
+moyen
+中等
+
+rapide
+较快
+
+très rapide
+很快
+
+Objectif visé : {0} images/s. Carte graphique {1} pour cette définition, processeur {2} pour DCS.
+目标：{0} FPS。就此分辨率而言显卡{1}，对 DCS 而言处理器{2}。
+
+ Carte graphique non répertoriée : estimation d'après sa mémoire.
+显卡未收录：根据显存估算。
+
+ Processeur non répertorié : niveau moyen supposé.
+处理器未收录：假定为中等水平。
+
+Le jeu est calculé en définition réduite puis agrandi. Gain net si la carte graphique est la limite, nul si c'est le processeur.
+游戏以较低分辨率渲染后再放大。如果瓶颈是显卡，提升明显；如果是处理器，则没有提升。
+
+DCS associe toujours cet anti-aliasing à ce type de mise à l'échelle.
+DCS 始终将此抗锯齿与这种放大方式搭配使用。
+
+Le MSAA est l'anti-aliasing le plus coûteux de DCS.
+MSAA 是 DCS 中开销最大的抗锯齿。
+
+{0} En dessous de 0,6, les écrans du cockpit deviennent difficiles à lire.
+{0}低于 0.6 时，座舱显示屏会难以阅读。
+
+Gain important signalé au-dessus des villes et des forêts. DCS utilise « Plates » en préréglages Bas, Moyen et VR.
+据反馈，在城市和森林上空提升明显。DCS 在“低”、“中”和 VR 预设中使用“平面”。
+
+Réglage qui pèse le plus sur le processeur. Bâtiments affichés jusqu'à 10 km (Basse), 15 (Moyenne), 20 (Haute), 25 (Ultra) ou 30 (Extrême).
+对处理器影响最大的设置。建筑物的显示距离为 10 公里（低）、15（中）、20（高）、25（超高）或 30（极高）。
+
+{0} Go de mémoire vidéo. Quand elle déborde, DCS saccade.
+{0} GB 显存。显存溢出时 DCS 会卡顿。
+
+Adapté à {0} Go de mémoire vive, à raison de 2 km par Go.
+按 {0} GB 内存设定，每 GB 对应 2 公里。
+
+Composant limitant inconnu : Loucetios doit rester ouvert pendant le vol pour surveiller le PC.
+瓶颈未知：Loucetios 必须在飞行期间保持打开才能监测电脑。
+
+Carte graphique occupée à {0} %.
+显卡占用率 {0}%。
+
+La mémoire vive est presque pleine. {0}
+内存几乎已满。{0}
+
+Fermez des logiciels. Si cela se répète, passez à 32 ou 64 Go de mémoire vive.
+请关闭一些软件。如果反复出现，请升级到 32 或 64 GB 内存。
+
+La mémoire vidéo est pleine à {0} %. {1}
+显存已使用 {0}%。{1}
+
+Baissez les textures. Pour un achat, visez une carte avec plus de mémoire vidéo.
+请降低纹理。如需购买，请选择显存更大的显卡。
+
+La limite de {0} images/s est atteinte. {1}
+已达到 {0} FPS 的上限。{1}
+
+Ce PC a de la marge : montez la qualité ou relevez la limite.
+这台电脑还有余量：可提高画质或上限。
+
+La carte graphique limite. {0}
+瓶颈是显卡。{0}
+
+Baissez l'échelle de rendu, les nuages, l'occlusion ambiante ou les ombres. Pour un achat, la carte graphique passe en premier.
+请降低渲染比例、云、环境光遮蔽或阴影。如需购买，优先考虑显卡。
+
+Le processeur ou les scripts limitent. {0}
+瓶颈是处理器或脚本。{0}
+
+Baissez la distance de visibilité, le trafic civil et les scripts d'export. Pour un achat, le processeur passe en premier ; une nouvelle carte graphique n'apporterait presque rien.
+请降低可见距离、民用交通和导出脚本。如需购买，优先考虑处理器；换新显卡几乎没有帮助。
+
+Processeur et carte graphique sont proches de l'équilibre. {0}
+处理器和显卡接近平衡。{0}
+
+Aucun composant ne limite nettement.
+没有明显的瓶颈。
+
+Recherche guidée.
+引导搜索。
+
+Activé
+开启
+
+Désactivé
+关闭
+
+{0} km
+{0} 公里
+
+Option absente : {0}
+缺少选项：{0}
+
+Valeur Lua refusée : {0}
+Lua 值被拒绝：{0}
+
+« options » attendu
+应为“options”
+
+contenu inattendu après la table
+表之后有意外内容
+
+table non fermée
+表未闭合
+
+« , » ou « } » attendu
+应为“,”或“}”
+
+valeur attendue
+应有一个值
+
+chaîne non fermée
+字符串未闭合
+
+« {0} » attendu
+应为“{0}”
+
+commentaire non fermé
+注释未闭合
+
+options.lua, ligne {0} : {1}
+options.lua，第 {0} 行：{1}
+
+Donnez un nom au preset.
+请为预设命名。
+
+Aucune option à enregistrer.
+没有可保存的选项。
+
+Un preset porte déjà ce nom.
+已有同名预设。
+
+Ce fichier n'est pas un preset de Loucetios.
+此文件不是 Loucetios 预设。
+
+Ce code n'est pas un preset de Loucetios.
+此代码不是 Loucetios 预设。
+
+Ce code est trop grand.
+此代码过大。
+
+Ce code est incomplet ou abîmé.
+此代码不完整或已损坏。
+
+Preset « {0} ».
+预设“{0}”。
+
+Sans nom
+未命名
+
+Nom de script non reconnu.
+无法识别的脚本名称。
+
+Aucun script d'export à gérer.
+没有可管理的导出脚本。
+
+Loucetios - rapport du {0}
+Loucetios - {0} 的报告
+
+de type inconnu
+类型未知
+
+DCS {0} ({1}), disque {2}, {3} mods dans Saved Games
+DCS {0}（{1}），磁盘 {2}，Saved Games 中有 {3} 个模组
+
+écran
+屏幕
+
+Profil {0} ({1})
+配置 {0}（{1}）
+
+  Aucun changement proposé.
+  没有建议的更改。
+
+Constats
+检查结果
+
+Éléments non détectés
+未检测到的项目
+
+non détecté
+未检测到
+
+{0} ({1} cœurs, {2} threads)
+{0}（{1} 核心，{2} 线程）
+
+Processeur : {0}
+处理器：{0}
+
+, {0} Go
+，{0} GB
+
+Carte graphique : {0}
+显卡：{0}
+
+ du {0}
+，{0}
+
+Pilote : {0}
+驱动：{0}
+
+ à {0} MT/s
+，{0} MT/s
+
+{0} Go {1}{2}
+{0} GB {1}{2}
+
+Mémoire vive : {0}
+内存：{0}
+
+{0} x {1} à {2} Hz
+{0} x {1}，{2} Hz
+
+Écran : {0}
+屏幕：{0}
+
+Windows : {0}
+Windows：{0}
+
+Performances
+性能
+
+Équilibré
+均衡
+
+Qualité
+画质
+
+Fort
+高
+
+Moyen
+中
+
+Faible
+低
+
+Écriture refusée : ce chemin appartient à l'installation de DCS.
+写入被拒绝：此路径属于 DCS 安装目录。
+
+Écriture refusée : « {0} » est un lien vers un autre dossier.
+写入被拒绝：“{0}”是指向其他文件夹的链接。
+
+Processeur
+处理器
+
+Carte graphique
+显卡
+
+Mémoire vive
+内存
+
+Écran
+屏幕
+
+Dossier DCS
+DCS 文件夹
+
+Le plus d'images par seconde. Les effets coûteux sont réduits.
+帧率最高。降低开销大的效果。
+
+Un jeu fluide qui garde une belle image.
+流畅运行，同时保持良好画面。
+
+La plus belle image que votre PC peut suivre.
+您的电脑能承受的最佳画面。
+
+Sur écran
+屏幕
+
+En VR
+VR
+
+Accueil
+主页
+
+Réglages DCS
+DCS 设置
+
+Mesures
+测量
+
+Mode vol
+飞行模式
+
+Mes presets
+我的预设
+
+Scripts et mods
+脚本和模组
+
+PC et Windows
+电脑和 Windows
+
+Entretien
+维护
+
+Optimiser DCS
+优化 DCS
+
+Annuler la dernière application
+撤销上次更改
+
+Vider le cache de shaders
+清空着色器缓存
+
+Exporter le rapport
+导出报告
+
+Relancer l'analyse
+重新扫描
+
+Tout cocher
+全选
+
+Tout décocher
+全不选
+
+Voir le détail
+查看详情
+
+Voir les conseils pour le PC
+查看电脑建议
+
+Enregistrer mes réglages actuels
+保存我当前的设置
+
+Enregistrer la proposition cochée
+保存已勾选的建议
+
+Appliquer ce preset
+应用此预设
+
+Renommer
+重命名
+
+Supprimer
+删除
+
+Importer
+导入
+
+Partager
+分享
+
+Votre PC
+您的电脑
+
+Que voulez-vous privilégier ?
+您更看重什么？
+
+Comment jouez-vous ?
+您如何游玩？
+
+Décochez ce que vous voulez garder tel quel. Le profil se choisit sur l'accueil.
+取消勾选您想保持不变的项目。配置在主页上选择。
+
+Un preset garde toutes vos options graphiques sous un nom. Créez-en autant que vous voulez.
+预设会以一个名称保存您的全部图形选项。数量不限。
+
+Version {0}
+版本 {0}
+
+Réglage
+设置
+
+Actuel
+当前
+
+Proposé
+建议
+
+Impact
+影响
+
+Pourquoi
+原因
+
+Priorité
+优先级
+
+Constat
+检查结果
+
+Que faire
+处理方法
+
+Nom
+名称
+
+Enregistré le
+保存时间
+
+Par rapport à vos réglages actuels
+与当前设置相比
+
+Lecture seule : rien n'est modifié pendant l'analyse.
+只读：扫描期间不会更改任何内容。
+
+Analyse en cours...
+正在扫描...
+
+L'analyse a échoué
+扫描失败
+
+Non détecté
+未检测到
+
+Limité pour DCS
+对 DCS 而言受限
+
+Moyen pour DCS
+对 DCS 而言中等
+
+Rapide pour DCS
+对 DCS 而言较快
+
+Très rapide pour DCS
+对 DCS 而言很快
+
+Très juste
+非常勉强
+
+Juste
+勉强
+
+Suffisante
+足够
+
+Confortable
+充裕
+
+{0} Go {1}
+{0} GB {1}
+
+Juste : 32 Go conseillés
+勉强：建议 32 GB
+
+, objectif {0}
+，目标 {0} FPS
+
+DCS World n'a pas été trouvé
+未找到 DCS World
+
+Lancez le jeu une fois, fermez-le, puis cliquez sur « Relancer l'analyse ».
+请启动一次游戏并关闭，然后点击“重新扫描”。
+
+Vos réglages correspondent déjà à ce profil
+您的设置已符合此配置
+
+1 réglage conseillé
+1 项建议设置
+
+{0} réglages conseillés
+{0} 项建议设置
+
+, dont {0} à fort impact
+，其中 {0} 项影响较大
+
+DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».
+DCS {0}。在您点击“优化 DCS”之前，不会更改任何内容。
+
+Lecture des réglages DCS impossible
+无法读取 DCS 设置
+
+Correct
+正常
+
+À savoir
+提示
+
+Conseillé
+建议
+
+Important
+重要
+
+Réglages DCS ({0})
+DCS 设置（{0}）
+
+PC et Windows ({0})
+电脑和 Windows（{0}）
+
+Rien d'urgent sur ce PC.
+这台电脑没有紧急问题。
+
+1 point à revoir. Rien ne change sans votre accord.
+1 项需要检查。未经您同意不会更改任何内容。
+
+{0} points à revoir. Rien ne change sans votre accord.
+{0} 项需要检查。未经您同意不会更改任何内容。
+
+  Non détecté : {0}.
+  未检测到：{0}。
+
+Optimiser DCS (1 réglage)
+优化 DCS（1 项设置）
+
+Optimiser DCS ({0} réglages)
+优化 DCS（{0} 项设置）
+
+Fermez DCS et son lanceur, puis recommencez.
+请关闭 DCS 及其启动器，然后重试。
+
+{0} réglage(s) appliqué(s). Lancez DCS pour voir le résultat. Vous pouvez tout annuler ici.
+已应用 {0} 项设置。启动 DCS 查看效果。您可以在此全部撤销。
+
+ {0} modifié(s) depuis dans DCS, laissé(s) tel(s) quel(s).
+{0} 项之后在 DCS 中被修改，保持不变。
+
+{0} réglage(s) rétabli(s).{1}
+已恢复 {0} 项设置。{1}
+
+Identique
+相同
+
+1 réglage différent
+1 项设置不同
+
+{0} réglages différents
+{0} 项设置不同
+
+Mes presets ({0})
+我的预设（{0}）
+
+Nom du preset
+预设名称
+
+Le preset « {0} » existe déjà. Le remplacer ?
+预设“{0}”已存在。要替换吗？
+
+Preset « {0} » enregistré.
+预设“{0}”已保存。
+
+Vos réglages sont déjà ceux de « {0} ».
+您的设置已与“{0}”相同。
+
+Preset « {0} » appliqué : {1} réglage(s) modifié(s). L'ancien fichier est sauvegardé.
+预设“{0}”已应用：更改了 {1} 项设置。旧文件已备份。
+
+Nouveau nom
+新名称
+
+Preset renommé.
+预设已重命名。
+
+Supprimer le preset « {0} » ?
+要删除预设“{0}”吗？
+
+Preset supprimé. Vos réglages DCS n'ont pas changé.
+预设已删除。您的 DCS 设置没有改变。
+
+Preset Loucetios|*{0}
+Loucetios 预设|*{0}
+
+Preset importé, sans sa définition d'écran. Rien n'est encore appliqué.
+预设已导入，不含其屏幕分辨率。尚未应用任何内容。
+
+Preset enregistré dans un fichier à partager.
+预设已保存为可分享的文件。
+
+Enregistrer
+保存
+
+Vider le cache de shaders de DCS ({0} Mo) ?\n\nDCS le recrée tout seul. Le prochain chargement sera plus long.
+要清空 DCS 着色器缓存（{0} MB）吗？\n\nDCS 会自动重新生成。下一次加载会更久。
+
+{0} fichiers de cache supprimés.
+已删除 {0} 个缓存文件。
+
+Fichier texte|*.txt
+文本文件|*.txt
+
+Rapport enregistré. Il ne contient ni votre nom, ni vos dossiers.
+报告已保存。其中不包含您的姓名或文件夹。
+
+Passer Windows en « Meilleures performances » pendant le vol
+飞行期间将 Windows 切换为“最佳性能”
+
+Donner la priorité à DCS sur les autres logiciels
+让 DCS 优先于其他软件
+
+Activer la mesure
+开启测量
+
+Actualiser
+刷新
+
+Commencer la recherche guidée
+开始引导搜索
+
+Arrêter la recherche
+停止搜索
+
+Mettre en pause
+暂停
+
+Mesurer le coût des scripts
+测量脚本开销
+
+Lancer DCS
+启动 DCS
+
+Actualiser la liste
+刷新列表
+
+Régler Windows pour le jeu
+为游戏设置 Windows
+
+Annuler les réglages Windows
+撤销 Windows 设置
+
+Créer les presets par situation
+按场景创建预设
+
+Copier le code
+复制代码
+
+Importer un code
+导入代码
+
+Envoyer à la Corbeille
+移到回收站
+
+Sauvegarder commandes et réglages
+备份按键和设置
+
+Restaurer une sauvegarde
+恢复备份
+
+Réparer DCS
+修复 DCS
+
+Automatique
+自动
+
+{0} images/s
+{0} FPS
+
+Objectif
+目标
+
+Vol
+飞行
+
+Durée
+时长
+
+Images/s
+FPS
+
+1 % bas
+1% 低帧
+
+Saccades/min
+卡顿/分钟
+
+Écart avec le vol d'avant
+与上次飞行的差异
+
+Script
+脚本
+
+Par seconde
+每秒
+
+Pire appel
+最慢一次
+
+Script d'export
+导出脚本
+
+État
+状态
+
+Coût au dernier vol mesuré
+上次测量飞行中的开销
+
+Logiciels ouverts à fermer pendant le vol
+飞行期间要关闭的软件
+
+Fichiers
+文件
+
+Lesquels
+范围
+
+Taille
+大小
+
+Loucetios demande aux logiciels cochés de se fermer, lance DCS, puis remet tout en place quand vous quittez le jeu. Enregistrez votre travail avant.
+Loucetios 会请求已勾选的软件关闭，启动 DCS，并在您退出游戏后恢复一切。请先保存您的工作。
+
+Un script en pause n'est plus chargé par DCS. Le logiciel concerné ne reçoit alors plus les données du vol.
+DCS 不再加载已暂停的脚本。相关软件也就不再收到飞行数据。
+
+Mods et journal de DCS
+DCS 模组和日志
+
+Rien n'est effacé définitivement : les fichiers cochés partent à la Corbeille.
+不会永久删除任何内容：勾选的文件会移到回收站。
+
+Commandes, réglages et réparation
+按键、设置和修复
+
+La sauvegarde garde vos touches, vos vues et vos options, sans vos identifiants DCS.
+备份包含您的按键、视角和选项，不含 DCS 登录信息。
+
+DCS tourne encore en mode vol. Si vous fermez Loucetios, vos logiciels et le mode d'alimentation seront remis en place au prochain lancement.
+DCS 仍在飞行模式中运行。如果关闭 Loucetios，您的软件和电源模式将在下次启动时恢复。
+
+Le dernier mode vol avait été interrompu. Vos logiciels et le mode d'alimentation sont remis en place.
+上次飞行模式被中断。您的软件和电源模式已恢复。
+
+  Réglages Windows non lus ({0}).
+  未能读取 Windows 设置（{0}）。
+
+Trop court (moins de 1 min)
+太短（不足 1 分钟）
+
+, autre mission
+，不同任务
+
+, multi
+，多人
+
+Mesures ({0})
+测量（{0}）
+
+Désactiver la mesure
+关闭测量
+
+Aucun vol mesuré
+没有已测量的飞行
+
+Activez la mesure, laissez Loucetios ouvert, volez au moins une minute, puis revenez ici.
+开启测量，保持 Loucetios 打开，至少飞行一分钟，然后回到这里。
+
+ Carte graphique : {0} °C au maximum.
+显卡最高 {0} °C。
+
+{0} ms
+{0} 毫秒
+
+Non mesuré pour ce vol
+此次飞行未测量
+
+Surveillance : DCS n'est pas lancé.
+监测：DCS 未运行。
+
+ Go
+GB
+
+En direct : carte graphique {0}, {1}, mémoire vidéo {2}, mémoire vive libre {3}.
+实时：显卡 {0}，{1}，显存 {2}，可用内存 {3}。
+
+non lue
+未读取
+
+Actif
+运行中
+
+En pause
+已暂停
+
+Non mesuré
+未测量
+
+{0} ms par seconde, pire appel {1} ms
+每秒 {0} 毫秒，最慢一次 {1} 毫秒
+
+Arrêter la mesure des scripts
+停止测量脚本
+
+Réactiver
+恢复运行
+
+Aucun
+无
+
+{0} Mo
+{0} MB
+
+Mesure activée. Laissez Loucetios ouvert, volez au moins une minute, puis cliquez sur « Actualiser ».
+测量已开启。请保持 Loucetios 打开，至少飞行一分钟，然后点击“刷新”。
+
+Mesure désactivée. Le script de Loucetios est retiré de DCS.
+测量已关闭。Loucetios 的脚本已从 DCS 中移除。
+
+Mesure des scripts activée. Volez au moins une minute, puis regardez la page « Mesures ».
+脚本测量已开启。请至少飞行一分钟，然后查看“测量”页面。
+
+Mesure des scripts arrêtée.
+脚本测量已停止。
+
+{0} est en pause. Vous pouvez le réactiver ici.
+{0} 已暂停。您可以在此恢复。
+
+{0} est réactivé.
+{0} 已恢复运行。
+
+Recherche guidée : il faut d'abord un vol mesuré d'au moins une minute.
+引导搜索：需要先有一次至少一分钟的已测量飞行。
+
+Recherche guidée : un seul réglage change entre deux vols. Il est gardé s'il fait gagner au moins 3 %. Refaites toujours le même vol, sinon la comparaison ne vaut rien.
+引导搜索：两次飞行之间只更改一项设置。如果提升至少 3%，则保留该设置。请始终重复同样的飞行，否则比较没有意义。
+
+Essayer le réglage suivant
+尝试下一项设置
+
+Comparer et continuer
+比较并继续
+
+{0} réglage(s) essayé(s) sur {1}, {2} gardé(s). Meilleur vol : {3} images/s. 
+已尝试 {0} / {1} 项设置，保留 {2} 项。最佳飞行：{3} FPS。
+
+ Refaites le même vol, au moins une minute.
+请重复同样的飞行，至少一分钟。
+
+ Vol mesuré : {0} images/s.
+已测量飞行：{0} FPS。
+
+Essai en cours : {0}.{1}
+正在测试：{0}。{1}
+
+Recherche terminée.
+搜索完成。
+
+{0} gardé. 
+{0} 已保留。
+
+{0} : gain inférieur à 3 %, valeur d'origine remise. 
+{0}：提升不足 3%，已恢复原值。
+
+Essai suivant : {0}. Refaites le même vol.
+下一项测试：{0}。请重复同样的飞行。
+
+Recherche arrêtée. Les réglages déjà gardés restent en place.
+搜索已停止。已保留的设置仍然有效。
+
+DCS est déjà lancé.
+DCS 已在运行。
+
+DCS est fermé. Vos logiciels et le mode d'alimentation sont remis en place.
+DCS 已关闭。您的软件和电源模式已恢复。
+
+Appliquer ces réglages Windows à votre compte ?\n\n{0}\n\nVous pourrez les annuler ici.
+要将这些 Windows 设置应用到您的账户吗？\n\n{0}\n\n您可以在此撤销。
+
+{0} réglage(s) Windows appliqué(s).
+已应用 {0} 项 Windows 设置。
+
+{0} réglage(s) Windows remis comme avant.
+已恢复 {0} 项 Windows 设置。
+
+Remplacer les presets {0} ?
+要替换预设 {0} 吗？
+
+Presets Solo, Multijoueur, VR et Carte lourde créés pour ce PC. Rien n'est encore appliqué.
+已为这台电脑创建单人、多人、VR 和大型地图预设。尚未应用任何内容。
+
+Code copié. Collez-le dans une discussion pour partager ce preset.
+代码已复制。粘贴到聊天中即可分享此预设。
+
+Coller le code du preset
+粘贴预设代码
+
+Envoyer à la Corbeille {0} fichier(s), {1} Mo ?
+要将 {0} 个文件（{1} MB）移到回收站吗？
+
+{0} fichier(s) envoyé(s) à la Corbeille.
+已将 {0} 个文件移到回收站。
+
+{0} fichiers sauvegardés.
+已备份 {0} 个文件。
+
+Remplacer vos commandes et réglages actuels par ceux de cette sauvegarde ?\n\nL'état actuel est d'abord sauvegardé.
+要用此备份替换您当前的按键和设置吗？\n\n会先备份当前状态。
+
+{0} fichiers restaurés. L'état précédent est gardé dans %LOCALAPPDATA%\Loucetios\commandes.
+已恢复 {0} 个文件。之前的状态保存在 %LOCALAPPDATA%\Loucetios\commandes。
+
+Fermez DCS, puis recommencez.
+请关闭 DCS，然后重试。
+
+Lancer la réparation officielle de DCS ?\n\nL'outil d'Eagle Dynamics remet les fichiers d'origine du jeu et peut télécharger des données. Les mods placés dans l'installation peuvent être retirés.
+要启动 DCS 官方修复吗？\n\nEagle Dynamics 的工具会恢复游戏原始文件，并可能下载数据。放在安装目录中的模组可能被移除。
+
+Réparation lancée. Suivez la fenêtre d'Eagle Dynamics.
+修复已启动。请查看 Eagle Dynamics 的窗口。
+
+Aucune mesure
+没有测量数据
+
+Images par seconde, de {0} à {1}
+每秒帧数，从 {0} 到 {1}
+
+Images par seconde pendant le vol
+飞行期间的每秒帧数
+
+0 min
+0 分钟
+
+{0} min
+{0} 分钟
+
+Mise à jour de DCS ({0})
+DCS 更新（{0}）
+
+Échec du scan : {0}
+扫描失败：{0}
+
+Fermeture de {0}...
+正在关闭 {0}...
+
+ Restés ouverts : {0}.
+仍在运行：{0}。
+
+DCS se lance.{0} Laissez Loucetios ouvert : tout sera remis en place à la fin.
+DCS 正在启动。{0}请保持 Loucetios 打开：结束后会恢复一切。
+
+DCS ne s'est pas lancé. Tout a été remis en place.
+DCS 未能启动。一切已恢复。
+
+Fichier d'échange
+页面文件
+
+Batterie
+电池
+
+Mode d'alimentation
+电源模式
+
+Intégrité de la mémoire
+内存完整性
+
+Logiciels ouverts
+已打开的软件
+
+Cartes graphiques présentes
+已安装的显卡
+
+Resizable BAR
+Resizable BAR
+
+Performances élevées
+高性能
+
+Performances optimales
+卓越性能
+
+Économie d'énergie
+节能
+
+Meilleures performances
+最佳性能
+
+Dossier Parties enregistrées
+“保存的游戏”文件夹
+
+Installation DCS {0}
+DCS 安装 {0}
+
+Registre DCS
+DCS 注册表
+
+Bibliothèques Steam
+Steam 库
+
+Journal DCS
+DCS 日志
+
+Version de DCS
+DCS 版本
+
+Compatibilité de DCS.exe
+DCS.exe 兼容性
+
+Cache de shaders
+着色器缓存
+
+Disque de DCS
+DCS 磁盘
+
+Mode d'alimentation « Meilleures performances »
+“最佳性能”电源模式
+
+Consomme plus et chauffe plus, même hors du jeu.
+即使不在游戏中，耗电和发热也会增加。
+
+Mode Jeu de Windows
+Windows 游戏模式
+
+Windows limite ses tâches de fond pendant le jeu.
+Windows 在游戏期间限制后台任务。
+
+Couper l'enregistrement permanent du jeu
+关闭游戏持续录制
+
+La Xbox Game Bar n'enregistre plus en continu en arrière-plan.
+Xbox Game Bar 不再在后台持续录制。
+
+Imposer la carte graphique dédiée à DCS
+强制 DCS 使用独立显卡
+
+Utile sur un PC portable à deux cartes graphiques.
+适用于有两块显卡的笔记本。
+
+Windows n'a pas gardé ce réglage : {0}.
+Windows 未保留此设置：{0}。
+
+Mise à l'échelle (upscaling)
+画面放大（upscaling）
+
+Anti-aliasing
+抗锯齿
+
+Qualité DLSS
+DLSS 质量
+
+Échelle de rendu FSR/NIS
+FSR/NIS 渲染比例
+
+Occlusion ambiante (SSAO)
+环境光遮蔽（SSAO）
+
+Réflexions écran (SSLR)
+屏幕反射（SSLR）
+
+Ombres de contact (SSS)
+接触阴影（SSS）
+
+Nuages
+云
+
+Eau
+水面
+
+Ombres
+阴影
+
+Ombres des objets du terrain
+地形物体阴影
+
+Ombres secondaires
+次级阴影
+
+Flou des ombres plates
+平面阴影模糊
+
+Distance de visibilité
+可见距离
+
+Distance des forêts
+森林距离
+
+Herbe et petits objets
+草地和小物体
+
+Fumée des cheminées
+烟囱烟雾
+
+Trafic civil
+民用交通
+
+Flou de chaleur
+热浪模糊
+
+Flou de mouvement
+动态模糊
+
+Profondeur de champ
+景深
+
+Effets d'objectif
+镜头效果
+
+Lumières volumétriques
+体积光
+
+Gouttes de pluie
+雨滴
+
+Illumination globale du cockpit
+座舱全局光照
+
+Textures
+纹理
+
+Textures du terrain
+地形纹理
+
+Rayon de préchargement
+预加载半径
+
+Filtrage anisotrope
+各向异性过滤
+
+Synchro verticale (VSync)
+垂直同步（VSync）
+
+Limite d'images par seconde
+帧率上限
+
+Rétroviseurs
+后视镜
+
+Écrans du cockpit à chaque image
+座舱显示屏每帧刷新
+
+Résolution des écrans du cockpit
+座舱显示屏分辨率
+
+Tacview : précision d'enregistrement
+Tacview：录制精度
+
+Hors menu : ne plus enregistrer de replay (.trk)
+菜单外：不再录制回放（.trk）
+
+Hors menu : objets affichés jusqu'à 60 km au lieu de 80
+菜单外：物体显示距离由 80 公里改为 60 公里
+
+Densité de pixels VR
+VR 像素密度
+
+Bloom VR
+VR 泛光
+
+Quad Views (rendu fovéal)
+Quad Views（注视点渲染）
+
+Masque du casque VR
+VR 头显遮罩
+
+Performance
+性能
+
+Ultra performance
+超级性能
+
+Bas
+低
+
+Haut
+高
+
+Standard
+标准
+
+Ultra
+超高
+
+Plates
+平面
+
+Par défaut
+默认
+
+Bokeh
+散景
+
+Simple
+简单
+
+Saleté
+污渍
+
+Reflets
+光斑
+
+Saleté + reflets
+污渍 + 光斑
+
+Basse
+低
+
+Moyenne
+中
+
+Haute
+高
+
+Extrême
+极高
+
+Précis
+精确
+
+Rapide
+快速
+
+Solo
+单人
+
+Multijoueur
+多人
+
+VR
+VR
+
+Carte lourde
+大型地图
+
+Langue
+语言

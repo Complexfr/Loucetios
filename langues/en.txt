@@ -1,0 +1,1598 @@
+Écran réglé à {0} Hz au lieu de {1} Hz
+Screen set to {0} Hz instead of {1} Hz
+
+Votre écran accepte une fréquence plus élevée à cette définition.
+Your screen supports a higher refresh rate at this resolution.
+
+Ouvrir l'affichage
+Open display settings
+
+PC portable sur batterie
+Laptop running on battery
+
+Les performances sont réduites. Branchez le secteur avant de voler.
+Performance is reduced. Plug in the charger before flying.
+
+Mode d'alimentation : {0}
+Power mode: {0}
+
+Choisissez « Meilleures performances » pendant vos vols.
+Choose "Best performance" while you fly.
+
+Ouvrir l'alimentation
+Open power settings
+
+Deux cartes graphiques détectées
+Two graphics cards detected
+
+Ajoutez DCS.exe dans les paramètres graphiques et choisissez « Performances élevées » pour imposer la carte dédiée.
+Add DCS.exe in the graphics settings and choose "High performance" to force the dedicated card.
+
+Ouvrir les graphiques
+Open graphics settings
+
+Resizable BAR (Smart Access Memory) semble désactivé
+Resizable BAR (Smart Access Memory) seems to be off
+
+Activez « Above 4G Decoding » et « Re-Size BAR » dans le BIOS. Gain moyen de 3 % sur 36 jeux chez TechSpot, résultats partagés dans DCS.
+Turn on "Above 4G Decoding" and "Re-Size BAR" in the BIOS. Average gain of 3% over 36 games at TechSpot, mixed results in DCS.
+
+{0} Go de mémoire vive
+{0} GB of RAM
+
+32 Go sont conseillés pour DCS, 64 Go pour les grosses missions multijoueur.
+32 GB is recommended for DCS, 64 GB for large multiplayer missions.
+
+Une seule barrette de mémoire
+Only one memory stick
+
+Deux barrettes activent le double canal, ce qui aide le processeur.
+Two sticks enable dual channel, which helps the processor.
+
+Mémoire {0} à {1} MT/s
+{0} memory at {1} MT/s
+
+C'est une vitesse de base. Si vos barrettes sont vendues plus rapides, activez XMP ou EXPO dans le BIOS.
+This is a base speed. If your sticks are sold as faster, turn on XMP or EXPO in the BIOS.
+
+Mémoire à {0} MT/s pour {1} annoncés
+Memory at {0} MT/s, rated for {1}
+
+Activez XMP ou EXPO dans le BIOS.
+Turn on XMP or EXPO in the BIOS.
+
+Fichier d'échange désactivé
+Page file disabled
+
+DCS peut planter quand la mémoire est pleine. Remettez la gestion automatique.
+DCS can crash when memory is full. Switch back to automatic management.
+
+Ouvrir les réglages
+Open settings
+
+Fichier d'échange de {0} Go
+{0} GB page file
+
+Avec moins de 64 Go de mémoire vive, le guide de dépannage du forum DCS conseille 32 Go sur le disque le plus rapide.
+With less than 64 GB of RAM, the DCS forum troubleshooting guide recommends 32 GB on the fastest drive.
+
+DCS est installé sur un disque dur mécanique
+DCS is installed on a mechanical hard drive
+
+Déplacez le jeu sur un SSD : les textures et le terrain sont chargés en plein vol.
+Move the game to an SSD: textures and terrain are loaded during flight.
+
+Il reste {0} Go sur le disque de DCS
+{0} GB left on the DCS drive
+
+Gardez au moins 30 Go libres.
+Keep at least 30 GB free.
+
+Ouvrir le stockage
+Open storage settings
+
+DCS.exe est lancé en administrateur
+DCS.exe runs as administrator
+
+Décochez cette case dans Propriétés > Compatibilité de DCS.exe.
+Clear this box in Properties > Compatibility of DCS.exe.
+
+Optimisations plein écran désactivées pour DCS
+Fullscreen optimizations disabled for DCS
+
+Cache de shaders antérieur à la dernière mise à jour de DCS
+Shader cache older than the last DCS update
+
+{0} Mo. Le vider peut supprimer des saccades. Le premier chargement suivant sera plus long.
+{0} MB. Clearing it can remove stutters. The next load will take longer.
+
+Scripts d'export de mitrailleur (OH-6 ou UH-60) présents
+Gunner export scripts (OH-6 or UH-60) found
+
+Le guide de dépannage du forum DCS conseille de les retirer si vous n'utilisez pas ces mods.
+The DCS forum troubleshooting guide recommends removing them if you do not use these mods.
+
+autoexec.cfg remplace des options graphiques
+autoexec.cfg overrides graphics options
+
+{0}. Ces valeurs passent avant le menu de DCS et avant Loucetios.
+{0}. These values take priority over the DCS menu and over Loucetios.
+
+{0} scripts d'export actifs
+{0} active export scripts
+
+{0}. Ils ralentissent DCS pendant le vol, surtout en multijoueur. Dans chaque logiciel concerné, coupez l'export DCS que vous n'utilisez pas, puis comparez.
+{0}. They slow DCS down during flight, especially in multiplayer. In each program, turn off the DCS export you do not use, then compare.
+
+Scripts d'export actifs : {0}
+Active export scripts: {0}
+
+Ils ralentissent DCS pendant le vol. En cas de saccades, testez sans.
+They slow DCS down during flight. If you get stutters, test without them.
+
+Pilote graphique du {0}
+Graphics driver from {0}
+
+Il a plus de neuf mois. Installez la dernière version depuis le site du fabricant.
+It is more than nine months old. Install the latest version from the manufacturer's site.
+
+Génération d'images possible avec {0}
+Frame generation available with {0}
+
+Le pilote ajoute des images intermédiaires : l'image paraît plus fluide, mais DCS ne calcule pas plus vite et la latence augmente. À essayer au-dessus de 50 images/s. Des défauts autour du cockpit sont possibles.
+The driver adds intermediate frames: the picture looks smoother, but DCS does not run faster and latency increases. Worth trying above 50 fps. Visual defects around the cockpit are possible.
+
+OpenXR actif : {0}
+Active OpenXR: {0}
+
+Aucune couche OpenXR ajoutée.
+No OpenXR layer added.
+
+Couches ajoutées : {0}. En VR, désactivez celles que vous n'utilisez pas.
+Added layers: {0}. In VR, turn off the ones you do not use.
+
+Logiciels ouverts : {0}
+Open programs: {0}
+
+En cas de saccades, fermez-les pour comparer.
+If you get stutters, close them to compare.
+
+Intégrité de la mémoire Windows activée
+Windows memory integrity is on
+
+La couper a fait gagner environ 5 % en moyenne et 10 % dans Flight Simulator chez Tom's Hardware, mais réduit la protection contre les logiciels malveillants. Loucetios conseille de la garder. Sans rapport avec la vérification d'intégrité de DCS.
+Turning it off gained about 5% on average and 10% in Flight Simulator at Tom's Hardware, but reduces protection against malware. Loucetios recommends keeping it on. Not related to the DCS integrity check.
+
+Rien à signaler
+Nothing to report
+
+Aucun problème connu détecté sur ce PC.
+No known problem detected on this PC.
+
+Écriture refusée : fichier non autorisé.
+Write refused: file not allowed.
+
+Aucun réglage sélectionné.
+No setting selected.
+
+« {0} » a changé depuis l'analyse. Relancez l'analyse.
+"{0}" has changed since the scan. Run the scan again.
+
+Aucune modification à annuler.
+Nothing to undo.
+
+Contrôle du fichier échoué. Rien n'a été modifié.
+File check failed. Nothing was changed.
+
+Réglage inconnu : {0}
+Unknown setting: {0}
+
+Le pilote graphique a cessé de répondre
+The graphics driver stopped responding
+
+Retirez l'overclocking de la carte graphique et réinstallez son pilote.
+Remove the graphics card overclock and reinstall its driver.
+
+Mémoire insuffisante signalée par DCS
+DCS reported insufficient memory
+
+Laissez le fichier d'échange en gestion automatique et baissez les textures.
+Leave the page file on automatic management and lower the textures.
+
+Plantage lors de la dernière session ({0})
+Crash during the last session ({0})
+
+Lancez la réparation de DCS. Si le plantage revient, essayez sans mods.
+Run the DCS repair. If the crash comes back, try without mods.
+
+La dernière session ne s'est pas fermée normalement
+The last session did not close normally
+
+DCS est encore ouvert, ou il s'est arrêté sans écrire la fin de son journal.
+DCS is still open, or it stopped without writing the end of its log.
+
+Erreurs du script {0} : {1}
+Errors from script {0}: {1}
+
+Mettez à jour le logiciel qui l'a installé, ou désinstallez-le si vous ne l'utilisez plus.
+Update the program that installed it, or uninstall it if you no longer use it.
+
+Erreurs dans le journal : {0}
+Errors in the log: {0}
+
+Origines principales : {0}. DCS en écrit aussi sans conséquence visible.
+Main sources: {0}. DCS also writes some that have no visible effect.
+
+Fichiers ajoutés dans l'installation de DCS
+Files added to the DCS installation
+
+{0}. Ils peuvent faire échouer la vérification d'intégrité ou coûter des images par seconde. La réparation de DCS les signale.
+{0}. They can make the integrity check fail or cost frames per second. The DCS repair reports them.
+
+Appareils ajoutés
+Added aircraft
+
+Mods techniques
+Technical mods
+
+Services
+Services
+
+{0}. Installés dans Saved Games. Un serveur peut refuser un joueur qui a des mods.
+{0}. Installed in Saved Games. A server can refuse a player who has mods.
+
+Anciens journaux et rapports de plantage
+Old logs and crash reports
+
+Plus de 7 jours, dans Logs
+Older than 7 days, in Logs
+
+Replays multijoueur automatiques
+Automatic multiplayer replays
+
+Plus de 30 jours, dans Tracks\Multiplayer
+Older than 30 days, in Tracks\Multiplayer
+
+Anciennes mesures de Loucetios
+Old Loucetios measurements
+
+Plus de 90 jours, dans Logs
+Older than 90 days, in Logs
+
+Ce fichier n'est pas une sauvegarde de Loucetios.
+This file is not a Loucetios backup.
+
+DCS est passé de la version {0} à {1}
+DCS went from version {0} to {1}
+
+Vos options graphiques n'ont pas changé.
+Your graphics options have not changed.
+
+ et {0} autres
+ and {0} more
+
+Options différentes depuis la dernière analyse : {0}{1}.
+Options that differ since the last scan: {0}{1}.
+
+ Préréglages officiels de DCS : 
+ Official DCS presets: 
+
+Environ 15 % du temps de rendu sur un banc d'essai public.{0}désactivé en Bas et Moyen.
+About 15% of render time in a public benchmark.{0}off in Low and Medium.
+
+Environ 10 % du temps de rendu sur un banc d'essai public.
+About 10% of render time in a public benchmark.
+
+Environ 8 % du temps de rendu sur un banc d'essai public.
+About 8% of render time in a public benchmark.
+
+Charge la carte graphique et crée des artefacts.{0}désactivé en Bas, Moyen et VR.
+Loads the graphics card and creates artifacts.{0}off in Low, Medium and VR.
+
+Charge la carte graphique et le processeur. La résolution des ombres double à chaque cran (1024, 2048, 4096, 8192).
+Loads the graphics card and the processor. Shadow resolution doubles at each step (1024, 2048, 4096, 8192).
+
+Gain visuel faible selon les retours de joueurs.
+Small visual gain according to player feedback.
+
+DCS le désactive lui-même quand les ombres sont plates ou coupées.
+DCS turns it off itself when shadows are flat or off.
+
+Gain visuel faible.{0}désactivé en Bas, Moyen et VR.
+Small visual gain.{0}off in Low, Medium and VR.
+
+Effet de lumière calculé par la carte graphique.{0}désactivé en Bas.
+Lighting effect computed by the graphics card.{0}off in Low.
+
+Éclairage indirect du cockpit.{0}désactivé en Bas, Moyen et VR.
+Indirect cockpit lighting.{0}off in Low, Medium and VR.
+
+Effet derrière les réacteurs, visible surtout en vue externe.
+Effect behind the engines, mostly visible in external view.
+
+Coûte du rendu et réduit la netteté. Désactivé dans tous les préréglages de DCS.
+Costs render time and reduces sharpness. Off in every DCS preset.
+
+Coûte du rendu et floute l'image. Désactivé dans tous les préréglages de DCS.
+Costs render time and blurs the picture. Off in every DCS preset.
+
+Désactivé dans tous les préréglages de DCS.
+Off in every DCS preset.
+
+Chaque véhicule est simulé par le processeur.
+Each vehicle is simulated by the processor.
+
+Moins d'arbres à afficher au loin. DCS utilise 0,7 en préréglage Moyen.
+Fewer distant trees to draw. DCS uses 0.7 in the Medium preset.
+
+L'herbe n'est visible qu'au ras du sol.
+Grass is only visible very close to the ground.
+
+Peu visible en vol. DCS utilise 1 en préréglage Bas.
+Barely visible in flight. DCS uses 1 in the Low preset.
+
+Les rétroviseurs redessinent la scène une seconde fois.
+Mirrors draw the scene a second time.
+
+Les écrans du cockpit ne sont plus redessinés à chaque image. Ils peuvent paraître moins fluides.
+Cockpit displays are no longer redrawn on every frame. They may look less smooth.
+
+Réduit la définition des écrans du cockpit.
+Lowers the resolution of the cockpit displays.
+
+Coût très faible sur une carte récente : inutile de s'en priver.
+Very low cost on a recent card: no reason to go without it.
+
+La synchro verticale peut diviser la cadence par deux dès que l'écran n'est plus suivi. Des déchirures d'image sont possibles sans écran FreeSync ou G-Sync.
+Vertical sync can halve the frame rate as soon as the PC cannot keep up with the screen. Tearing is possible without a FreeSync or G-Sync screen.
+
+La limite actuelle ({0}) est inférieure à ce que l'affichage peut montrer.
+The current limit ({0}) is lower than what the display can show.
+
+Le coût augmente avec le carré de la valeur : {0} = {1} fois plus de pixels.
+The cost grows with the square of the value: {0} = {1} times more pixels.
+
+Effet lumineux facultatif.
+Optional glow effect.
+
+Ne calcule pas les pixels que les lentilles cachent.
+Does not compute the pixels hidden by the lenses.
+
+Net au centre, allégé sur les bords. Le casque ou son logiciel OpenXR doit le prendre en charge. Aide la carte graphique, mais charge plus le processeur.
+Sharp in the center, lighter at the edges. The headset or its OpenXR software must support it. Helps the graphics card but loads the processor more.
+
+Mode le moins coûteux selon l'éditeur. Les trajectoires sont un peu moins précises. Pour un gain maximal, coupez l'enregistrement dans les options Tacview.
+Least costly mode according to the publisher. Tracks are slightly less precise. For the biggest gain, turn off recording in the Tacview options.
+
+Expérimental : moins d'objets lointains à traiter. Des joueurs signalent moins de saccades, sans mesure publiée. Peut réduire la portée des nacelles de visée.
+Experimental: fewer distant objects to process. Players report fewer stutters, with no published measurement. Can reduce the range of targeting pods.
+
+Moins d'écritures disque en vol. Gain faible selon Eagle Dynamics. Vous n'aurez plus de replays exploitables.
+Fewer disk writes in flight. Small gain according to Eagle Dynamics. You will no longer have usable replays.
+
+très juste
+very tight
+
+juste
+tight
+
+suffisante
+sufficient
+
+confortable
+comfortable
+
+limité
+limited
+
+moyen
+average
+
+rapide
+fast
+
+très rapide
+very fast
+
+Objectif visé : {0} images/s. Carte graphique {1} pour cette définition, processeur {2} pour DCS.
+Target: {0} fps. Graphics card {1} for this resolution, processor {2} for DCS.
+
+ Carte graphique non répertoriée : estimation d'après sa mémoire.
+ Graphics card not listed: estimated from its memory.
+
+ Processeur non répertorié : niveau moyen supposé.
+ Processor not listed: average level assumed.
+
+Le jeu est calculé en définition réduite puis agrandi. Gain net si la carte graphique est la limite, nul si c'est le processeur.
+The game is rendered at a lower resolution, then enlarged. Clear gain if the graphics card is the limit, none if it is the processor.
+
+DCS associe toujours cet anti-aliasing à ce type de mise à l'échelle.
+DCS always pairs this anti-aliasing with this type of upscaling.
+
+Le MSAA est l'anti-aliasing le plus coûteux de DCS.
+MSAA is the most costly anti-aliasing in DCS.
+
+{0} En dessous de 0,6, les écrans du cockpit deviennent difficiles à lire.
+{0} Below 0.6, cockpit displays become hard to read.
+
+Gain important signalé au-dessus des villes et des forêts. DCS utilise « Plates » en préréglages Bas, Moyen et VR.
+Large gain reported over cities and forests. DCS uses "Flat" in the Low, Medium and VR presets.
+
+Réglage qui pèse le plus sur le processeur. Bâtiments affichés jusqu'à 10 km (Basse), 15 (Moyenne), 20 (Haute), 25 (Ultra) ou 30 (Extrême).
+The setting that weighs most on the processor. Buildings shown up to 10 km (Low), 15 (Medium), 20 (High), 25 (Ultra) or 30 (Extreme).
+
+{0} Go de mémoire vidéo. Quand elle déborde, DCS saccade.
+{0} GB of video memory. When it overflows, DCS stutters.
+
+Adapté à {0} Go de mémoire vive, à raison de 2 km par Go.
+Matched to {0} GB of RAM, at 2 km per GB.
+
+Composant limitant inconnu : Loucetios doit rester ouvert pendant le vol pour surveiller le PC.
+Limiting component unknown: Loucetios must stay open during the flight to monitor the PC.
+
+Carte graphique occupée à {0} %.
+Graphics card {0}% busy.
+
+La mémoire vive est presque pleine. {0}
+RAM is almost full. {0}
+
+Fermez des logiciels. Si cela se répète, passez à 32 ou 64 Go de mémoire vive.
+Close some programs. If it keeps happening, move to 32 or 64 GB of RAM.
+
+La mémoire vidéo est pleine à {0} %. {1}
+Video memory is {0}% full. {1}
+
+Baissez les textures. Pour un achat, visez une carte avec plus de mémoire vidéo.
+Lower the textures. If you buy a new card, look for one with more video memory.
+
+La limite de {0} images/s est atteinte. {1}
+The limit of {0} fps is reached. {1}
+
+Ce PC a de la marge : montez la qualité ou relevez la limite.
+This PC has headroom: raise the quality or the limit.
+
+La carte graphique limite. {0}
+The graphics card is the limit. {0}
+
+Baissez l'échelle de rendu, les nuages, l'occlusion ambiante ou les ombres. Pour un achat, la carte graphique passe en premier.
+Lower the render scale, clouds, ambient occlusion or shadows. For a purchase, the graphics card comes first.
+
+Le processeur ou les scripts limitent. {0}
+The processor or the scripts are the limit. {0}
+
+Baissez la distance de visibilité, le trafic civil et les scripts d'export. Pour un achat, le processeur passe en premier ; une nouvelle carte graphique n'apporterait presque rien.
+Lower the visibility range, civilian traffic and export scripts. For a purchase, the processor comes first; a new graphics card would bring almost nothing.
+
+Processeur et carte graphique sont proches de l'équilibre. {0}
+Processor and graphics card are close to balanced. {0}
+
+Aucun composant ne limite nettement.
+No component is clearly the limit.
+
+Recherche guidée.
+Guided search.
+
+Activé
+On
+
+Désactivé
+Off
+
+{0} km
+{0} km
+
+Option absente : {0}
+Missing option: {0}
+
+Valeur Lua refusée : {0}
+Lua value refused: {0}
+
+« options » attendu
+"options" expected
+
+contenu inattendu après la table
+unexpected content after the table
+
+table non fermée
+table not closed
+
+« , » ou « } » attendu
+"," or "}" expected
+
+valeur attendue
+value expected
+
+chaîne non fermée
+string not closed
+
+« {0} » attendu
+"{0}" expected
+
+commentaire non fermé
+comment not closed
+
+options.lua, ligne {0} : {1}
+options.lua, line {0}: {1}
+
+Donnez un nom au preset.
+Give the preset a name.
+
+Aucune option à enregistrer.
+No option to save.
+
+Un preset porte déjà ce nom.
+A preset already has this name.
+
+Ce fichier n'est pas un preset de Loucetios.
+This file is not a Loucetios preset.
+
+Ce code n'est pas un preset de Loucetios.
+This code is not a Loucetios preset.
+
+Ce code est trop grand.
+This code is too large.
+
+Ce code est incomplet ou abîmé.
+This code is incomplete or damaged.
+
+Preset « {0} ».
+Preset "{0}".
+
+Sans nom
+Unnamed
+
+Nom de script non reconnu.
+Script name not recognized.
+
+Aucun script d'export à gérer.
+No export script to manage.
+
+Loucetios - rapport du {0}
+Loucetios - report of {0}
+
+de type inconnu
+of unknown type
+
+DCS {0} ({1}), disque {2}, {3} mods dans Saved Games
+DCS {0} ({1}), drive {2}, {3} mods in Saved Games
+
+écran
+screen
+
+Profil {0} ({1})
+Profile {0} ({1})
+
+  Aucun changement proposé.
+  No change suggested.
+
+Constats
+Findings
+
+Éléments non détectés
+Items not detected
+
+non détecté
+not detected
+
+{0} ({1} cœurs, {2} threads)
+{0} ({1} cores, {2} threads)
+
+Processeur : {0}
+Processor: {0}
+
+, {0} Go
+, {0} GB
+
+Carte graphique : {0}
+Graphics card: {0}
+
+ du {0}
+ from {0}
+
+Pilote : {0}
+Driver: {0}
+
+ à {0} MT/s
+ at {0} MT/s
+
+{0} Go {1}{2}
+{0} GB {1}{2}
+
+Mémoire vive : {0}
+RAM: {0}
+
+{0} x {1} à {2} Hz
+{0} x {1} at {2} Hz
+
+Écran : {0}
+Screen: {0}
+
+Windows : {0}
+Windows: {0}
+
+Performances
+Performance
+
+Équilibré
+Balanced
+
+Qualité
+Quality
+
+Fort
+High
+
+Moyen
+Medium
+
+Faible
+Low
+
+Écriture refusée : ce chemin appartient à l'installation de DCS.
+Write refused: this path belongs to the DCS installation.
+
+Écriture refusée : « {0} » est un lien vers un autre dossier.
+Write refused: "{0}" is a link to another folder.
+
+Processeur
+Processor
+
+Carte graphique
+Graphics card
+
+Mémoire vive
+RAM
+
+Écran
+Screen
+
+Dossier DCS
+DCS folder
+
+Le plus d'images par seconde. Les effets coûteux sont réduits.
+The most frames per second. Costly effects are reduced.
+
+Un jeu fluide qui garde une belle image.
+A smooth game that keeps a good picture.
+
+La plus belle image que votre PC peut suivre.
+The best picture your PC can handle.
+
+Sur écran
+On screen
+
+En VR
+In VR
+
+Accueil
+Home
+
+Réglages DCS
+DCS settings
+
+Mesures
+Measurements
+
+Mode vol
+Flight mode
+
+Mes presets
+My presets
+
+Scripts et mods
+Scripts and mods
+
+PC et Windows
+PC and Windows
+
+Entretien
+Maintenance
+
+Optimiser DCS
+Optimize DCS
+
+Annuler la dernière application
+Undo the last change
+
+Vider le cache de shaders
+Clear the shader cache
+
+Exporter le rapport
+Export the report
+
+Relancer l'analyse
+Scan again
+
+Tout cocher
+Select all
+
+Tout décocher
+Clear all
+
+Voir le détail
+See details
+
+Voir les conseils pour le PC
+See advice for the PC
+
+Enregistrer mes réglages actuels
+Save my current settings
+
+Enregistrer la proposition cochée
+Save the selected suggestion
+
+Appliquer ce preset
+Apply this preset
+
+Renommer
+Rename
+
+Supprimer
+Delete
+
+Importer
+Import
+
+Partager
+Share
+
+Votre PC
+Your PC
+
+Que voulez-vous privilégier ?
+What matters most to you?
+
+Comment jouez-vous ?
+How do you play?
+
+Décochez ce que vous voulez garder tel quel. Le profil se choisit sur l'accueil.
+Clear what you want to keep as it is. The profile is chosen on the home page.
+
+Un preset garde toutes vos options graphiques sous un nom. Créez-en autant que vous voulez.
+A preset keeps all your graphics options under a name. Create as many as you want.
+
+Version {0}
+Version {0}
+
+Réglage
+Setting
+
+Actuel
+Current
+
+Proposé
+Suggested
+
+Impact
+Impact
+
+Pourquoi
+Why
+
+Priorité
+Priority
+
+Constat
+Finding
+
+Que faire
+What to do
+
+Nom
+Name
+
+Enregistré le
+Saved on
+
+Par rapport à vos réglages actuels
+Compared with your current settings
+
+Lecture seule : rien n'est modifié pendant l'analyse.
+Read only: nothing is changed during the scan.
+
+Analyse en cours...
+Scanning...
+
+L'analyse a échoué
+The scan failed
+
+Non détecté
+Not detected
+
+Limité pour DCS
+Limited for DCS
+
+Moyen pour DCS
+Average for DCS
+
+Rapide pour DCS
+Fast for DCS
+
+Très rapide pour DCS
+Very fast for DCS
+
+Très juste
+Very tight
+
+Juste
+Tight
+
+Suffisante
+Sufficient
+
+Confortable
+Comfortable
+
+{0} Go {1}
+{0} GB {1}
+
+Juste : 32 Go conseillés
+Tight: 32 GB recommended
+
+, objectif {0}
+, target {0} fps
+
+DCS World n'a pas été trouvé
+DCS World was not found
+
+Lancez le jeu une fois, fermez-le, puis cliquez sur « Relancer l'analyse ».
+Start the game once, close it, then click "Scan again".
+
+Vos réglages correspondent déjà à ce profil
+Your settings already match this profile
+
+1 réglage conseillé
+1 recommended setting
+
+{0} réglages conseillés
+{0} recommended settings
+
+, dont {0} à fort impact
+, {0} with high impact
+
+DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».
+DCS {0}. Nothing is changed until you click "Optimize DCS".
+
+Lecture des réglages DCS impossible
+Could not read the DCS settings
+
+Correct
+Fine
+
+À savoir
+Good to know
+
+Conseillé
+Recommended
+
+Important
+Important
+
+Réglages DCS ({0})
+DCS settings ({0})
+
+PC et Windows ({0})
+PC and Windows ({0})
+
+Rien d'urgent sur ce PC.
+Nothing urgent on this PC.
+
+1 point à revoir. Rien ne change sans votre accord.
+1 point to review. Nothing changes without your consent.
+
+{0} points à revoir. Rien ne change sans votre accord.
+{0} points to review. Nothing changes without your consent.
+
+  Non détecté : {0}.
+  Not detected: {0}.
+
+Optimiser DCS (1 réglage)
+Optimize DCS (1 setting)
+
+Optimiser DCS ({0} réglages)
+Optimize DCS ({0} settings)
+
+Fermez DCS et son lanceur, puis recommencez.
+Close DCS and its launcher, then try again.
+
+{0} réglage(s) appliqué(s). Lancez DCS pour voir le résultat. Vous pouvez tout annuler ici.
+Settings applied: {0}. Start DCS to see the result. You can undo everything here.
+
+ {0} modifié(s) depuis dans DCS, laissé(s) tel(s) quel(s).
+ Changed in DCS since then and left as they are: {0}.
+
+{0} réglage(s) rétabli(s).{1}
+Settings restored: {0}.{1}
+
+Identique
+Identical
+
+1 réglage différent
+1 different setting
+
+{0} réglages différents
+{0} different settings
+
+Mes presets ({0})
+My presets ({0})
+
+Nom du preset
+Preset name
+
+Le preset « {0} » existe déjà. Le remplacer ?
+The preset "{0}" already exists. Replace it?
+
+Preset « {0} » enregistré.
+Preset "{0}" saved.
+
+Vos réglages sont déjà ceux de « {0} ».
+Your settings already match "{0}".
+
+Preset « {0} » appliqué : {1} réglage(s) modifié(s). L'ancien fichier est sauvegardé.
+Preset "{0}" applied. Settings changed: {1}. The old file is backed up.
+
+Nouveau nom
+New name
+
+Preset renommé.
+Preset renamed.
+
+Supprimer le preset « {0} » ?
+Delete the preset "{0}"?
+
+Preset supprimé. Vos réglages DCS n'ont pas changé.
+Preset deleted. Your DCS settings have not changed.
+
+Preset Loucetios|*{0}
+Loucetios preset|*{0}
+
+Preset importé, sans sa définition d'écran. Rien n'est encore appliqué.
+Preset imported, without its screen resolution. Nothing is applied yet.
+
+Preset enregistré dans un fichier à partager.
+Preset saved to a file you can share.
+
+Enregistrer
+Save
+
+Vider le cache de shaders de DCS ({0} Mo) ?\n\nDCS le recrée tout seul. Le prochain chargement sera plus long.
+Clear the DCS shader cache ({0} MB)?\n\nDCS rebuilds it by itself. The next load will take longer.
+
+{0} fichiers de cache supprimés.
+Cache files deleted: {0}.
+
+Fichier texte|*.txt
+Text file|*.txt
+
+Rapport enregistré. Il ne contient ni votre nom, ni vos dossiers.
+Report saved. It contains neither your name nor your folders.
+
+Passer Windows en « Meilleures performances » pendant le vol
+Switch Windows to "Best performance" during the flight
+
+Donner la priorité à DCS sur les autres logiciels
+Give DCS priority over other programs
+
+Activer la mesure
+Turn on measuring
+
+Actualiser
+Refresh
+
+Commencer la recherche guidée
+Start the guided search
+
+Arrêter la recherche
+Stop the search
+
+Mettre en pause
+Pause
+
+Mesurer le coût des scripts
+Measure script cost
+
+Lancer DCS
+Start DCS
+
+Actualiser la liste
+Refresh the list
+
+Régler Windows pour le jeu
+Set up Windows for gaming
+
+Annuler les réglages Windows
+Undo the Windows settings
+
+Créer les presets par situation
+Create presets by situation
+
+Copier le code
+Copy the code
+
+Importer un code
+Import a code
+
+Envoyer à la Corbeille
+Send to the Recycle Bin
+
+Sauvegarder commandes et réglages
+Back up controls and settings
+
+Restaurer une sauvegarde
+Restore a backup
+
+Réparer DCS
+Repair DCS
+
+Automatique
+Automatic
+
+{0} images/s
+{0} fps
+
+Objectif
+Target
+
+Vol
+Flight
+
+Durée
+Duration
+
+Images/s
+FPS
+
+1 % bas
+1% low
+
+Saccades/min
+Stutters/min
+
+Écart avec le vol d'avant
+Change from previous flight
+
+Script
+Script
+
+Par seconde
+Per second
+
+Pire appel
+Worst call
+
+Script d'export
+Export script
+
+État
+State
+
+Coût au dernier vol mesuré
+Cost in the last measured flight
+
+Logiciels ouverts à fermer pendant le vol
+Open programs to close during the flight
+
+Fichiers
+Files
+
+Lesquels
+Which ones
+
+Taille
+Size
+
+Loucetios demande aux logiciels cochés de se fermer, lance DCS, puis remet tout en place quand vous quittez le jeu. Enregistrez votre travail avant.
+Loucetios asks the selected programs to close, starts DCS, then puts everything back when you quit the game. Save your work first.
+
+Un script en pause n'est plus chargé par DCS. Le logiciel concerné ne reçoit alors plus les données du vol.
+A paused script is no longer loaded by DCS. The program it feeds then stops receiving flight data.
+
+Mods et journal de DCS
+DCS mods and log
+
+Rien n'est effacé définitivement : les fichiers cochés partent à la Corbeille.
+Nothing is deleted for good: the selected files go to the Recycle Bin.
+
+Commandes, réglages et réparation
+Controls, settings and repair
+
+La sauvegarde garde vos touches, vos vues et vos options, sans vos identifiants DCS.
+The backup keeps your key bindings, views and options, without your DCS login.
+
+DCS tourne encore en mode vol. Si vous fermez Loucetios, vos logiciels et le mode d'alimentation seront remis en place au prochain lancement.
+DCS is still running in flight mode. If you close Loucetios, your programs and power mode will be put back the next time it starts.
+
+Le dernier mode vol avait été interrompu. Vos logiciels et le mode d'alimentation sont remis en place.
+The last flight mode was interrupted. Your programs and power mode are back in place.
+
+  Réglages Windows non lus ({0}).
+  Windows settings not read ({0}).
+
+Trop court (moins de 1 min)
+Too short (less than 1 min)
+
+, autre mission
+, other mission
+
+, multi
+, multi
+
+Mesures ({0})
+Measurements ({0})
+
+Désactiver la mesure
+Turn off measuring
+
+Aucun vol mesuré
+No flight measured
+
+Activez la mesure, laissez Loucetios ouvert, volez au moins une minute, puis revenez ici.
+Turn on measuring, leave Loucetios open, fly for at least one minute, then come back here.
+
+ Carte graphique : {0} °C au maximum.
+ Graphics card: {0} °C at most.
+
+{0} ms
+{0} ms
+
+Non mesuré pour ce vol
+Not measured for this flight
+
+Surveillance : DCS n'est pas lancé.
+Monitoring: DCS is not running.
+
+ Go
+ GB
+
+En direct : carte graphique {0}, {1}, mémoire vidéo {2}, mémoire vive libre {3}.
+Live: graphics card {0}, {1}, video memory {2}, free RAM {3}.
+
+non lue
+not read
+
+Actif
+Active
+
+En pause
+Paused
+
+Non mesuré
+Not measured
+
+{0} ms par seconde, pire appel {1} ms
+{0} ms per second, worst call {1} ms
+
+Arrêter la mesure des scripts
+Stop measuring scripts
+
+Réactiver
+Resume
+
+Aucun
+None
+
+{0} Mo
+{0} MB
+
+Mesure activée. Laissez Loucetios ouvert, volez au moins une minute, puis cliquez sur « Actualiser ».
+Measuring is on. Leave Loucetios open, fly for at least one minute, then click "Refresh".
+
+Mesure désactivée. Le script de Loucetios est retiré de DCS.
+Measuring is off. The Loucetios script has been removed from DCS.
+
+Mesure des scripts activée. Volez au moins une minute, puis regardez la page « Mesures ».
+Script measuring is on. Fly for at least one minute, then look at the "Measurements" page.
+
+Mesure des scripts arrêtée.
+Script measuring stopped.
+
+{0} est en pause. Vous pouvez le réactiver ici.
+{0} is paused. You can resume it here.
+
+{0} est réactivé.
+{0} is active again.
+
+Recherche guidée : il faut d'abord un vol mesuré d'au moins une minute.
+Guided search: a measured flight of at least one minute is needed first.
+
+Recherche guidée : un seul réglage change entre deux vols. Il est gardé s'il fait gagner au moins 3 %. Refaites toujours le même vol, sinon la comparaison ne vaut rien.
+Guided search: a single setting changes between two flights. It is kept if it gains at least 3%. Always repeat the same flight, otherwise the comparison is worthless.
+
+Essayer le réglage suivant
+Try the next setting
+
+Comparer et continuer
+Compare and continue
+
+{0} réglage(s) essayé(s) sur {1}, {2} gardé(s). Meilleur vol : {3} images/s. 
+Settings tried: {0} of {1}, kept: {2}. Best flight: {3} fps. 
+
+ Refaites le même vol, au moins une minute.
+ Repeat the same flight, for at least one minute.
+
+ Vol mesuré : {0} images/s.
+ Measured flight: {0} fps.
+
+Essai en cours : {0}.{1}
+Now testing: {0}.{1}
+
+Recherche terminée.
+Search finished.
+
+{0} gardé. 
+{0} kept. 
+
+{0} : gain inférieur à 3 %, valeur d'origine remise. 
+{0}: gain below 3%, original value restored. 
+
+Essai suivant : {0}. Refaites le même vol.
+Next test: {0}. Repeat the same flight.
+
+Recherche arrêtée. Les réglages déjà gardés restent en place.
+Search stopped. The settings already kept stay in place.
+
+DCS est déjà lancé.
+DCS is already running.
+
+DCS est fermé. Vos logiciels et le mode d'alimentation sont remis en place.
+DCS is closed. Your programs and power mode are back in place.
+
+Appliquer ces réglages Windows à votre compte ?\n\n{0}\n\nVous pourrez les annuler ici.
+Apply these Windows settings to your account?\n\n{0}\n\nYou can undo them here.
+
+{0} réglage(s) Windows appliqué(s).
+Windows settings applied: {0}.
+
+{0} réglage(s) Windows remis comme avant.
+Windows settings put back as before: {0}.
+
+Remplacer les presets {0} ?
+Replace the presets {0}?
+
+Presets Solo, Multijoueur, VR et Carte lourde créés pour ce PC. Rien n'est encore appliqué.
+Solo, Multiplayer, VR and Heavy map presets created for this PC. Nothing is applied yet.
+
+Code copié. Collez-le dans une discussion pour partager ce preset.
+Code copied. Paste it in a conversation to share this preset.
+
+Coller le code du preset
+Paste the preset code
+
+Envoyer à la Corbeille {0} fichier(s), {1} Mo ?
+Send to the Recycle Bin: {0} files, {1} MB?
+
+{0} fichier(s) envoyé(s) à la Corbeille.
+Files sent to the Recycle Bin: {0}.
+
+{0} fichiers sauvegardés.
+Files backed up: {0}.
+
+Remplacer vos commandes et réglages actuels par ceux de cette sauvegarde ?\n\nL'état actuel est d'abord sauvegardé.
+Replace your current controls and settings with those from this backup?\n\nThe current state is backed up first.
+
+{0} fichiers restaurés. L'état précédent est gardé dans %LOCALAPPDATA%\Loucetios\commandes.
+Files restored: {0}. The previous state is kept in %LOCALAPPDATA%\Loucetios\commandes.
+
+Fermez DCS, puis recommencez.
+Close DCS, then try again.
+
+Lancer la réparation officielle de DCS ?\n\nL'outil d'Eagle Dynamics remet les fichiers d'origine du jeu et peut télécharger des données. Les mods placés dans l'installation peuvent être retirés.
+Start the official DCS repair?\n\nThe Eagle Dynamics tool restores the original game files and may download data. Mods placed in the installation may be removed.
+
+Réparation lancée. Suivez la fenêtre d'Eagle Dynamics.
+Repair started. Follow the Eagle Dynamics window.
+
+Aucune mesure
+No measurement
+
+Images par seconde, de {0} à {1}
+Frames per second, from {0} to {1}
+
+Images par seconde pendant le vol
+Frames per second during the flight
+
+0 min
+0 min
+
+{0} min
+{0} min
+
+Mise à jour de DCS ({0})
+DCS update ({0})
+
+Échec du scan : {0}
+Scan failed: {0}
+
+Fermeture de {0}...
+Closing {0}...
+
+ Restés ouverts : {0}.
+ Still open: {0}.
+
+DCS se lance.{0} Laissez Loucetios ouvert : tout sera remis en place à la fin.
+DCS is starting.{0} Leave Loucetios open: everything will be put back at the end.
+
+DCS ne s'est pas lancé. Tout a été remis en place.
+DCS did not start. Everything has been put back.
+
+Fichier d'échange
+Page file
+
+Batterie
+Battery
+
+Mode d'alimentation
+Power mode
+
+Intégrité de la mémoire
+Memory integrity
+
+Logiciels ouverts
+Open programs
+
+Cartes graphiques présentes
+Graphics cards present
+
+Resizable BAR
+Resizable BAR
+
+Performances élevées
+High performance
+
+Performances optimales
+Ultimate performance
+
+Économie d'énergie
+Power saver
+
+Meilleures performances
+Best performance
+
+Dossier Parties enregistrées
+Saved Games folder
+
+Installation DCS {0}
+DCS installation {0}
+
+Registre DCS
+DCS registry
+
+Bibliothèques Steam
+Steam libraries
+
+Journal DCS
+DCS log
+
+Version de DCS
+DCS version
+
+Compatibilité de DCS.exe
+DCS.exe compatibility
+
+Cache de shaders
+Shader cache
+
+Disque de DCS
+DCS drive
+
+Mode d'alimentation « Meilleures performances »
+"Best performance" power mode
+
+Consomme plus et chauffe plus, même hors du jeu.
+Uses more power and runs hotter, even outside the game.
+
+Mode Jeu de Windows
+Windows Game Mode
+
+Windows limite ses tâches de fond pendant le jeu.
+Windows limits its background tasks during the game.
+
+Couper l'enregistrement permanent du jeu
+Turn off permanent game recording
+
+La Xbox Game Bar n'enregistre plus en continu en arrière-plan.
+The Xbox Game Bar no longer records continuously in the background.
+
+Imposer la carte graphique dédiée à DCS
+Force the dedicated graphics card for DCS
+
+Utile sur un PC portable à deux cartes graphiques.
+Useful on a laptop with two graphics cards.
+
+Windows n'a pas gardé ce réglage : {0}.
+Windows did not keep this setting: {0}.
+
+Mise à l'échelle (upscaling)
+Upscaling
+
+Anti-aliasing
+Anti-aliasing
+
+Qualité DLSS
+DLSS quality
+
+Échelle de rendu FSR/NIS
+FSR/NIS render scale
+
+Occlusion ambiante (SSAO)
+Ambient occlusion (SSAO)
+
+Réflexions écran (SSLR)
+Screen reflections (SSLR)
+
+Ombres de contact (SSS)
+Contact shadows (SSS)
+
+Nuages
+Clouds
+
+Eau
+Water
+
+Ombres
+Shadows
+
+Ombres des objets du terrain
+Terrain object shadows
+
+Ombres secondaires
+Secondary shadows
+
+Flou des ombres plates
+Flat shadow blur
+
+Distance de visibilité
+Visibility range
+
+Distance des forêts
+Forest distance
+
+Herbe et petits objets
+Grass and small objects
+
+Fumée des cheminées
+Chimney smoke
+
+Trafic civil
+Civilian traffic
+
+Flou de chaleur
+Heat blur
+
+Flou de mouvement
+Motion blur
+
+Profondeur de champ
+Depth of field
+
+Effets d'objectif
+Lens effects
+
+Lumières volumétriques
+Volumetric lights
+
+Gouttes de pluie
+Rain droplets
+
+Illumination globale du cockpit
+Cockpit global illumination
+
+Textures
+Textures
+
+Textures du terrain
+Terrain textures
+
+Rayon de préchargement
+Preload radius
+
+Filtrage anisotrope
+Anisotropic filtering
+
+Synchro verticale (VSync)
+Vertical sync (VSync)
+
+Limite d'images par seconde
+Frame rate limit
+
+Rétroviseurs
+Mirrors
+
+Écrans du cockpit à chaque image
+Cockpit displays on every frame
+
+Résolution des écrans du cockpit
+Cockpit display resolution
+
+Tacview : précision d'enregistrement
+Tacview: recording precision
+
+Hors menu : ne plus enregistrer de replay (.trk)
+Off menu: stop recording replays (.trk)
+
+Hors menu : objets affichés jusqu'à 60 km au lieu de 80
+Off menu: objects shown up to 60 km instead of 80
+
+Densité de pixels VR
+VR pixel density
+
+Bloom VR
+VR bloom
+
+Quad Views (rendu fovéal)
+Quad Views (foveated rendering)
+
+Masque du casque VR
+VR headset mask
+
+Performance
+Performance
+
+Ultra performance
+Ultra performance
+
+Bas
+Low
+
+Haut
+High
+
+Standard
+Standard
+
+Ultra
+Ultra
+
+Plates
+Flat
+
+Par défaut
+Default
+
+Bokeh
+Bokeh
+
+Simple
+Simple
+
+Saleté
+Dirt
+
+Reflets
+Flare
+
+Saleté + reflets
+Dirt + flare
+
+Basse
+Low
+
+Moyenne
+Medium
+
+Haute
+High
+
+Extrême
+Extreme
+
+Précis
+Precise
+
+Rapide
+Fast
+
+Solo
+Solo
+
+Multijoueur
+Multiplayer
+
+VR
+VR
+
+Carte lourde
+Heavy map
+
+Langue
+Language

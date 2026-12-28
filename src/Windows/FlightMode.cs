@@ -1,3 +1,4 @@
+using static Loucetios.Core.Lang;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -60,12 +61,12 @@ namespace Loucetios.Windows
                 var kept = new List<string>();
                 foreach (string path in close)
                 {
-                    tell("Fermeture de " + System.IO.Path.GetFileNameWithoutExtension(path) + "...");
+                    tell(T("Fermeture de {0}...", System.IO.Path.GetFileNameWithoutExtension(path)));
                     if (Close(path)) { closed.Add(path); Save(oldPower, closed); } else kept.Add(System.IO.Path.GetFileNameWithoutExtension(path));
                 }
                 if (power) Tweaks.BestPower();
                 Start(dcs);
-                tell("DCS se lance." + (kept.Count > 0 ? " Restés ouverts : " + string.Join(", ", kept.ToArray()) + "." : "") + " Laissez Loucetios ouvert : tout sera remis en place à la fin.");
+                tell(T("DCS se lance.{0} Laissez Loucetios ouvert : tout sera remis en place à la fin.", kept.Count > 0 ? T(" Restés ouverts : {0}.", string.Join(", ", kept.ToArray())) : ""));
                 Wait(priority);
             }
             finally { Restore(); }
@@ -106,7 +107,7 @@ namespace Loucetios.Windows
             DateTime limit = DateTime.UtcNow.AddMinutes(5);
             while (!Scanner.DcsIsRunning())
             {
-                if (DateTime.UtcNow > limit) throw new InvalidOperationException("DCS ne s'est pas lancé. Tout a été remis en place.");
+                if (DateTime.UtcNow > limit) throw new InvalidOperationException(T("DCS ne s'est pas lancé. Tout a été remis en place."));
                 Thread.Sleep(2000);
             }
             // DCS se ferme et se relance entre son lanceur et le jeu.
