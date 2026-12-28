@@ -308,8 +308,13 @@ static class Tests
             Ok(easy.After.Fps >= 54 && easy.Tweaks.Count(x => x.Kept) < fast.Tweaks.Count(x => x.Kept), "auto-test : Équilibré s'arrête à l'objectif");
             var low = LuaOptions.FromText(heavy.Text);
             low.Set("graphics.visibRange", "\"Low\""); low.Set("graphics.shadows", "1"); low.Set("graphics.clouds", "0");
-            var rich = Simulate(low, Profile.Quality, 60, 0.8, wobble);
-            Ok(rich.Tweaks.Any(x => x.Kept) && rich.Tweaks.All(x => x.Up || !x.Kept) && rich.After.Fps >= 60, "auto-test : Qualité relève sous l'objectif");
+            var calm = Simulate(low, Profile.Quality, 60, 0.8, wobble);
+            Ok(calm.Spare && calm.Tweaks.All(x => !x.Kept && !x.Measured), "auto-test : la scène calme ne relève rien");
+            var rich = Simulate(low, Profile.Quality, 60, 0.7, wobble, true);
+            Ok(rich.Tweaks.Any(x => x.Kept) && rich.Tweaks.All(x => x.Up || !x.Kept) && rich.Loads.All(l => l.After.Fps >= 60), "batterie : Qualité relève sous l'objectif, à toutes les charges");
+            Ok(!Kept(rich, "SSAO") && !Kept(rich, "SSLR"), "batterie : un coût invisible n'est pas relevé");
+            Ok(Simulate(low, Profile.Quality, 60, 0.9, wobble, true).Tweaks.All(x => !x.Up || !x.Kept), "batterie : rien n'est relevé si 811 unités passent sous l'objectif");
+            Ok(Simulate(low, Profile.Quality, 60, 0.7, wobble, true, true).Tweaks.All(x => !x.Kept), "batterie : rien n'est relevé si le niveau extrême échoue");
         }
         foreach (bool weak in new[] { false, true })
         {

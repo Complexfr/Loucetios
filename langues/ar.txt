@@ -1755,3 +1755,6 @@ Scène calme
 
 {0} unités
 {0} وحدة
+
+ Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
+ لدى حاسوبك هامش في هذا المشهد الهادئ. الاختبار الكامل وحده يمكنه رفع الإعدادات.

@@ -1755,3 +1755,6 @@ Scène calme
 
 {0} unités
 {0} यूनिट
+
+ Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
+ इस शांत दृश्य में आपके पीसी में गुंजाइश है। सेटिंग सिर्फ़ पूरा टेस्ट बढ़ा सकता है।

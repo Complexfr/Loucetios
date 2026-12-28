@@ -1755,3 +1755,6 @@ Scène calme
 
 {0} unités
 {0} 个单位
+
+ Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
+在此平静场景中，您的电脑仍有余量。只有完整测试才能提高设置。

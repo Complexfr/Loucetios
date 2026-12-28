@@ -1,5 +1,11 @@
 # Changelog de Loucetios
 
+## 0.6.1 (28 décembre 2026)
+
+- Correction : en profil Qualité ou Équilibré, l'auto-test court relevait des réglages d'après une scène calme, qui ne montre pas leur coût en multijoueur. Il ne relève plus rien.
+- La batterie complète ne relève un réglage que si son coût est mesuré avec 361 unités et si l'objectif tient encore avec 811.
+- Si vous avez lancé l'auto-test 0.5 ou 0.6 dans l'un de ces profils, vérifiez vos options : « Annuler la dernière application » les remet, ou relancez le profil Performances.
+
 ## 0.6 (28 décembre 2026)
 
 - Batterie complète dans la page « Auto-test » : DCS est mesuré dans une scène calme, puis avec 131, 361 et 811 unités (véhicules au combat, navires et avions).

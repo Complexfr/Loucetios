@@ -1755,3 +1755,6 @@ Escena tranquila
 
 {0} unités
 {0} unidades
+
+ Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
+ Su PC tiene margen en esta escena tranquila. Solo la batería completa puede subir ajustes.

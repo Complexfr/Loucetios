@@ -1755,3 +1755,6 @@ Calm scene
 
 {0} unités
 {0} units
+
+ Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
+ Your PC has headroom in this calm scene. Only the full test suite can raise settings.

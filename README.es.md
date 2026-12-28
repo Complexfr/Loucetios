@@ -27,7 +27,7 @@ Nunca escribe en la carpeta de instalación de DCS, para seguir siendo compatibl
 
 ## Estado del proyecto
 
-La versión actual es la 0.6. El [registro de cambios](CHANGELOG.md) (en francés) enumera los cambios de cada versión.
+La versión actual es la 0.6.1. El [registro de cambios](CHANGELOG.md) (en francés) enumera los cambios de cada versión.
 
 Loucetios sigue en pruebas. La mejora real no se ha medido en un conjunto de PC, y el paso de la verificación de integridad aún no se ha probado en un servidor que la exija. Por ahora no se publica ningún ejecutable aquí: hay que [compilar el programa](#compilar).
 
@@ -98,7 +98,9 @@ Los vehículos de ambos bandos se disparan en el aeródromo de Senaki. Todas las
 
 Condiciones: DCS cerrado al empezar, mapa Caucasus instalado e inicio de sesión automático en DCS. La prueba se hace en pantalla, no en VR. No cubre los ajustes que DCS solo lee al arrancar, como la resolución o las texturas, ni los de la cabina.
 
-Esta función aún no se ha probado en DCS: se ha comprobado con un DCS simulado.
+La autoprueba corta nunca sube un ajuste: una escena tranquila no muestra lo que cuesta en multijugador. La batería completa puede hacerlo con el perfil Calidad o Equilibrado, si el coste se mide con 361 unidades y el objetivo se mantiene con 811.
+
+La autoprueba corta ha funcionado en DCS en un solo PC. La batería completa solo se ha comprobado con un DCS simulado.
 
 ### Presets
 

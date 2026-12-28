@@ -27,7 +27,7 @@ Il n'écrit jamais dans le dossier d'installation de DCS, pour rester compatible
 
 ## État du projet
 
-La version actuelle est la 0.6. Le [changelog](CHANGELOG.md) liste les changements de chaque version.
+La version actuelle est la 0.6.1. Le [changelog](CHANGELOG.md) liste les changements de chaque version.
 
 Loucetios est encore en test. Le gain réel n'a pas été mesuré sur un ensemble de PC, et le passage de la vérification d'intégrité n'a pas encore été testé sur un serveur qui l'impose. Aucun exécutable n'est publié ici pour l'instant : il faut [compiler le programme](#compiler).
 
@@ -98,7 +98,9 @@ Les véhicules des deux camps se tirent dessus sur l'aérodrome de Senaki. Toute
 
 Conditions : DCS fermé au départ, carte Caucasus installée et connexion automatique à DCS. Le test se fait sur écran, pas en VR. Il ne couvre ni les réglages lus seulement au démarrage de DCS, comme la définition ou les textures, ni ceux du cockpit.
 
-Cette fonction n'a pas encore été essayée dans DCS : elle a été vérifiée avec un DCS simulé.
+L'auto-test court ne relève jamais un réglage : une scène calme ne montre pas ce qu'il coûte en multijoueur. La batterie complète peut le faire en profil Qualité ou Équilibré, si le coût est mesuré avec 361 unités et si l'objectif tient encore avec 811.
+
+L'auto-test court a tourné dans DCS sur un seul PC. La batterie complète n'a été vérifiée qu'avec un DCS simulé.
 
 ### Presets
 

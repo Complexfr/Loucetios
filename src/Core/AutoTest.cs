@@ -124,6 +124,7 @@ namespace Loucetios.Core
         public List<Tweak> Tweaks = new List<Tweak>();
         public Shot Before, After;
         public bool Disturbed, AtCap;
+        public bool Spare;           // la scène calme laisse de la marge, mais elle ne suffit pas pour relever un réglage
         public bool Flat;            // aucun réglage essayé ne fait gagner d'images
 
         /// <summary>Niveaux de charge, du plus léger au plus lourd. Nombre d'unités : voir missions/generer.py.</summary>
@@ -225,7 +226,7 @@ namespace Loucetios.Core
             var kept = Tweaks.Where(t => t.Kept).ToList();
             if (!_full || kept.Count == 0) return;
             Loads[Heavy].After = After;
-            foreach (int level in new[] { 0, 1, Extreme }) Loads[level].After = AtLoad(level, kept);
+            foreach (int level in new[] { 0, 1, Extreme }) if (Loads[level].After == null) Loads[level].After = AtLoad(level, kept);
         }
 
         /// <summary>Mesure à un niveau de charge. Seul le niveau extrême a le droit d'échouer : la batterie continue alors sans lui.</summary>
@@ -246,7 +247,10 @@ namespace Loucetios.Core
         {
             AtCap = Before.Ms <= _cap * 1.03;
             bool lower = _profile == Profile.Performance ? !AtCap : Before.Ms > _goal;
-            bool raise = _profile != Profile.Performance && Before.Ms <= _goal * 0.85;
+            bool spare = _profile != Profile.Performance && Before.Ms <= _goal * 0.85;
+            Spare = spare && !_full;
+            // La scène calme ne montre pas ce qu'un réglage coûte en multijoueur : ne rien relever sans mesure en forte charge.
+            bool raise = spare && _full && Loads[Extreme].Before != null && Loads[Extreme].Before.Ms <= _goal;
             var list = Tweaks.Where(t => t.Up ? raise : lower).ToList();
             if (list.Count == 0) { After = Before; return; }
             _total = _done + list.Count + (list.Count + CheckEvery - 1) / CheckEvery + (_full ? 4 : 1);
@@ -268,7 +272,7 @@ namespace Loucetios.Core
             }
 
             double floor = Math.Max(MinGain * reference, 1.5 * noise);
-            if (lower) Lower(list, reference, floor); else Raise(list, reference);
+            if (lower) Lower(list, reference, floor); else Raise(list, reference, floor);
         }
 
         void Lower(List<Tweak> list, double reference, double floor)
@@ -295,22 +299,33 @@ namespace Loucetios.Core
             if (After.Ms <= reference - floor) foreach (var t in kept) t.Kept = true; else After = Before;
         }
 
-        void Raise(List<Tweak> list, double reference)
+        /// <summary>Un réglage dont le coût ne se voit pas n'est pas relevé : le processeur peut le masquer. L'ensemble doit tenir l'objectif jusqu'au niveau extrême.</summary>
+        void Raise(List<Tweak> list, double reference, double floor)
         {
             var kept = new List<Tweak>();
             double expected = reference;
-            foreach (var t in list.OrderByDescending(t => t.Look / Math.Max(0.05, -t.Gain)))
+            foreach (var t in list.Where(t => -t.Gain >= floor).OrderByDescending(t => t.Look / -t.Gain))
             {
-                double cost = Math.Max(0, -t.Gain);
-                if (expected + cost > _goal * 0.93) continue;
+                if (expected - t.Gain > _goal * 0.93) continue;
                 kept.Add(t);
-                expected += cost;
+                expected -= t.Gain;
             }
             After = Before;
             for (int left = 3; left > 0 && kept.Count > 0; left--)
             {
-                var shot = Try(kept);
-                if (shot.Ms <= _goal) { After = shot; foreach (var t in kept) t.Kept = true; return; }
+                var shot = AtLoad(Heavy, kept);
+                if (shot.Ms <= _goal)
+                {
+                    var extreme = AtLoad(Extreme, kept);
+                    if (extreme == null) return;
+                    if (extreme.Ms <= _goal)
+                    {
+                        After = shot;
+                        Loads[Extreme].After = extreme;
+                        foreach (var t in kept) t.Kept = true;
+                        return;
+                    }
+                }
                 kept.Remove(kept.OrderBy(t => t.Gain).First());
             }
         }

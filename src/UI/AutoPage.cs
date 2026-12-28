@@ -132,6 +132,7 @@ namespace Loucetios.UI
         {
             string more = test.Disturbed ? T(" La vitesse du PC a varié pendant le test : fermez les autres logiciels et recommencez pour un résultat plus sûr.") : "";
             var changes = test.Result(LuaOptions.Load(dcs.OptionsPath));
+            if (test.Spare) more = T(" Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.") + more;
             more = (test.Flat && test.Loads[0].Before != null ? T(" En forte charge, aucune option graphique ne fait gagner d'images : le processeur ou DCS limite probablement.") : "") + more;
             if (changes.Count == 0)
                 return (test.AtCap ? T("DCS atteint déjà la limite du test ({0} images/s). Vos options sont gardées.", test.Before.Fps.ToString("0")) : T("Vos options actuelles sont déjà les meilleures pour ce profil : {0} images/s dans la scène de test.", test.Before.Fps.ToString("0"))) + more;

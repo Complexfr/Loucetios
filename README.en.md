@@ -27,7 +27,7 @@ It never writes to the DCS installation folder, so that it stays compatible with
 
 ## Project status
 
-The current version is 0.6. The [changelog](CHANGELOG.md) (in French) lists the changes in each version.
+The current version is 0.6.1. The [changelog](CHANGELOG.md) (in French) lists the changes in each version.
 
 Loucetios is still being tested. The real gain has not been measured on a range of PCs, and passing the integrity check has not yet been tested on a server that enforces it. No executable is published here for now: you need to [build the program](#building).
 
@@ -98,7 +98,9 @@ The vehicles of both sides fire at each other on Senaki airfield. All units are 
 
 Requirements: DCS closed at the start, the Caucasus map installed and automatic login to DCS. The test runs on screen, not in VR. It does not cover the settings that DCS only reads at startup, such as resolution or textures, nor the cockpit settings.
 
-This feature has not been tried in DCS yet: it was checked with a simulated DCS.
+The short auto-test never raises a setting: a calm scene does not show what it costs in multiplayer. The full test suite can do so with the Quality or Balanced profile, if the cost is measured with 361 units and the target still holds with 811.
+
+The short auto-test has run in DCS on a single PC. The full test suite has only been checked with a simulated DCS.
 
 ### Presets
 
