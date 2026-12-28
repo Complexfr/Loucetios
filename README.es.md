@@ -8,7 +8,7 @@ Loucetios es un programa gratuito para Windows que busca los mejores ajustes de 
 
 Nunca escribe en la carpeta de instalación de DCS, para seguir siendo compatible con la verificación de integridad.
 
-![Inicio de Loucetios](docs/accueil.png)
+![Inicio de Loucetios](docs/es/accueil.png)
 
 *Capturas hechas con un PC y vuelos de ejemplo. Las cifras mostradas no son una mejora prometida.*
 
@@ -27,7 +27,7 @@ Nunca escribe en la carpeta de instalación de DCS, para seguir siendo compatibl
 
 ## Estado del proyecto
 
-La versión actual es la 0.5. El [registro de cambios](CHANGELOG.md) (en francés) enumera los cambios de cada versión.
+La versión actual es la 0.6. El [registro de cambios](CHANGELOG.md) (en francés) enumera los cambios de cada versión.
 
 Loucetios sigue en pruebas. La mejora real no se ha medido en un conjunto de PC, y el paso de la verificación de integridad aún no se ha probado en un servidor que la exija. Por ahora no se publica ningún ejecutable aquí: hay que [compilar el programa](#compilar).
 
@@ -48,7 +48,7 @@ Loucetios sigue en pruebas. La mejora real no se ha medido en un conjunto de PC,
 
 Con esos datos estima un nivel de tarjeta gráfica y de procesador, y elige los ajustes según la resolución de su pantalla y su objetivo de imágenes por segundo. Cada propuesta muestra el valor actual, el valor recomendado, el impacto esperado y el motivo. Las fuentes de las reglas están en [SOURCES.md](SOURCES.md) (en francés).
 
-![Ajustes propuestos](docs/reglages.png)
+![Ajustes propuestos](docs/es/reglages.png)
 
 ## Funciones
 
@@ -83,7 +83,18 @@ La página «Autoprueba» busca sola las mejores opciones gráficas. Calcule ent
 3. Conserva los ajustes cuyo efecto supera el 2 % y la variación normal de las mediciones, y luego comprueba el conjunto.
 4. Cierra DCS, restablece sus opciones originales y aplica el resultado. «Deshacer el último cambio» lo anula.
 
-![Final de una autoprueba, aquí con un DCS simulado](docs/autotest.png)
+![Final de una batería completa, aquí con un DCS simulado](docs/es/autotest.png)
+
+La **batería completa** hace la misma búsqueda con mucha carga. Calcule entre 1 h y 1 h 30.
+
+| Carga | Contenido |
+|---|---|
+| Escena tranquila | La escena de la autoprueba |
+| 131 unidades | 96 vehículos, 4 barcos y 31 aviones |
+| 361 unidades | 288 vehículos, 10 barcos y 63 aviones. Aquí se eligen las opciones |
+| 811 unidades | 680 vehículos, 20 barcos y 111 aviones |
+
+Los vehículos de ambos bandos se disparan en el aeródromo de Senaki. Todas las unidades son inmortales, para que la carga sea la misma de una prueba a otra. Cada carga se mide antes y después. Si DCS no soporta 811 unidades, la batería continúa sin ese nivel.
 
 Condiciones: DCS cerrado al empezar, mapa Caucasus instalado e inicio de sesión automático en DCS. La prueba se hace en pantalla, no en VR. No cubre los ajustes que DCS solo lee al arrancar, como la resolución o las texturas, ni los de la cabina.
 
@@ -101,7 +112,7 @@ La página «Mis presets» guarda sus opciones gráficas, de cabina y de VR con 
 
 Loucetios muestra las imágenes por segundo, el 1 % más bajo, los tirones y el componente que limita. La búsqueda guiada cambia un solo ajuste entre dos vuelos y lo conserva si mejora al menos un 3 %.
 
-![Mediciones de un vuelo](docs/mesures.png)
+![Mediciones de un vuelo](docs/es/mesures.png)
 
 La página «Scripts y mods» mide el coste de cada script de exportación y permite pausarlo.
 
@@ -123,7 +134,7 @@ Loucetios nunca escribe en la carpeta de instalación de DCS. Solo modifica esto
 - `Config\options.lua`, el archivo que escribe el propio menú Opciones de DCS;
 - `Config\autoexec.cfg`, solo si marca un ajuste fuera del menú. Sus propias líneas se conservan;
 - `Scripts\Hooks\loucetios_mesure.lua`, solo mientras la medición está activa;
-- `Scripts\Hooks\loucetios_autotest.lua`, `Missions\loucetios_autotest.miz` y dos archivos en `Logs`, solo durante la autoprueba;
+- `Scripts\Hooks\loucetios_autotest.lua`, las misiones `Missions\loucetios_autotest*.miz` y dos archivos en `Logs`, solo durante la autoprueba;
 - `Scripts\Loucetios` y un bloque de tres líneas al principio de `Scripts\Export.lua`, solo si mide o pausa scripts. Las demás líneas no cambian;
 - `Config\Input`, `Config\View` y `Scripts\Export.lua`, solo cuando restaura una copia de seguridad;
 - registros, repeticiones y mediciones antiguos, enviados a la Papelera si los marca;
@@ -211,4 +222,4 @@ Cada idioma es un archivo de la carpeta `langues`: una línea en francés, su tr
 
 ## Licencia
 
-MIT. La escena de la autoprueba procede de [DCS Graphics Optimizer](https://github.com/Fox3Luck/DCS-Graphics-Optimizer), también con licencia MIT: véase [missions/LICENCE.txt](missions/LICENCE.txt). Loucetios es un proyecto independiente, sin relación con Eagle Dynamics.
+MIT. La escena de la autoprueba procede de [DCS Graphics Optimizer](https://github.com/Fox3Luck/DCS-Graphics-Optimizer), también con licencia MIT; las escenas con mucha carga se derivan de ella con `missions/generer.py`: véase [missions/LICENCE.txt](missions/LICENCE.txt). Loucetios es un proyecto independiente, sin relación con Eagle Dynamics.

@@ -1624,9 +1624,6 @@ Cambiado
 Chargement de la scène...
 Cargando la escena...
 
-Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
-Calcule entre 20 y 40 minutos. No toque el PC durante la prueba. DCS debe iniciar sesión solo, sin pedir contraseña.
-
 DCS a refusé un réglage de l'auto-test ({0}).
 DCS rechazó un ajuste de la autoprueba ({0}).
 
@@ -1725,3 +1722,36 @@ Sus opciones actuales ya son las mejores para este perfil: {0} FPS en la escena 
 
 {0} réglage(s) appliqué(s). Scène de test : {1} images/s avant, {2} après. « Annuler la dernière application » remet vos options.
 Ajustes aplicados: {0}. Escena de prueba: {1} FPS antes, {2} después. «Deshacer el último cambio» restablece sus opciones.
+
+ En forte charge, aucune option graphique ne fait gagner d'images : le processeur ou DCS limite probablement.
+ Con mucha carga, ninguna opción gráfica aumenta los FPS: probablemente limita el procesador o el propio DCS.
+
+L'auto-test dure environ 20 à 40 minutes. La batterie complète mesure aussi DCS avec 131, 361 et 811 unités, et choisit les options en forte charge : comptez 1 h à 1 h 30.
+La autoprueba dura entre 20 y 40 minutos. La batería completa también mide DCS con 131, 361 y 811 unidades, y elige las opciones con mucha carga: calcule entre 1 h y 1 h 30.
+
+Lancer la batterie complète
+Iniciar la batería completa
+
+Mesure au milieu des combats...
+Midiendo en medio del combate...
+
+Mesure au milieu des navires...
+Midiendo entre los barcos...
+
+Mesure parmi les avions...
+Midiendo entre los aviones...
+
+Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
+No toque el PC durante la prueba. DCS debe iniciar sesión solo, sin pedir contraseña.
+
+Scène calme
+Escena tranquila
+
+{0} : DCS n'a pas tenu cette charge.
+{0}: DCS no soportó esta carga.
+
+{0} : {1} images/s, 1 % bas : {2}
+{0}: {1} FPS, 1 % más bajo: {2}
+
+{0} unités
+{0} unidades

@@ -1624,9 +1624,6 @@ Changed
 Chargement de la scène...
 Loading the scene...
 
-Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
-Allow about 20 to 40 minutes. Do not touch the PC during the test. DCS must log in by itself, without asking for a password.
-
 DCS a refusé un réglage de l'auto-test ({0}).
 DCS refused a setting from the auto-test ({0}).
 
@@ -1725,3 +1722,36 @@ Your current options are already the best for this profile: {0} fps in the test 
 
 {0} réglage(s) appliqué(s). Scène de test : {1} images/s avant, {2} après. « Annuler la dernière application » remet vos options.
 Settings applied: {0}. Test scene: {1} fps before, {2} after. "Undo the last change" restores your options.
+
+ En forte charge, aucune option graphique ne fait gagner d'images : le processeur ou DCS limite probablement.
+ Under heavy load, no graphics option gains any frames: the processor or DCS itself is probably the limit.
+
+L'auto-test dure environ 20 à 40 minutes. La batterie complète mesure aussi DCS avec 131, 361 et 811 unités, et choisit les options en forte charge : comptez 1 h à 1 h 30.
+The auto-test takes about 20 to 40 minutes. The full test suite also measures DCS with 131, 361 and 811 units, and picks the options under heavy load: allow 1 to 1.5 hours.
+
+Lancer la batterie complète
+Start the full test suite
+
+Mesure au milieu des combats...
+Measuring in the middle of the battle...
+
+Mesure au milieu des navires...
+Measuring among the ships...
+
+Mesure parmi les avions...
+Measuring among the aircraft...
+
+Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
+Do not touch the PC during the test. DCS must log in by itself, without asking for a password.
+
+Scène calme
+Calm scene
+
+{0} : DCS n'a pas tenu cette charge.
+{0}: DCS could not handle this load.
+
+{0} : {1} images/s, 1 % bas : {2}
+{0}: {1} fps, 1% low: {2}
+
+{0} unités
+{0} units

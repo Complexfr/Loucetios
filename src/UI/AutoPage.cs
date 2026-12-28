@@ -14,8 +14,8 @@ namespace Loucetios.UI
     public sealed partial class MainForm
     {
         readonly DataGridView _tests = Grid();
-        readonly Label _autoText = Caption("", Body, Muted), _autoResult = Caption("", Theme.Strong, Ink), _autoStep = Caption("", Body, Accent);
-        Button _auto, _stopAuto;
+        readonly Label _autoText = Caption("", Body, Muted), _autoResult = Caption("", Theme.Strong, Ink), _autoStep = Caption("", Body, Accent), _autoLoads = Caption("", Body, Ink);
+        Button _auto, _battery, _stopAuto;
         BackgroundWorker _testing;
         AutoRun _run;
         DateTime _autoStart;
@@ -26,14 +26,15 @@ namespace Loucetios.UI
         {
             _tests.Columns.AddRange(Column(T("Réglage"), 34), Column(T("Essai"), 30), Column(T("Effet mesuré"), 18, 106), Column(T("Décision"), 18, 106));
             _autoText.Text = T("Un clic suffit. Loucetios lance DCS, essaie les options graphiques sur une courte scène, garde celles qui comptent, ferme DCS et applique le résultat. Le profil et l'objectif de l'accueil guident la recherche.")
-                + "\n" + T("Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.");
-            foreach (var l in new[] { _autoText, _autoResult, _autoStep }) l.MaximumSize = new Size(840, 0);
-            return Fill(new Control[] { _autoText, Row(_auto, _stopAuto), _autoStep, _autoResult, _tests }, _tests);
+                + "\n" + T("L'auto-test dure environ 20 à 40 minutes. La batterie complète mesure aussi DCS avec 131, 361 et 811 unités, et choisit les options en forte charge : comptez 1 h à 1 h 30.")
+                + "\n" + T("Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.");
+            foreach (var l in new[] { _autoText, _autoResult, _autoStep, _autoLoads }) l.MaximumSize = new Size(840, 0);
+            return Fill(new Control[] { _autoText, Row(_auto, _battery, _stopAuto), _autoStep, _autoResult, _autoLoads, _tests }, _tests);
         }
 
         void RefreshAuto()
         {
-            _auto.Enabled = Ready && _testing == null;
+            _auto.Enabled = _battery.Enabled = Ready && _testing == null;
             _stopAuto.Visible = _testing != null;
         }
 
@@ -52,13 +53,15 @@ namespace Loucetios.UI
 
         static AutoRun NewRun(DcsInstall dcs, Action<string> tell)
         {
-            byte[] mission;
-            using (var s = typeof(MainForm).Assembly.GetManifestResourceStream("autotest.miz"))
-            using (var m = new MemoryStream()) { s.CopyTo(m); mission = m.ToArray(); }
-            return new AutoRun(dcs, AutoState, ScanResult.Script("autotest.lua"), mission, new Applier(dcs, ScanResult.BackupRoot), tell);
+            var missions = new[] { "autotest.miz", "autotest_1.miz", "autotest_2.miz", "autotest_3.miz" }.Select(name =>
+            {
+                using (var s = typeof(MainForm).Assembly.GetManifestResourceStream(name))
+                using (var m = new MemoryStream()) { s.CopyTo(m); return m.ToArray(); }
+            }).ToArray();
+            return new AutoRun(dcs, AutoState, ScanResult.Script("autotest.lua"), missions, new Applier(dcs, ScanResult.BackupRoot), tell);
         }
 
-        void StartAuto()
+        void StartAuto(bool full)
         {
             if (Scanner.DcsIsRunning()) { Tell(T("Fermez DCS et son lanceur, puis recommencez."), MessageBoxIcon.Warning); return; }
             string blocked = AutoRun.Blocked(Dcs, CurrentUsage);
@@ -73,14 +76,14 @@ namespace Loucetios.UI
             {
                 _run = NewRun(dcs, text => worker.ReportProgress(-1, text));
                 options = LuaOptions.Load(dcs.OptionsPath);
-                test = new AutoTest(options, ScanResult.SchemaOf(dcs), _result.Pc.GpuName, CurrentProfile, target, _run.Measure, (done, total) => worker.ReportProgress(done, total));
+                test = new AutoTest(options, ScanResult.SchemaOf(dcs), _result.Pc.GpuName, CurrentProfile, target, full, _run.Measure, (done, total) => worker.ReportProgress(done, total));
             }
             catch (Exception e) { Tell(e.Message, MessageBoxIcon.Error); return; }
 
             _testing = worker;
             _autoStart = DateTime.Now;
             _tests.Rows.Clear();
-            _autoResult.Text = "";
+            _autoResult.Text = _autoLoads.Text = "";
             string step = "", left = "";
             worker.DoWork += (s, e) => _run.Run(test, options, AutoTest.Cap(target));
             worker.ProgressChanged += (s, e) =>
@@ -129,6 +132,7 @@ namespace Loucetios.UI
         {
             string more = test.Disturbed ? T(" La vitesse du PC a varié pendant le test : fermez les autres logiciels et recommencez pour un résultat plus sûr.") : "";
             var changes = test.Result(LuaOptions.Load(dcs.OptionsPath));
+            more = (test.Flat && test.Loads[0].Before != null ? T(" En forte charge, aucune option graphique ne fait gagner d'images : le processeur ou DCS limite probablement.") : "") + more;
             if (changes.Count == 0)
                 return (test.AtCap ? T("DCS atteint déjà la limite du test ({0} images/s). Vos options sont gardées.", test.Before.Fps.ToString("0")) : T("Vos options actuelles sont déjà les meilleures pour ce profil : {0} images/s dans la scène de test.", test.Before.Fps.ToString("0"))) + more;
             try { new Applier(dcs, ScanResult.BackupRoot).Apply(changes); }
@@ -145,6 +149,16 @@ namespace Loucetios.UI
                 _tests.Rows.Add(t.Label, string.Join(", ", t.Set.Select(s => Labels.Value(s.Key, test.Base[s.Key]) + " > " + Labels.Value(s.Key, s.Value))), Ltr(percent.ToString("+0.0;-0.0;0") + " %"), !final ? "" : t.Kept ? T("Changé") : T("Inchangé"));
             }
             _tests.ClearSelection();
+            _autoLoads.Text = string.Join("\n", test.Loads.Select((load, i) => LoadLine(load, i == 0)).Where(line => line != null));
+        }
+
+        static string LoadLine(Load load, bool calm)
+        {
+            string name = calm ? T("Scène calme") : T("{0} unités", load.Units);
+            if (load.Failed) return T("{0} : DCS n'a pas tenu cette charge.", name);
+            if (load.Before == null) return null;
+            Func<Func<Shot, double>, string> range = value => Ltr(value(load.Before).ToString("0") + (load.After == null ? "" : " > " + value(load.After).ToString("0")));
+            return T("{0} : {1} images/s, 1 % bas : {2}", name, range(s => s.Fps), range(s => s.Low1));
         }
     }
 }

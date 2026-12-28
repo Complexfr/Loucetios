@@ -1624,9 +1624,6 @@ Changé
 Chargement de la scène...
 正在加载场景...
 
-Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
-大约需要 20 到 40 分钟。测试期间请勿操作电脑。DCS 必须能自动登录，不要求输入密码。
-
 DCS a refusé un réglage de l'auto-test ({0}).
 DCS 拒绝了自动测试的一项设置（{0}）。
 
@@ -1725,3 +1722,36 @@ Vos options actuelles sont déjà les meilleures pour ce profil : {0} images/s d
 
 {0} réglage(s) appliqué(s). Scène de test : {1} images/s avant, {2} après. « Annuler la dernière application » remet vos options.
 已应用 {0} 项设置。测试场景：之前 {1} 帧/秒，之后 {2} 帧/秒。“撤销上次更改”可恢复您的选项。
+
+ En forte charge, aucune option graphique ne fait gagner d'images : le processeur ou DCS limite probablement.
+在高负载下，没有任何图形选项能提高帧数：瓶颈很可能是处理器或 DCS 本身。
+
+L'auto-test dure environ 20 à 40 minutes. La batterie complète mesure aussi DCS avec 131, 361 et 811 unités, et choisit les options en forte charge : comptez 1 h à 1 h 30.
+自动测试大约需要 20 到 40 分钟。完整测试还会在 131、361 和 811 个单位的场景中测量 DCS，并按高负载选择选项：请预留 1 到 1.5 小时。
+
+Lancer la batterie complète
+开始完整测试
+
+Mesure au milieu des combats...
+正在战斗场景中测量...
+
+Mesure au milieu des navires...
+正在舰队中测量...
+
+Mesure parmi les avions...
+正在机群中测量...
+
+Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
+测试期间请勿操作电脑。DCS 必须能自动登录，不要求输入密码。
+
+Scène calme
+平静场景
+
+{0} : DCS n'a pas tenu cette charge.
+{0}：DCS 无法承受此负载。
+
+{0} : {1} images/s, 1 % bas : {2}
+{0}：{1} 帧/秒，1% 低帧：{2}
+
+{0} unités
+{0} 个单位

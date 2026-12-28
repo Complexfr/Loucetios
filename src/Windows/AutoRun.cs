@@ -18,20 +18,20 @@ namespace Loucetios.Windows
     {
         readonly DcsInstall _dcs;
         readonly string _state, _script;
-        readonly byte[] _mission;
+        readonly byte[][] _missions;
         readonly Applier _applier;
         readonly Action<string> _tell;
         int _number;
         volatile bool _cancel;
 
-        public AutoRun(DcsInstall dcs, string state, string script, byte[] mission, Applier applier, Action<string> tell)
+        public AutoRun(DcsInstall dcs, string state, string script, byte[][] missions, Applier applier, Action<string> tell)
         {
-            _dcs = dcs; _state = state; _script = script; _mission = mission; _applier = applier; _tell = tell;
+            _dcs = dcs; _state = state; _script = script; _missions = missions; _applier = applier; _tell = tell;
         }
 
         string In(params string[] parts) { return Path.Combine(new[] { _dcs.ConfigDir }.Concat(parts).ToArray()); }
         string Hook { get { return In("Scripts", "Hooks", "loucetios_autotest.lua"); } }
-        string Mission { get { return In("Missions", AutoFiles.Mission + ".miz"); } }
+        string Mission(int level) { return In("Missions", AutoFiles.Mission + (level == 0 ? "" : "_" + level) + ".miz"); }
         string OrderFile { get { return In("Logs", "loucetios-autotest-ordre.txt"); } }
         string ResultFile { get { return In("Logs", "loucetios-autotest-resultat.tsv"); } }
 
@@ -66,7 +66,7 @@ namespace Loucetios.Windows
             if (!Pending(_state, _dcs)) return;
             var values = File.ReadAllLines(_state).Skip(1).Select(l => l.Split('\t')).Where(f => f.Length == 2).ToDictionary(f => f[0], f => f[1]);
             _applier.Overwrite(values);
-            foreach (string f in new[] { Hook, Mission, OrderFile, ResultFile }) UserFiles.Delete(_dcs, f);
+            foreach (string f in new[] { Hook, OrderFile, ResultFile }.Concat(Enumerable.Range(0, _missions.Length).Select(Mission))) UserFiles.Delete(_dcs, f);
             File.Delete(_state);
         }
 
@@ -84,9 +84,12 @@ namespace Loucetios.Windows
             try
             {
                 _applier.Overwrite(temporary);
-                UserFiles.Check(_dcs, Mission);
-                Directory.CreateDirectory(Path.GetDirectoryName(Mission));
-                UserFiles.Replace(Mission, _mission);
+                Directory.CreateDirectory(In("Missions"));
+                for (int level = 0; level < _missions.Length; level++)
+                {
+                    UserFiles.Check(_dcs, Mission(level));
+                    UserFiles.Replace(Mission(level), _missions[level]);
+                }
                 UserFiles.WriteText(_dcs, ResultFile, "");
                 test.Run();
             }
@@ -99,11 +102,11 @@ namespace Loucetios.Windows
         }
 
         /// <summary>Un essai. DCS est relancé s'il s'est fermé, une seule fois par essai.</summary>
-        public Shot Measure(Dictionary<string, string> set)
+        public Shot Measure(int level, Dictionary<string, string> set)
         {
             for (int attempt = 1; ; attempt++)
             {
-                try { return Once(set); }
+                try { return Once(level, set); }
                 catch (TryAgain e)
                 {
                     if (attempt == 2) throw new InvalidOperationException(e.Message);
@@ -114,19 +117,19 @@ namespace Loucetios.Windows
 
         sealed class TryAgain : Exception { public TryAgain(string message) : base(message) { } }
 
-        void Send(bool stop, Dictionary<string, string> set)
+        void Send(bool stop, int level, Dictionary<string, string> set)
         {
-            UserFiles.WriteText(_dcs, OrderFile, AutoFiles.Order(++_number, DateTime.Now.AddMinutes(20), stop, set));
+            UserFiles.WriteText(_dcs, OrderFile, AutoFiles.Order(++_number, DateTime.Now.AddMinutes(20), stop, level, set));
         }
 
-        Shot Once(Dictionary<string, string> set)
+        Shot Once(int level, Dictionary<string, string> set)
         {
             if (_cancel) throw new OperationCanceledException();
             // DCS qui vient de finir un essai peut encore être en train de se fermer.
             bool running = Alive("DCS") && !Refusing();
             if (!running) WaitClosed();
             if (!running) UserFiles.WriteText(_dcs, ResultFile, "");
-            Send(false, set);
+            Send(false, level, set);
             if (!running) Launch();
             DateTime start = DateTime.UtcNow, seen = start;
             string shown = null;
@@ -167,6 +170,9 @@ namespace Loucetios.Windows
                 case "menu": case "arret": return T("Essai suivant...");
                 case "ville": return T("Mesure au-dessus de la ville...");
                 case "aerodrome": return T("Mesure sur l'aérodrome...");
+                case "bataille": return T("Mesure au milieu des combats...");
+                case "flotte": return T("Mesure au milieu des navires...");
+                case "patrouilles": return T("Mesure parmi les avions...");
                 case "nuages": return T("Mesure dans les nuages...");
                 default: return T("Chargement de la scène...");
             }
@@ -201,7 +207,7 @@ namespace Loucetios.Windows
         {
             if (!Alive("DCS")) return;
             _tell(T("Fermeture de DCS..."));
-            Send(true, new Dictionary<string, string>());
+            Send(true, 0, new Dictionary<string, string>());
             WaitClosed();
         }
 

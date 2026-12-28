@@ -19,6 +19,9 @@
     <EmbeddedResource Include="../lua/loucetios_export.lua" LogicalName="export.lua" />
     <EmbeddedResource Include="../lua/loucetios_autotest.lua" LogicalName="autotest.lua" />
     <EmbeddedResource Include="../missions/autotest.miz" LogicalName="autotest.miz" />
+    <EmbeddedResource Include="../missions/autotest_1.miz" LogicalName="autotest_1.miz" />
+    <EmbeddedResource Include="../missions/autotest_2.miz" LogicalName="autotest_2.miz" />
+    <EmbeddedResource Include="../missions/autotest_3.miz" LogicalName="autotest_3.miz" />
     <EmbeddedResource Include="../langues/*.txt" LogicalName="%(Filename).txt" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="System.Windows.Forms" />

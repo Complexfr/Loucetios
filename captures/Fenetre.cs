@@ -54,7 +54,7 @@ static class Fenetre
 
     static T Field<T>(MainForm form, string name) { return (T)typeof(MainForm).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(form); }
 
-    /// <summary>Lance l'auto-test depuis la fenêtre : une fois jusqu'au bout, une fois arrêté en route.</summary>
+    /// <summary>Lance l'auto-test depuis la fenêtre : arrêté en route, puis batterie complète, puis auto-test rapide.</summary>
     static int AutoTests(string images)
     {
         int faults = 0;
@@ -65,18 +65,22 @@ static class Fenetre
         File.Copy(typeof(Fenetre).Assembly.Location, Path.Combine(dcs, "bin", "DCS.exe"));
         Func<string> game = () => string.Join("|", Directory.GetFiles(dcs, "*", SearchOption.AllDirectories).Select(f => f + File.GetLastWriteTimeUtc(f).Ticks));
         string before = File.ReadAllText(options), install = game();
-        Languages.Use("fr");
-        using (var form = new MainForm(Scan) { StartPosition = FormStartPosition.Manual, Location = new Point(0, 0), TopMost = true })
+        foreach (string run in new[] { "fr arrêt", "fr batterie", "en batterie", "es batterie", "fr rapide" })
         {
-            form.Show();
-            Wait(2500);
-            Field<RadioButton[]>(form, "_views")[2].Checked = true;
-            Wait(300);
-            foreach (bool stop in new[] { true, false })
+            File.WriteAllText(options, before);
+            Languages.Use(run.Substring(0, 2));
+            bool stop = run.EndsWith("arrêt"), battery = run.EndsWith("batterie");
+            string image = Path.Combine(images, run.Replace(' ', '-'));
+            Console.WriteLine("--- " + run);
+            using (var form = new MainForm(Scan) { StartPosition = FormStartPosition.Manual, Location = new Point(0, 0), TopMost = true })
             {
-                Field<Button>(form, "_auto").PerformClick();
+                form.Show();
+                Wait(2500);
+                Field<RadioButton[]>(form, "_views")[2].Checked = true;
+                Wait(300);
+                Field<Button>(form, battery ? "_battery" : "_auto").PerformClick();
                 Wait(stop ? 6000 : 15000);
-                if (stop) Field<Button>(form, "_stopAuto").PerformClick(); else Shoot(form, Path.Combine(images, "auto-1.png"));
+                if (stop) Field<Button>(form, "_stopAuto").PerformClick(); else Shoot(form, image + "-1.png");
                 for (int i = 0; i < 240 && Field<object>(form, "_testing") != null; i++) Wait(500);
                 ok(Field<object>(form, "_testing") == null, "auto-test terminé");
                 string text = Field<Label>(form, "_autoResult").Text, after = File.ReadAllText(options);
@@ -86,7 +90,9 @@ static class Fenetre
                 {
                     ok(after.Contains("[\"visibRange\"] = \"Medium\"") && after.Contains("[\"shadows\"] = 2") && after.Contains("[\"clouds\"] = 1"), "réglages qui comptent appliqués");
                     ok(after.Contains("[\"water\"] = 2") && after.Contains("[\"sync\"] = true") && after.Contains("[\"maxFPS\"] = 180"), "le reste est inchangé");
-                    Shoot(form, Path.Combine(images, "auto-2.png"));
+                    if (battery) ok(Field<Label>(form, "_autoLoads").Text.Split('\n').Count(line => line.Contains(" > ")) == 4, "quatre charges mesurées avant et après");
+                    Console.WriteLine(Field<Label>(form, "_autoLoads").Text);
+                    Shoot(form, image + "-2.png");
                     foreach (string fault in Outside(form)) ok(false, fault);
                 }
                 ok(!Directory.GetFiles(saved, "*autotest*", SearchOption.AllDirectories).Any(), "aucun fichier de l'auto-test ne reste");
@@ -101,20 +107,22 @@ static class Fenetre
     {
         string saved = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Saved", args[args.Length - 1]));
         string order = Path.Combine(saved, "Logs", "loucetios-autotest-ordre.txt"), result = Path.Combine(saved, "Logs", "loucetios-autotest-resultat.tsv"), hook = Path.Combine(saved, "Scripts", "Hooks", "loucetios_autotest.lua");
-        if (!args.Contains("--no-launcher") || !File.Exists(hook) || !File.Exists(Path.Combine(saved, "Missions", "loucetios_autotest.miz"))) return 1;
+        if (!args.Contains("--no-launcher") || !File.Exists(hook)) return 1;
         File.Delete(hook);
         var c = System.Globalization.CultureInfo.InvariantCulture;
         int last = 0;
-        for (DateTime end = DateTime.UtcNow.AddMinutes(2); DateTime.UtcNow < end; System.Threading.Thread.Sleep(100))
+        for (DateTime end = DateTime.UtcNow.AddMinutes(4); DateTime.UtcNow < end; System.Threading.Thread.Sleep(100))
         {
             string[] l;
             try { l = File.ReadAllLines(order); } catch (IOException) { continue; }
             if (l.Length < 5 || int.Parse(l[2]) <= last) continue;
             last = int.Parse(l[2]);
             if (l[3] == "fin") { File.AppendAllText(result, "E\t" + last + "\tfin\n"); return 0; }
+            int level = int.Parse(l[3].Split(' ')[1]);
+            if (!File.Exists(Path.Combine(saved, "Missions", "loucetios_autotest" + (level == 0 ? "" : "_" + level) + ".miz"))) return 3;
             var set = l.Skip(4).Where(x => x.Contains("\t")).Select(x => x.Split('\t')).ToDictionary(x => x[0], x => x[1]);
-            double ms = 14 + 2 * Array.IndexOf(new[] { "\"Low\"", "\"Medium\"", "\"High\"", "\"Ultra\"" }, set["graphics.visibRange"]) + double.Parse(set["graphics.shadows"], c) + 0.8 * double.Parse(set["graphics.clouds"], c);
-            foreach (string scene in new[] { "ville", "aerodrome", "nuages" })
+            double ms = 14 + 6 * level + 2 * Array.IndexOf(new[] { "\"Low\"", "\"Medium\"", "\"High\"", "\"Ultra\"" }, set["graphics.visibRange"]) + double.Parse(set["graphics.shadows"], c) + 0.8 * double.Parse(set["graphics.clouds"], c);
+            foreach (string scene in level == 0 ? new[] { "ville", "aerodrome", "nuages" } : new[] { "bataille", "flotte", "patrouilles" })
             {
                 File.AppendAllText(result, "E\t" + last + "\t" + scene + "\n");
                 System.Threading.Thread.Sleep(250);

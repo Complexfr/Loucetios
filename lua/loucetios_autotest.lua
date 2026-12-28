@@ -5,8 +5,7 @@
 local lfs = require('lfs')
 local ROOT = lfs.writedir()
 local ORDER, RESULT = ROOT .. 'Logs/loucetios-autotest-ordre.txt', ROOT .. 'Logs/loucetios-autotest-resultat.tsv'
-local MISSION = ROOT .. 'Missions/loucetios_autotest.miz'
-local SETTLE, LEAD, SECONDS = 8, 4, 12
+local LEAD, SECONDS = 4, 12
 local LOAD_LIMIT, STOP_LIMIT, ORDER_LIMIT = 420, 90, 180
 
 pcall(function() os.remove(ROOT .. 'Scripts/Hooks/loucetios_autotest.lua') end)
@@ -21,7 +20,7 @@ local function literal(s)
     return tonumber(s) or s:match('^"([%w%.]*)"$')
 end
 
--- Un ordre : en-tete, heure limite, numero, essai ou fin, puis une option par ligne et FIN.
+-- Un ordre : en-tete, heure limite, numero, essai avec son niveau de charge ou fin, puis une option par ligne et FIN.
 local function read()
     local f = io.open(ORDER, 'r')
     if not f then return end
@@ -31,7 +30,8 @@ local function read()
     if lines[1] ~= 'LOUCETIOS-ORDRE 1' or lines[#lines] ~= 'FIN' then return end
     local limit, n = tonumber(lines[2]), tonumber(lines[3])
     if not limit or not n or os.time() > limit then return end
-    local o = { n = n, stop = lines[4] == 'fin', set = {} }
+    local o = { n = n, stop = lines[4] == 'fin', level = tonumber(lines[4]:match('^essai ([0-3])$')), set = {} }
+    if not o.stop and not o.level then return end
     for i = 5, #lines - 1 do
         local k, v = lines[i]:match('^(graphics%.%w[%w_]*)\t(.+)$')
         if k then v = literal(v) end
@@ -45,11 +45,18 @@ local first = read()
 if not first or first.stop then return end
 
 -- x vers le nord, z vers l'est. Chaque scene suit le meme trajet a chaque essai.
-local SCENES = {
+local CALM = {
     { name = 'ville', x = -353000, z = 618300, y = 350, dx = 113.9, dz = 51.5, tilt = -0.14 },
     { name = 'aerodrome', cx = -355962, cz = 618097, y = 19, radius = 32 },
     { name = 'nuages', x = -335800, z = 647400, y = 4400, dx = 191.5, dz = 82, tilt = 0 },
 }
+-- Memes positions que dans missions/generer.py. ground : hauteur au-dessus du sol. speed : la camera suit les avions.
+local HEAVY = {
+    { name = 'bataille', x = -281725, z = 646580, y = 73, ground = 60, dx = -3.3, dz = 39.9, tilt = -0.12 },
+    { name = 'flotte', x = -310500, z = 590000, y = 70, dx = 40, dz = 0, tilt = -0.08 },
+    { name = 'patrouilles', x = -300000, z = 598300, y = 3120, dx = 0, dz = 200, tilt = -0.08, follow = true },
+}
+local SCENES, settle = CALM, 8
 
 local state, since, order, last = 'menu', os.time(), nil, 0
 local ticks, polled, stopped = 0, 0, false
@@ -100,6 +107,7 @@ local function camera(s, t)
         px, pz = s.cx + s.radius * math.cos(a), s.cz + s.radius * math.sin(a)
         fx, fy, fz = s.cx - px, -7, s.cz - pz
     else
+        if s.follow then t = DCS.getModelTime() end
         px, pz = s.x + s.dx * t, s.z + s.dz * t
         local l = math.sqrt(s.dx ^ 2 + s.dz ^ 2)
         fx, fy, fz = s.dx / l, s.tilt, s.dz / l
@@ -107,8 +115,13 @@ local function camera(s, t)
     local l = math.sqrt(fx * fx + fy * fy + fz * fz)
     fx, fy, fz = fx / l, fy / l, fz / l
     local r = math.sqrt(fx * fx + fz * fz)
+    local y = s.y
+    if s.ground then
+        local ok, h = pcall(Export.LoGetAltitude, px, pz)
+        if ok and type(h) == 'number' then y = h + s.ground end
+    end
     local rx, rz = -fz / r, fx / r
-    Export.LoSetCameraPosition({ x = { x = fx, y = fy, z = fz }, y = { x = -rz * fy, y = rz * fx - rx * fz, z = rx * fy }, z = { x = rx, y = 0, z = rz }, p = { x = px, y = s.y, z = pz } })
+    Export.LoSetCameraPosition({ x = { x = fx, y = fy, z = fz }, y = { x = -rz * fy, y = rz * fx - rx * fz, z = rx * fy }, z = { x = rx, y = 0, z = rz }, p = { x = px, y = y, z = pz } })
     return px, pz
 end
 
@@ -123,7 +136,9 @@ local function menu()
     local bad = apply(o.set)
     if bad ~= '' then out('R', last, bad) return end
     go('charge')
-    local ok, started = pcall(DCS.startMission, MISSION)
+    -- Les missions chargees ont besoin de plus de temps : les combats doivent avoir commence.
+    SCENES, settle = o.level == 0 and CALM or HEAVY, o.level == 0 and 8 or 25
+    local ok, started = pcall(DCS.startMission, ROOT .. 'Missions/loucetios_autotest' .. (o.level == 0 and '' or '_' .. o.level) .. '.miz')
     if not ok or started == false then quit('mission') end
 end
 
@@ -152,7 +167,7 @@ local function fly(t)
     end
     if not scene then
         pcall(camera, SCENES[1], 0)
-        if t - ready < SETTLE then return end
+        if t - ready < settle then return end
         scene, began, frames, previous, checked = 1, t, {}, nil, false
         go(SCENES[1].name)
     end
