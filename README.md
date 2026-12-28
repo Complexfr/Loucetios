@@ -83,6 +83,8 @@ La page « Auto-test » fait tout seule la recherche des meilleures options grap
 3. Il garde les réglages dont l'effet dépasse 2 % et la variation normale des mesures, puis vérifie l'ensemble.
 4. Il ferme DCS, remet vos options d'origine et applique le résultat. « Annuler la dernière application » l'annule.
 
+![Fin d'un auto-test, ici avec un DCS simulé](docs/autotest.png)
+
 Conditions : DCS fermé au départ, carte Caucasus installée et connexion automatique à DCS. Le test se fait sur écran, pas en VR. Il ne couvre ni les réglages lus seulement au démarrage de DCS, comme la définition ou les textures, ni ceux du cockpit.
 
 Cette fonction n'a pas encore été essayée dans DCS : elle a été vérifiée avec un DCS simulé.
