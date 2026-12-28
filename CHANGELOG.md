@@ -1,5 +1,13 @@
 # Changelog de Loucetios
 
+## 0.6 (28 décembre 2026)
+
+- Batterie complète dans la page « Auto-test » : DCS est mesuré dans une scène calme, puis avec 131, 361 et 811 unités (véhicules au combat, navires et avions).
+- Les options sont choisies avec 361 unités, puis chaque charge est mesurée de nouveau pour montrer l'avant et l'après.
+- Loucetios signale quand aucune option graphique ne fait gagner d'images en forte charge.
+- Si DCS ne tient pas 811 unités, la batterie continue sans ce niveau.
+- Description complète en anglais et en espagnol sur GitHub.
+
 ## 0.5 (28 décembre 2026)
 
 - Nouvelle page « Auto-test ». En un clic, Loucetios lance DCS, essaie jusqu'à 15 réglages graphiques sur une courte scène, garde ceux qui comptent, ferme DCS et applique le résultat.

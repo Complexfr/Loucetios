@@ -1,4 +1,5 @@
 missions/autotest.miz vient de DCS Graphics Optimizer (mission/dcstune_bench.miz), sans modification.
+missions/autotest_1.miz, autotest_2.miz et autotest_3.miz en sont dérivées par missions/generer.py.
 https://github.com/Fox3Luck/DCS-Graphics-Optimizer
 lua/loucetios_autotest.lua reprend aussi l'idée de son script et le calcul de sa caméra.
 

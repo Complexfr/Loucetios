@@ -277,21 +277,22 @@ static class Tests
         // Auto-test : la recherche face à un DCS simulé
         var heavy = LuaOptions.FromText(text);
         foreach (var p in new[] { new[] { "graphics.visibRange", "\"Ultra\"" }, new[] { "graphics.shadows", "4" }, new[] { "graphics.clouds", "3" }, new[] { "graphics.SSAO", "2" }, new[] { "graphics.water", "2" }, new[] { "graphics.Upscaling", "\"FSR\"" }, new[] { "graphics.Scaling", "0.9" } }) heavy.Set(p[0], p[1]);
-        AutoTest Simulate(LuaOptions start, Profile profile, int target, double scale, double wobble)
+        AutoTest Simulate(LuaOptions start, Profile profile, int target, double scale, double wobble, bool full = false, bool weak = false)
         {
             var random = new Random(4);
             int calls = 0;
-            var t = new AutoTest(start, schema, "AMD Radeon RX 7700 XT", profile, target, set =>
+            var t = new AutoTest(start, schema, "AMD Radeon RX 7700 XT", profile, target, full, (level, set) =>
             {
                 calls++;
                 string V(string k) => set.TryGetValue("graphics." + k, out var v) ? v : start.Get("graphics." + k);
                 double N(string k) { LuaValue.TryNumber(V(k), out var d); return d; }
-                double ms = 8 + 0.8 * Array.IndexOf(new[] { "\"Low\"", "\"Medium\"", "\"High\"", "\"Ultra\"", "\"Extreme\"" }, V("visibRange")) + 0.5 * N("shadows") + 0.4 * N("clouds") + 0.02 * N("water") + 6 * N("Scaling");
+                if (weak && level == 3) throw new InvalidOperationException("fermé");
+                double ms = 8 + 2 * level + 0.8 * Array.IndexOf(new[] { "\"Low\"", "\"Medium\"", "\"High\"", "\"Ultra\"", "\"Extreme\"" }, V("visibRange")) + 0.5 * N("shadows") + 0.4 * N("clouds") + 0.02 * N("water") + 6 * N("Scaling");
                 ms = Math.Max(1000.0 / AutoTest.Cap(target), ms * scale * (1 + wobble * (random.NextDouble() - 0.5)));
                 return new Shot { Ms = calls == 1 ? ms * 3 : ms, Low1 = 700 / ms };
             }, (a, b) => { if (a > b) Ok(false, "avancement au-delà du total"); });
             t.Run();
-            Ok(calls <= 30, "nombre d'essais raisonnable : " + calls);
+            Ok(calls <= (full ? 36 : 30), "nombre d'essais raisonnable : " + calls);
             return t;
         }
         bool Kept(AutoTest t, string key) => t.Tweaks.Any(x => x.Kept && x.Set.ContainsKey("graphics." + key));
@@ -310,16 +311,23 @@ static class Tests
             var rich = Simulate(low, Profile.Quality, 60, 0.8, wobble);
             Ok(rich.Tweaks.Any(x => x.Kept) && rich.Tweaks.All(x => x.Up || !x.Kept) && rich.After.Fps >= 60, "auto-test : Qualité relève sous l'objectif");
         }
+        foreach (bool weak in new[] { false, true })
+        {
+            var full = Simulate(heavy, Profile.Performance, 120, 1, 0.01, true, weak);
+            Ok(full.Loads.Take(3).All(l => !l.Failed && l.After.Fps > l.Before.Fps * 1.1) && full.Before == full.Loads[2].Before && full.After == full.Loads[2].After, "batterie : avant et après à chaque charge");
+            Ok(full.Loads[0].Before.Fps > full.Loads[1].Before.Fps && full.Loads[1].Before.Fps > full.Loads[2].Before.Fps, "batterie : charge croissante");
+            Ok(full.Loads[3].Failed == weak && (full.Loads[3].After == null) == weak, "batterie : un échec au niveau extrême n'arrête pas le reste");
+        }
         Ok(Simulate(heavy, Profile.Performance, 60, 0.3, 0).AtCap, "auto-test : limite atteinte signalée");
         var flat = Simulate(LuaOptions.FromText(heavy.Text), Profile.Performance, 120, 1, 0.01).Result(heavy);
         Ok(flat.All(r => schema.Accepts(r.Key, r.Proposed)) && flat.Count > 0, "auto-test : valeurs admises par DCS");
-        var twice = new AutoTest(heavy, schema, "x", Profile.Performance, 60, s => new Shot { Ms = 20, Low1 = 40 }, (a, b) => { });
+        var twice = new AutoTest(heavy, schema, "x", Profile.Performance, 60, true, (l, s) => new Shot { Ms = 20, Low1 = 40 }, (a, b) => { });
         twice.Run();
-        Ok(twice.Result(heavy).Count == 0 && twice.After == twice.Before, "auto-test : aucun gain, aucun changement");
+        Ok(twice.Result(heavy).Count == 0 && twice.After == twice.Before && twice.Flat && twice.Loads.All(l => l.Before != null && l.After == null), "auto-test : aucun gain, aucun changement");
 
         // Auto-test : échange avec le vrai script, joué par tests/autotest.lua
-        string orderText = AutoFiles.Order(7, DateTime.Now.AddMinutes(5), false, new Dictionary<string, string> { { "graphics.shadows", "2" } });
-        Ok(orderText.EndsWith("graphics.shadows\t2\nFIN\n") && orderText.StartsWith("LOUCETIOS-ORDRE 1\n"), "ordre écrit");
+        string orderText = AutoFiles.Order(7, DateTime.Now.AddMinutes(5), false, 2, new Dictionary<string, string> { { "graphics.shadows", "2" } });
+        Ok(orderText.EndsWith("graphics.shadows\t2\nFIN\n") && orderText.StartsWith("LOUCETIOS-ORDRE 1\n") && orderText.Contains("\n7\nessai 2\n"), "ordre écrit");
         string fr = string.Join(",", Enumerable.Repeat("10.00", 99)) + ",50.00";
         var lines = new[] { "E\t1\tville", "S\t1\tville\t1\t2\t" + fr, "S\t1\taerodrome\t1\t2\t" + fr, "S\t1\tnuages\t1\t2\t" + fr };
         Ok(AutoFiles.Read(lines, 1, out var step, out var error, out var refused) == null && step == "ville" && error == null, "essai en cours");

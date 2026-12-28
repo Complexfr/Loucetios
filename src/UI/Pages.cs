@@ -56,7 +56,8 @@ namespace Loucetios.UI
             _backup = Action(T("Sauvegarder commandes et réglages"), false, Backup);
             _restore = Action(T("Restaurer une sauvegarde"), false, RestoreBackup);
             _repair = Action(T("Réparer DCS"), false, Repair);
-            _auto = Action(T("Lancer l'auto-test"), true, StartAuto);
+            _auto = Action(T("Lancer l'auto-test"), false, () => StartAuto(false));
+            _battery = Action(T("Lancer la batterie complète"), true, () => StartAuto(true));
             _stopAuto = Action(T("Arrêter l'auto-test"), false, () => { if (_run == null) return; _run.Cancel(); _stopAuto.Enabled = false; });
         }
 

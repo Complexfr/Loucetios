@@ -27,7 +27,7 @@ Il n'écrit jamais dans le dossier d'installation de DCS, pour rester compatible
 
 ## État du projet
 
-La version actuelle est la 0.5. Le [changelog](CHANGELOG.md) liste les changements de chaque version.
+La version actuelle est la 0.6. Le [changelog](CHANGELOG.md) liste les changements de chaque version.
 
 Loucetios est encore en test. Le gain réel n'a pas été mesuré sur un ensemble de PC, et le passage de la vérification d'intégrité n'a pas encore été testé sur un serveur qui l'impose. Aucun exécutable n'est publié ici pour l'instant : il faut [compiler le programme](#compiler).
 
@@ -83,7 +83,18 @@ La page « Auto-test » fait tout seule la recherche des meilleures options grap
 3. Il garde les réglages dont l'effet dépasse 2 % et la variation normale des mesures, puis vérifie l'ensemble.
 4. Il ferme DCS, remet vos options d'origine et applique le résultat. « Annuler la dernière application » l'annule.
 
-![Fin d'un auto-test, ici avec un DCS simulé](docs/autotest.png)
+![Fin d'une batterie complète, ici avec un DCS simulé](docs/autotest.png)
+
+La **batterie complète** fait la même recherche en forte charge. Comptez 1 h à 1 h 30.
+
+| Charge | Contenu |
+|---|---|
+| Scène calme | La scène de l'auto-test |
+| 131 unités | 96 véhicules, 4 navires et 31 avions |
+| 361 unités | 288 véhicules, 10 navires et 63 avions. Les options sont choisies ici |
+| 811 unités | 680 véhicules, 20 navires et 111 avions |
+
+Les véhicules des deux camps se tirent dessus sur l'aérodrome de Senaki. Toutes les unités sont immortelles, pour que la charge reste la même d'un essai à l'autre. Chaque charge est mesurée avant et après. Si DCS ne tient pas 811 unités, la batterie continue sans ce niveau.
 
 Conditions : DCS fermé au départ, carte Caucasus installée et connexion automatique à DCS. Le test se fait sur écran, pas en VR. Il ne couvre ni les réglages lus seulement au démarrage de DCS, comme la définition ou les textures, ni ceux du cockpit.
 
@@ -123,7 +134,7 @@ Loucetios n'écrit jamais dans le dossier d'installation de DCS. Il ne modifie q
 - `Config\options.lua`, le fichier que le menu Options de DCS écrit lui-même ;
 - `Config\autoexec.cfg`, seulement si vous cochez un réglage hors menu. Vos propres lignes sont conservées ;
 - `Scripts\Hooks\loucetios_mesure.lua`, seulement pendant que la mesure est active ;
-- `Scripts\Hooks\loucetios_autotest.lua`, `Missions\loucetios_autotest.miz` et deux fichiers dans `Logs`, seulement pendant l'auto-test ;
+- `Scripts\Hooks\loucetios_autotest.lua`, les missions `Missions\loucetios_autotest*.miz` et deux fichiers dans `Logs`, seulement pendant l'auto-test ;
 - `Scripts\Loucetios` et un bloc de trois lignes en tête de `Scripts\Export.lua`, seulement si vous mesurez ou mettez en pause des scripts. Les autres lignes ne changent pas ;
 - `Config\Input`, `Config\View` et `Scripts\Export.lua`, seulement quand vous restaurez une sauvegarde ;
 - d'anciens journaux, replays et mesures, envoyés à la Corbeille si vous les cochez ;
@@ -211,4 +222,4 @@ Chaque langue est un fichier du dossier `langues` : une ligne de français, sa t
 
 ## Licence
 
-MIT. La scène de l'auto-test vient de [DCS Graphics Optimizer](https://github.com/Fox3Luck/DCS-Graphics-Optimizer), aussi sous licence MIT : voir [missions/LICENCE.txt](missions/LICENCE.txt). Loucetios est un projet indépendant, sans lien avec Eagle Dynamics.
+MIT. La scène de l'auto-test vient de [DCS Graphics Optimizer](https://github.com/Fox3Luck/DCS-Graphics-Optimizer), aussi sous licence MIT ; les scènes chargées en sont dérivées par `missions/generer.py` : voir [missions/LICENCE.txt](missions/LICENCE.txt). Loucetios est un projet indépendant, sans lien avec Eagle Dynamics.

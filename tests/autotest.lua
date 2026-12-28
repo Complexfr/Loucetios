@@ -27,6 +27,7 @@ local function world(order, faults)
     }
     net = { dostring_in = function() end }
     Export = {
+        LoGetAltitude = function() return 40 end,
         LoSetCommand = function(c) calls.view = c end,
         LoSetCameraPosition = function(p) pose = p end,
         LoGetCameraPosition = function() return faults.camera and { p = { x = 0, y = 0, z = 0 } } or pose end,
@@ -36,7 +37,7 @@ local function world(order, faults)
         getRealTime = function() return now end,
         getModelTime = function() return sim and sim.model or 0 end,
         setPause = function(p) paused = p end,
-        startMission = function(p) assert(not sim and p == ROOT .. 'Missions/loucetios_autotest.miz') sim = { wait = 5, model = 0 } paused = true calls.started = (calls.started or 0) + 1 return true end,
+        startMission = function(p) assert(not sim) calls.mission = p sim = { wait = 5, model = 0 } paused = true calls.started = (calls.started or 0) + 1 return true end,
         stopMission = function() if not faults.stuck then sim.stop = true end end,
         exitProcess = function() exited = true end,
     }
@@ -58,7 +59,7 @@ local function run(seconds, each)
     end
 end
 
-local function order(n, what, ...) return 'LOUCETIOS-ORDRE 1\n' .. (math.floor(now or 1000) + 900) .. '\n' .. n .. '\n' .. what .. '\n' .. table.concat({ ... }) .. 'FIN\n' end
+local function order(n, what, ...) return 'LOUCETIOS-ORDRE 1\n' .. (math.floor(now or 1000) + 900) .. '\n' .. n .. '\n' .. (what == 'essai' and 'essai 0' or what) .. '\n' .. table.concat({ ... }) .. 'FIN\n' end
 local function mean(n, scene)
     local list = files[RESULT]:match('S\t' .. n .. '\t' .. scene .. '\t%d+\t%d+\t([^\n]+)')
     local sum, count = 0, 0
@@ -83,6 +84,18 @@ files[ORDER] = order(3, 'fin')
 run(10)
 assert(exited)
 
+-- Niveau de charge : bonne mission, bonnes scènes, caméra au-dessus du sol puis avec les avions
+world(order(1, 'essai 3'))
+run(45)
+assert(calls.mission == ROOT .. 'Missions/loucetios_autotest_3.miz' and files[RESULT]:find('E\t1\tbataille') and pose.p.y == 100)
+run(32)
+assert(files[RESULT]:find('E\t1\tpatrouilles') and math.abs(pose.p.z - 598300 - 200 * sim.model) < 1)
+run(60)
+for _, s in ipairs({ 'bataille', 'flotte', 'patrouilles' }) do assert(math.abs(mean(1, s) - 13) < 0.05) end
+files[ORDER] = order(2, 'essai 0')
+run(60)
+assert(calls.mission == ROOT .. 'Missions/loucetios_autotest.miz' and files[RESULT]:find('E\t2\tville'))
+
 -- Arrêt demandé en plein essai
 world(order(1, 'essai'))
 run(30)
@@ -101,7 +114,7 @@ world(order(1, 'essai'), { camera = true }) run(60) assert(exited and files[RESU
 world(order(1, 'essai'), { stuck = true }) run(300) assert(exited and files[RESULT]:find('F\t1') and files[RESULT]:find('X\t1\tarret'))
 
 -- Ordre périmé, incomplet ou piégé : le script reste inerte
-for _, bad in ipairs({ '', 'LOUCETIOS-ORDRE 1\n500\n1\nessai\nFIN\n', 'LOUCETIOS-ORDRE 1\n9999\n1\nessai\n', 'LOUCETIOS-ORDRE 1\n9999\n1\nessai\ngraphics.x\tos.exit()\nFIN\n', 'LOUCETIOS-ORDRE 1\n9999\n1\nessai\nplugins.x\t1\nFIN\n' }) do
+for _, bad in ipairs({ '', 'LOUCETIOS-ORDRE 1\n500\n1\nessai 0\nFIN\n', 'LOUCETIOS-ORDRE 1\n9999\n1\nessai 4\nFIN\n', 'LOUCETIOS-ORDRE 1\n9999\n1\nessai\nFIN\n', 'LOUCETIOS-ORDRE 1\n9999\n1\nessai 0\n', 'LOUCETIOS-ORDRE 1\n9999\n1\nessai 0\ngraphics.x\tos.exit()\nFIN\n', 'LOUCETIOS-ORDRE 1\n9999\n1\nessai 0\nplugins.x\t1\nFIN\n' }) do
     world(bad)
     assert(not cb and not files[RESULT], bad)
 end

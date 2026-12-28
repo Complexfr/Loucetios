@@ -24,15 +24,23 @@ namespace Loucetios.Core
         public bool Up, Measured, Kept;
     }
 
+    /// <summary>Un niveau de charge de la batterie complète, avec les options d'origine puis les options choisies.</summary>
+    public sealed class Load
+    {
+        public int Units;
+        public Shot Before, After;
+        public bool Failed;          // DCS s'est fermé ou n'a pas ouvert la scène
+    }
+
     /// <summary>Fichiers échangés avec le script qui tourne dans DCS.</summary>
     public static class AutoFiles
     {
         public const string Mission = "loucetios_autotest";
 
-        public static string Order(int number, DateTime limit, bool stop, IEnumerable<KeyValuePair<string, string>> set)
+        public static string Order(int number, DateTime limit, bool stop, int level, IEnumerable<KeyValuePair<string, string>> set)
         {
             var s = new StringBuilder("LOUCETIOS-ORDRE 1\n");
-            s.Append(Clock.ToUnix(limit).ToString(CultureInfo.InvariantCulture)).Append('\n').Append(number).Append('\n').Append(stop ? "fin" : "essai").Append('\n');
+            s.Append(Clock.ToUnix(limit).ToString(CultureInfo.InvariantCulture)).Append('\n').Append(number).Append('\n').Append(stop ? "fin" : "essai " + level).Append('\n');
             foreach (var p in set) s.Append(p.Key).Append('\t').Append(p.Value).Append('\n');
             return s.Append("FIN\n").ToString();
         }
@@ -103,25 +111,33 @@ namespace Loucetios.Core
         const double MinGain = 0.02, Drift = 0.05;
         const int CheckEvery = 6;
 
-        readonly Func<Dictionary<string, string>, Shot> _measure;
+        const int Heavy = 2, Extreme = 3;
+
+        readonly Func<int, Dictionary<string, string>, Shot> _measure;
         readonly Action<int, int> _progress;
         readonly Profile _profile;
         readonly double _goal, _cap;
-        int _done, _total;
+        readonly bool _full;
+        int _done, _total, _level;
 
         public Dictionary<string, string> Base = new Dictionary<string, string>();
         public List<Tweak> Tweaks = new List<Tweak>();
         public Shot Before, After;
         public bool Disturbed, AtCap;
+        public bool Flat;            // aucun réglage essayé ne fait gagner d'images
+
+        /// <summary>Niveaux de charge, du plus léger au plus lourd. Nombre d'unités : voir missions/generer.py.</summary>
+        public readonly Load[] Loads = { new Load { Units = 11 }, new Load { Units = 131 }, new Load { Units = 361 }, new Load { Units = 811 } };
 
         /// <summary>Limite d'images pendant le test : deux fois l'objectif, pour ne pas pousser la carte sans raison.</summary>
         public static int Cap(int target) { return Math.Min(300, Math.Max(120, target * 2)); }
 
-        public AutoTest(LuaOptions options, OptionsSchema schema, string gpu, Profile profile, int target, Func<Dictionary<string, string>, Shot> measure, Action<int, int> progress)
+        public AutoTest(LuaOptions options, OptionsSchema schema, string gpu, Profile profile, int target, bool full, Func<int, Dictionary<string, string>, Shot> measure, Action<int, int> progress)
         {
             _measure = measure;
             _progress = progress;
             _profile = profile;
+            _full = full;
             _goal = 1000.0 / target;
             _cap = 1000.0 / Cap(target);
             foreach (bool up in new[] { false, true })
@@ -187,7 +203,7 @@ namespace Loucetios.Core
         {
             var set = new Dictionary<string, string>(Base);
             foreach (var t in tweaks) foreach (var s in t.Set) set[s.Key] = s.Value;
-            var shot = _measure(set);
+            var shot = _measure(_level, set);
             _progress(++_done, Math.Max(_total, _done));
             return shot;
         }
@@ -195,16 +211,45 @@ namespace Loucetios.Core
         /// <summary>Lance la recherche. Les réglages à garder ont Kept à vrai ; aucun si rien ne fait mieux que les réglages actuels.</summary>
         public void Run()
         {
-            _total = 3;
+            _total = _full ? 7 : 3;
             _progress(0, _total);
             Try(new Tweak[0]); // premier passage : textures et shaders se chargent, la mesure ne compte pas
-            Before = Try(new Tweak[0]);
+            if (_full)
+            {
+                AtLoad(Extreme, new Tweak[0]);
+                // Le niveau lourd vient en dernier : c'est sur lui que les options sont choisies.
+                foreach (int level in new[] { 0, 1, Extreme, Heavy }) Loads[level].Before = AtLoad(level, new Tweak[0]);
+            }
+            Before = _full ? Loads[Heavy].Before : Try(new Tweak[0]);
+            Search();
+            var kept = Tweaks.Where(t => t.Kept).ToList();
+            if (!_full || kept.Count == 0) return;
+            Loads[Heavy].After = After;
+            foreach (int level in new[] { 0, 1, Extreme }) Loads[level].After = AtLoad(level, kept);
+        }
+
+        /// <summary>Mesure à un niveau de charge. Seul le niveau extrême a le droit d'échouer : la batterie continue alors sans lui.</summary>
+        Shot AtLoad(int level, IEnumerable<Tweak> tweaks)
+        {
+            if (Loads[level].Failed) return null;
+            _level = level;
+            try { return Try(tweaks); }
+            catch (InvalidOperationException)
+            {
+                if (level != Extreme) throw;
+                Loads[level].Failed = true;
+                return null;
+            }
+        }
+
+        void Search()
+        {
             AtCap = Before.Ms <= _cap * 1.03;
             bool lower = _profile == Profile.Performance ? !AtCap : Before.Ms > _goal;
             bool raise = _profile != Profile.Performance && Before.Ms <= _goal * 0.85;
             var list = Tweaks.Where(t => t.Up ? raise : lower).ToList();
             if (list.Count == 0) { After = Before; return; }
-            _total = 2 + list.Count + (list.Count + CheckEvery - 1) / CheckEvery + 1;
+            _total = _done + list.Count + (list.Count + CheckEvery - 1) / CheckEvery + (_full ? 4 : 1);
 
             double reference = Before.Ms, noise = 0;
             for (int i = 0; i < list.Count; i += CheckEvery)
@@ -229,7 +274,8 @@ namespace Loucetios.Core
         void Lower(List<Tweak> list, double reference, double floor)
         {
             var order = list.Where(t => t.Gain >= floor).OrderByDescending(t => t.Gain / t.Look).ToList();
-            if (order.Count == 0) { After = Before; return; }
+            Flat = order.Count == 0;
+            if (Flat) { After = Before; return; }
             var kept = new List<Tweak>();
             double expected = reference;
             foreach (var t in order)

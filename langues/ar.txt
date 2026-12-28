@@ -1624,9 +1624,6 @@ Changé
 Chargement de la scène...
 جارٍ تحميل المشهد...
 
-Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
-يستغرق ذلك نحو 20 إلى 40 دقيقة. لا تلمس الحاسوب أثناء الاختبار. يجب أن يسجّل DCS الدخول وحده دون طلب كلمة مرور.
-
 DCS a refusé un réglage de l'auto-test ({0}).
 رفض DCS إعدادًا من الاختبار التلقائي ({0}).
 
@@ -1725,3 +1722,36 @@ Vos options actuelles sont déjà les meilleures pour ce profil : {0} images/s d
 
 {0} réglage(s) appliqué(s). Scène de test : {1} images/s avant, {2} après. « Annuler la dernière application » remet vos options.
 الإعدادات المطبقة: {0}. مشهد الاختبار: {1} إطارًا/ث قبل، و{2} بعد. «التراجع عن آخر تغيير» يعيد خياراتك.
+
+ En forte charge, aucune option graphique ne fait gagner d'images : le processeur ou DCS limite probablement.
+ تحت الحمل الثقيل لا يزيد أي خيار رسومي عدد الإطارات: الحد على الأرجح هو المعالج أو DCS نفسه.
+
+L'auto-test dure environ 20 à 40 minutes. La batterie complète mesure aussi DCS avec 131, 361 et 811 unités, et choisit les options en forte charge : comptez 1 h à 1 h 30.
+يستغرق الاختبار التلقائي نحو 20 إلى 40 دقيقة. أما الاختبار الكامل فيقيس DCS أيضًا مع 131 و361 و811 وحدة، ويختار الخيارات تحت الحمل الثقيل: خصّص له من ساعة إلى ساعة ونصف.
+
+Lancer la batterie complète
+بدء الاختبار الكامل
+
+Mesure au milieu des combats...
+جارٍ القياس وسط المعركة...
+
+Mesure au milieu des navires...
+جارٍ القياس بين السفن...
+
+Mesure parmi les avions...
+جارٍ القياس بين الطائرات...
+
+Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
+لا تلمس الحاسوب أثناء الاختبار. يجب أن يسجّل DCS الدخول وحده دون طلب كلمة مرور.
+
+Scène calme
+مشهد هادئ
+
+{0} : DCS n'a pas tenu cette charge.
+{0}: لم يتحمّل DCS هذا الحمل.
+
+{0} : {1} images/s, 1 % bas : {2}
+{0}: {1} إطارًا/ث، أدنى 1%: {2}
+
+{0} unités
+{0} وحدة

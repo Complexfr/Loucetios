@@ -1624,9 +1624,6 @@ Changé
 Chargement de la scène...
 दृश्य लोड हो रहा है...
 
-Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
-लगभग 20 से 40 मिनट लगेंगे। टेस्ट के दौरान पीसी को न छुएँ। DCS को पासवर्ड माँगे बिना खुद लॉग इन करना चाहिए।
-
 DCS a refusé un réglage de l'auto-test ({0}).
 DCS ने ऑटो-टेस्ट की एक सेटिंग नहीं मानी ({0})।
 
@@ -1725,3 +1722,36 @@ Vos options actuelles sont déjà les meilleures pour ce profil : {0} images/s d
 
 {0} réglage(s) appliqué(s). Scène de test : {1} images/s avant, {2} après. « Annuler la dernière application » remet vos options.
 {0} सेटिंग लागू हुईं। टेस्ट दृश्य: पहले {1} FPS, बाद में {2}। "पिछला बदलाव वापस लें" से आपके विकल्प वापस आ जाएँगे।
+
+ En forte charge, aucune option graphique ne fait gagner d'images : le processeur ou DCS limite probablement.
+ भारी लोड में कोई भी ग्राफ़िक्स विकल्प FPS नहीं बढ़ाता: सीमा शायद प्रोसेसर या खुद DCS है।
+
+L'auto-test dure environ 20 à 40 minutes. La batterie complète mesure aussi DCS avec 131, 361 et 811 unités, et choisit les options en forte charge : comptez 1 h à 1 h 30.
+ऑटो-टेस्ट में लगभग 20 से 40 मिनट लगते हैं। पूरा टेस्ट DCS को 131, 361 और 811 यूनिट के साथ भी मापता है और भारी लोड में विकल्प चुनता है: 1 से 1.5 घंटे रखें।
+
+Lancer la batterie complète
+पूरा टेस्ट शुरू करें
+
+Mesure au milieu des combats...
+लड़ाई के बीच माप...
+
+Mesure au milieu des navires...
+जहाज़ों के बीच माप...
+
+Mesure parmi les avions...
+विमानों के बीच माप...
+
+Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
+टेस्ट के दौरान पीसी को न छुएँ। DCS को पासवर्ड माँगे बिना खुद लॉग इन करना चाहिए।
+
+Scène calme
+शांत दृश्य
+
+{0} : DCS n'a pas tenu cette charge.
+{0}: DCS यह लोड नहीं संभाल सका।
+
+{0} : {1} images/s, 1 % bas : {2}
+{0}: {1} FPS, सबसे कम 1%: {2}
+
+{0} unités
+{0} यूनिट

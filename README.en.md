@@ -8,7 +8,7 @@ Loucetios is a free Windows program that finds the best DCS World settings for y
 
 It never writes to the DCS installation folder, so that it stays compatible with the integrity check.
 
-![Loucetios home page](docs/accueil.png)
+![Loucetios home page](docs/en/accueil.png)
 
 *Screenshots made with a sample PC and sample flights. The figures shown are not a promised gain.*
 
@@ -27,7 +27,7 @@ It never writes to the DCS installation folder, so that it stays compatible with
 
 ## Project status
 
-The current version is 0.5. The [changelog](CHANGELOG.md) (in French) lists the changes in each version.
+The current version is 0.6. The [changelog](CHANGELOG.md) (in French) lists the changes in each version.
 
 Loucetios is still being tested. The real gain has not been measured on a range of PCs, and passing the integrity check has not yet been tested on a server that enforces it. No executable is published here for now: you need to [build the program](#building).
 
@@ -48,7 +48,7 @@ Loucetios is still being tested. The real gain has not been measured on a range 
 
 From this it estimates a graphics card level and a processor level, then picks settings to suit your screen resolution and your frame rate target. Each suggestion shows the current value, the suggested value, the expected impact and the reason. The sources of the rules are in [SOURCES.md](SOURCES.md) (in French).
 
-![Suggested settings](docs/reglages.png)
+![Suggested settings](docs/en/reglages.png)
 
 ## Features
 
@@ -83,7 +83,18 @@ The "Auto-test" page searches for the best graphics options by itself. Allow abo
 3. It keeps the settings whose effect is greater than 2% and than the normal variation of the measurements, then checks them together.
 4. It closes DCS, restores your original options and applies the result. "Undo the last change" cancels it.
 
-![End of an auto-test, here with a simulated DCS](docs/autotest.png)
+![End of a full test suite, here with a simulated DCS](docs/en/autotest.png)
+
+The **full test suite** runs the same search under heavy load. Allow 1 to 1.5 hours.
+
+| Load | Content |
+|---|---|
+| Calm scene | The auto-test scene |
+| 131 units | 96 vehicles, 4 ships and 31 aircraft |
+| 361 units | 288 vehicles, 10 ships and 63 aircraft. The options are chosen here |
+| 811 units | 680 vehicles, 20 ships and 111 aircraft |
+
+The vehicles of both sides fire at each other on Senaki airfield. All units are immortal, so that the load stays the same from one trial to the next. Each load is measured before and after. If DCS cannot handle 811 units, the suite carries on without that level.
 
 Requirements: DCS closed at the start, the Caucasus map installed and automatic login to DCS. The test runs on screen, not in VR. It does not cover the settings that DCS only reads at startup, such as resolution or textures, nor the cockpit settings.
 
@@ -101,7 +112,7 @@ The "My presets" page saves your graphics, cockpit and VR options under a name, 
 
 Loucetios shows the frame rate, the 1% lows, the stutters and the component that holds you back. The guided search changes a single setting between two flights and keeps it if it gains at least 3%.
 
-![Measurements of a flight](docs/mesures.png)
+![Measurements of a flight](docs/en/mesures.png)
 
 The "Scripts and mods" page measures the cost of each export script and lets you pause it.
 
@@ -123,7 +134,7 @@ Loucetios never writes to the DCS installation folder. It only changes these ite
 - `Config\options.lua`, the file that the DCS Options menu writes itself;
 - `Config\autoexec.cfg`, only if you tick a setting outside the menu. Your own lines are kept;
 - `Scripts\Hooks\loucetios_mesure.lua`, only while measuring is on;
-- `Scripts\Hooks\loucetios_autotest.lua`, `Missions\loucetios_autotest.miz` and two files in `Logs`, only during the auto-test;
+- `Scripts\Hooks\loucetios_autotest.lua`, the missions `Missions\loucetios_autotest*.miz` and two files in `Logs`, only during the auto-test;
 - `Scripts\Loucetios` and a three-line block at the top of `Scripts\Export.lua`, only if you measure or pause scripts. The other lines do not change;
 - `Config\Input`, `Config\View` and `Scripts\Export.lua`, only when you restore a backup;
 - old logs, replays and measurements, sent to the Recycle Bin if you tick them;
@@ -211,4 +222,4 @@ Each language is a file in the `langues` folder: one line of French, its transla
 
 ## License
 
-MIT. The auto-test scene comes from [DCS Graphics Optimizer](https://github.com/Fox3Luck/DCS-Graphics-Optimizer), also under the MIT license: see [missions/LICENCE.txt](missions/LICENCE.txt). Loucetios is an independent project, not affiliated with Eagle Dynamics.
+MIT. The auto-test scene comes from [DCS Graphics Optimizer](https://github.com/Fox3Luck/DCS-Graphics-Optimizer), also under the MIT license; the heavy scenes are derived from it by `missions/generer.py`: see [missions/LICENCE.txt](missions/LICENCE.txt). Loucetios is an independent project, not affiliated with Eagle Dynamics.
