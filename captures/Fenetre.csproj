@@ -17,6 +17,8 @@
     <EmbeddedResource Include="../assets/fenetre.ico" LogicalName="fenetre.ico" />
     <EmbeddedResource Include="../lua/loucetios_mesure.lua" LogicalName="mesure.lua" />
     <EmbeddedResource Include="../lua/loucetios_export.lua" LogicalName="export.lua" />
+    <EmbeddedResource Include="../lua/loucetios_autotest.lua" LogicalName="autotest.lua" />
+    <EmbeddedResource Include="../missions/autotest.miz" LogicalName="autotest.miz" />
     <EmbeddedResource Include="../langues/*.txt" LogicalName="%(Filename).txt" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="System.Windows.Forms" />

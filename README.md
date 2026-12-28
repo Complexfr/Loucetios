@@ -18,6 +18,7 @@ Il n'écrit jamais dans le dossier d'installation de DCS, pour rester compatible
 - [Ce que Loucetios analyse](#ce-que-loucetios-analyse)
 - [Fonctions](#fonctions)
 - [Utilisation](#utilisation)
+- [Auto-test](#auto-test)
 - [Vérification d'intégrité](#vérification-dintégrité)
 - [Limites](#limites)
 - [Confidentialité](#confidentialité)
@@ -26,7 +27,7 @@ Il n'écrit jamais dans le dossier d'installation de DCS, pour rester compatible
 
 ## État du projet
 
-La version actuelle est la 0.4. Le [changelog](CHANGELOG.md) liste les changements de chaque version.
+La version actuelle est la 0.5. Le [changelog](CHANGELOG.md) liste les changements de chaque version.
 
 Loucetios est encore en test. Le gain réel n'a pas été mesuré sur un ensemble de PC, et le passage de la vérification d'intégrité n'a pas encore été testé sur un serveur qui l'impose. Aucun exécutable n'est publié ici pour l'instant : il faut [compiler le programme](#compiler).
 
@@ -55,6 +56,7 @@ Il en déduit un niveau de carte graphique et de processeur, puis choisit les r�
 |---|---|
 | Accueil | Choisir un profil (Performances, Équilibré ou Qualité), l'écran ou la VR, et un objectif d'images par seconde |
 | Réglages DCS | Voir chaque réglage proposé et décocher ceux que vous voulez garder |
+| Auto-test | Chercher automatiquement les meilleures options dans DCS |
 | Mesures | Mesurer les vols, les comparer et trouver le composant qui limite |
 | Mode vol | Fermer les logiciels choisis, lancer DCS, puis tout remettre en place |
 | Mes presets | Enregistrer, appliquer et partager autant de configurations que voulu |
@@ -71,6 +73,19 @@ Il en déduit un niveau de carte graphique et de processeur, puis choisit les r�
 5. « Annuler la dernière application » remet les valeurs précédentes.
 
 Le profil Performances ne propose jamais une valeur plus coûteuse que la vôtre.
+
+### Auto-test
+
+La page « Auto-test » fait tout seule la recherche des meilleures options graphiques. Comptez environ 20 à 40 minutes, sans toucher au PC.
+
+1. Loucetios lance DCS et ouvre une courte scène sur la carte gratuite Caucasus : une ville, un aérodrome et des nuages.
+2. Il mesure vos options actuelles, puis change un réglage à la fois. La scène est rechargée entre deux essais, DCS reste ouvert.
+3. Il garde les réglages dont l'effet dépasse 2 % et la variation normale des mesures, puis vérifie l'ensemble.
+4. Il ferme DCS, remet vos options d'origine et applique le résultat. « Annuler la dernière application » l'annule.
+
+Conditions : DCS fermé au départ, carte Caucasus installée et connexion automatique à DCS. Le test se fait sur écran, pas en VR. Il ne couvre ni les réglages lus seulement au démarrage de DCS, comme la définition ou les textures, ni ceux du cockpit.
+
+Cette fonction n'a pas encore été essayée dans DCS : elle a été vérifiée avec un DCS simulé.
 
 ### Presets
 
@@ -106,6 +121,7 @@ Loucetios n'écrit jamais dans le dossier d'installation de DCS. Il ne modifie q
 - `Config\options.lua`, le fichier que le menu Options de DCS écrit lui-même ;
 - `Config\autoexec.cfg`, seulement si vous cochez un réglage hors menu. Vos propres lignes sont conservées ;
 - `Scripts\Hooks\loucetios_mesure.lua`, seulement pendant que la mesure est active ;
+- `Scripts\Hooks\loucetios_autotest.lua`, `Missions\loucetios_autotest.miz` et deux fichiers dans `Logs`, seulement pendant l'auto-test ;
 - `Scripts\Loucetios` et un bloc de trois lignes en tête de `Scripts\Export.lua`, seulement si vous mesurez ou mettez en pause des scripts. Les autres lignes ne changent pas ;
 - `Config\Input`, `Config\View` et `Scripts\Export.lua`, seulement quand vous restaurez une sauvegarde ;
 - d'anciens journaux, replays et mesures, envoyés à la Corbeille si vous les cochez ;
@@ -150,6 +166,9 @@ Le programme n'est pas encore signé. Un antivirus peut donc le signaler à tort
 **Faut-il fermer DCS ?**
 Oui, pour appliquer des réglages. DCS réécrit ses options en se fermant et effacerait les changements.
 
+**Le lanceur de DCS garde-t-il les réglages ?**
+Oui. Il réécrit `options.lua` à son ouverture, mais relit d'abord vos valeurs. Appliquez vos réglages quand il est fermé.
+
 **Comment signaler un problème ?**
 Ouvrez une [issue](https://github.com/Complexfr/Loucetios/issues). Vous pouvez y joindre le rapport de la page « PC et Windows », après l'avoir relu.
 
@@ -177,6 +196,7 @@ Tests, avec une copie de vos fichiers DCS :
 
     dotnet run --project tests -- options.lua optionsDb.lua
     lua5.1 tests/sonde.lua
+    lua5.1 tests/autotest.lua
 
 Sans fichier de DCS :
 
@@ -189,4 +209,4 @@ Chaque langue est un fichier du dossier `langues` : une ligne de français, sa t
 
 ## Licence
 
-MIT. Loucetios est un projet indépendant, sans lien avec Eagle Dynamics.
+MIT. La scène de l'auto-test vient de [DCS Graphics Optimizer](https://github.com/Fox3Luck/DCS-Graphics-Optimizer), aussi sous licence MIT : voir [missions/LICENCE.txt](missions/LICENCE.txt). Loucetios est un projet indépendant, sans lien avec Eagle Dynamics.

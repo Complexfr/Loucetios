@@ -274,6 +274,65 @@ static class Tests
         File.WriteAllBytes(dcs.OptionsPath, keep);
         Ok(Advisor.FrameGeneration("AMD Radeon RX 7700 XT") != null && Advisor.FrameGeneration("NVIDIA GeForce RTX 3080") == null && Advisor.FrameGeneration("NVIDIA GeForce RTX 5070") != null, "génération d'images");
 
+        // Auto-test : la recherche face à un DCS simulé
+        var heavy = LuaOptions.FromText(text);
+        foreach (var p in new[] { new[] { "graphics.visibRange", "\"Ultra\"" }, new[] { "graphics.shadows", "4" }, new[] { "graphics.clouds", "3" }, new[] { "graphics.SSAO", "2" }, new[] { "graphics.water", "2" }, new[] { "graphics.Upscaling", "\"FSR\"" }, new[] { "graphics.Scaling", "0.9" } }) heavy.Set(p[0], p[1]);
+        AutoTest Simulate(LuaOptions start, Profile profile, int target, double scale, double wobble)
+        {
+            var random = new Random(4);
+            int calls = 0;
+            var t = new AutoTest(start, schema, "AMD Radeon RX 7700 XT", profile, target, set =>
+            {
+                calls++;
+                string V(string k) => set.TryGetValue("graphics." + k, out var v) ? v : start.Get("graphics." + k);
+                double N(string k) { LuaValue.TryNumber(V(k), out var d); return d; }
+                double ms = 8 + 0.8 * Array.IndexOf(new[] { "\"Low\"", "\"Medium\"", "\"High\"", "\"Ultra\"", "\"Extreme\"" }, V("visibRange")) + 0.5 * N("shadows") + 0.4 * N("clouds") + 0.02 * N("water") + 6 * N("Scaling");
+                ms = Math.Max(1000.0 / AutoTest.Cap(target), ms * scale * (1 + wobble * (random.NextDouble() - 0.5)));
+                return new Shot { Ms = calls == 1 ? ms * 3 : ms, Low1 = 700 / ms };
+            }, (a, b) => { if (a > b) Ok(false, "avancement au-delà du total"); });
+            t.Run();
+            Ok(calls <= 30, "nombre d'essais raisonnable : " + calls);
+            return t;
+        }
+        bool Kept(AutoTest t, string key) => t.Tweaks.Any(x => x.Kept && x.Set.ContainsKey("graphics." + key));
+        foreach (double wobble in new[] { 0, 0.01 })
+        {
+            var fast = Simulate(heavy, Profile.Performance, 120, 1, wobble);
+            Ok(Kept(fast, "visibRange") && Kept(fast, "shadows") && Kept(fast, "clouds") && Kept(fast, "Scaling") && fast.After.Fps > fast.Before.Fps * 1.15, "auto-test : gains gardés");
+            Ok(!Kept(fast, "SSAO") && !Kept(fast, "water"), "auto-test : réglage sans effet laissé tel quel");
+            Ok(fast.Tweaks.All(x => !x.Up), "auto-test : Performances ne relève rien");
+            var even = Simulate(heavy, Profile.Balanced, 57, 1, wobble);
+            Ok(Math.Abs(even.Before.Ms - 19.04) < 0.3 && even.After.Fps >= 57 * 0.99 && even.Tweaks.Count(x => x.Kept) <= fast.Tweaks.Count(x => x.Kept), "auto-test : Équilibré atteint l'objectif");
+            var easy = Simulate(heavy, Profile.Balanced, 54, 1, wobble);
+            Ok(easy.After.Fps >= 54 && easy.Tweaks.Count(x => x.Kept) < fast.Tweaks.Count(x => x.Kept), "auto-test : Équilibré s'arrête à l'objectif");
+            var low = LuaOptions.FromText(heavy.Text);
+            low.Set("graphics.visibRange", "\"Low\""); low.Set("graphics.shadows", "1"); low.Set("graphics.clouds", "0");
+            var rich = Simulate(low, Profile.Quality, 60, 0.8, wobble);
+            Ok(rich.Tweaks.Any(x => x.Kept) && rich.Tweaks.All(x => x.Up || !x.Kept) && rich.After.Fps >= 60, "auto-test : Qualité relève sous l'objectif");
+        }
+        Ok(Simulate(heavy, Profile.Performance, 60, 0.3, 0).AtCap, "auto-test : limite atteinte signalée");
+        var flat = Simulate(LuaOptions.FromText(heavy.Text), Profile.Performance, 120, 1, 0.01).Result(heavy);
+        Ok(flat.All(r => schema.Accepts(r.Key, r.Proposed)) && flat.Count > 0, "auto-test : valeurs admises par DCS");
+        var twice = new AutoTest(heavy, schema, "x", Profile.Performance, 60, s => new Shot { Ms = 20, Low1 = 40 }, (a, b) => { });
+        twice.Run();
+        Ok(twice.Result(heavy).Count == 0 && twice.After == twice.Before, "auto-test : aucun gain, aucun changement");
+
+        // Auto-test : échange avec le vrai script, joué par tests/autotest.lua
+        string orderText = AutoFiles.Order(7, DateTime.Now.AddMinutes(5), false, new Dictionary<string, string> { { "graphics.shadows", "2" } });
+        Ok(orderText.EndsWith("graphics.shadows\t2\nFIN\n") && orderText.StartsWith("LOUCETIOS-ORDRE 1\n"), "ordre écrit");
+        string fr = string.Join(",", Enumerable.Repeat("10.00", 99)) + ",50.00";
+        var lines = new[] { "E\t1\tville", "S\t1\tville\t1\t2\t" + fr, "S\t1\taerodrome\t1\t2\t" + fr, "S\t1\tnuages\t1\t2\t" + fr };
+        Ok(AutoFiles.Read(lines, 1, out var step, out var error, out var refused) == null && step == "ville" && error == null, "essai en cours");
+        var shot = AutoFiles.Read(lines.Append("F\t1"), 1, out step, out error, out refused);
+        Ok(shot != null && Math.Abs(shot.Ms - 10.4) < 1e-6 && Math.Abs(shot.Low1 - 20) < 1e-6, "essai lu");
+        Ok(AutoFiles.Read(new[] { "R\t2\tgraphics.x" }, 2, out step, out error, out refused) == null && refused == "graphics.x", "refus lu");
+        byte[] untouched = File.ReadAllBytes(dcs.OptionsPath);
+        var current = LuaOptions.Load(dcs.OptionsPath);
+        ap.Overwrite(new Dictionary<string, string> { { "graphics.shadows", "0" }, { "graphics.inconnue", "1" } });
+        Ok(LuaOptions.Load(dcs.OptionsPath).Get("graphics.shadows") == "0", "valeur temporaire écrite");
+        ap.Overwrite(new Dictionary<string, string> { { "graphics.shadows", current.Get("graphics.shadows") } });
+        Ok(File.ReadAllBytes(dcs.OptionsPath).SequenceEqual(untouched), "options d'origine remises à l'octet près");
+
         File.WriteAllText(game + "/victime", "v");
         gameBefore = gameBefore == "" ? "" : HashTree(game);
         Directory.Delete(saved + "/fxo", true);

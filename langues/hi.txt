@@ -850,8 +850,8 @@ Vos réglages correspondent déjà à ce profil
 , dont {0} à fort impact
 , जिनमें {0} का असर ज़्यादा है
 
-DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».
-DCS {0}। जब तक आप "DCS ऑप्टिमाइज़ करें" पर क्लिक नहीं करते, कुछ नहीं बदलता।
+DCS {0}. Rien n'est modifié sans un clic de votre part.
+DCS {0}। आपके क्लिक के बिना कुछ नहीं बदलता।
 
 Lecture des réglages DCS impossible
 DCS की सेटिंग पढ़ी नहीं जा सकीं
@@ -1596,3 +1596,132 @@ Carte lourde
 
 Langue
 भाषा
+
+ Encore {0} min environ.
+ लगभग {0} मिनट बाकी।
+
+ La vitesse du PC a varié pendant le test : fermez les autres logiciels et recommencez pour un résultat plus sûr.
+ टेस्ट के दौरान पीसी की रफ़्तार बदली: ज़्यादा भरोसेमंद नतीजे के लिए दूसरे सॉफ़्टवेयर बंद करके फिर कोशिश करें।
+
+ Vos options d'origine sont remises en place.
+ आपके मूल विकल्प वापस आ गए हैं।
+
+Arrêter l'auto-test
+ऑटो-टेस्ट रोकें
+
+Auto-test
+ऑटो-टेस्ट
+
+Auto-test arrêté. Vos options d'origine sont remises en place.
+ऑटो-टेस्ट रोका गया। आपके मूल विकल्प वापस आ गए हैं।
+
+Auto-test.
+ऑटो-टेस्ट।
+
+Changé
+बदला
+
+Chargement de la scène...
+दृश्य लोड हो रहा है...
+
+Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
+लगभग 20 से 40 मिनट लगेंगे। टेस्ट के दौरान पीसी को न छुएँ। DCS को पासवर्ड माँगे बिना खुद लॉग इन करना चाहिए।
+
+DCS a refusé un réglage de l'auto-test ({0}).
+DCS ने ऑटो-टेस्ट की एक सेटिंग नहीं मानी ({0})।
+
+DCS atteint déjà la limite du test ({0} images/s). Vos options sont gardées.
+DCS पहले ही टेस्ट की सीमा ({0} FPS) पर है। आपके विकल्प वैसे ही रखे गए हैं।
+
+DCS démarre. Ne touchez pas au PC.
+DCS शुरू हो रहा है। पीसी को न छुएँ।
+
+DCS est réglé pour démarrer en administrateur. Retirez ce réglage dans les propriétés de DCS.exe, puis recommencez.
+DCS एडमिनिस्ट्रेटर के रूप में शुरू होने पर सेट है। DCS.exe की प्रॉपर्टी में यह सेटिंग हटाएँ, फिर कोशिश करें।
+
+DCS n'a pas pu ouvrir la scène de l'auto-test.
+DCS ऑटो-टेस्ट का दृश्य नहीं खोल सका।
+
+DCS n'a pas suivi la caméra de l'auto-test.
+DCS ने ऑटो-टेस्ट के कैमरे का पालन नहीं किया।
+
+DCS n'est pas arrivé à son menu. Vérifiez qu'il se connecte seul et n'affiche aucun message, puis recommencez.
+DCS अपने मेन्यू तक नहीं पहुँचा। जाँचें कि वह खुद लॉग इन करता है और कोई संदेश नहीं दिखाता, फिर कोशिश करें।
+
+DCS ne s'est pas fermé seul. Fermez-le : vos options seront alors remises en place.
+DCS खुद बंद नहीं हुआ। उसे बंद करें: तब आपके विकल्प वापस आ जाएँगे।
+
+DCS s'est fermé pendant l'auto-test.
+ऑटो-टेस्ट के दौरान DCS बंद हो गया।
+
+Décision
+फ़ैसला
+
+Effet mesuré
+मापा गया असर
+
+Essai
+परीक्षण
+
+Essai suivant...
+अगला परीक्षण...
+
+Essai {0} sur {1}.
+परीक्षण {0}, कुल {1}।
+
+Fermeture de DCS...
+DCS बंद हो रहा है...
+
+Inchangé
+नहीं बदला
+
+L'auto-test est en cours. Si vous fermez Loucetios, DCS se fermera seul et vos options d'origine seront remises en place au prochain lancement de Loucetios.
+ऑटो-टेस्ट चल रहा है। अगर आप Loucetios बंद करते हैं, तो DCS खुद बंद हो जाएगा और अगली बार Loucetios शुरू होने पर आपके मूल विकल्प वापस आ जाएँगे।
+
+L'auto-test n'a pas abouti : {0}
+ऑटो-टेस्ट पूरा नहीं हुआ: {0}
+
+L'auto-test ne répond plus.
+ऑटो-टेस्ट जवाब नहीं दे रहा।
+
+L'auto-test s'est arrêté dans DCS ({0}).
+ऑटो-टेस्ट DCS में रुक गया ({0})।
+
+L'auto-test se fait sur écran. Choisissez « Sur écran » sur l'accueil.
+ऑटो-टेस्ट स्क्रीन पर चलता है। होम पर "स्क्रीन पर" चुनें।
+
+L'auto-test utilise la carte gratuite Caucasus, qui n'est pas installée.
+ऑटो-टेस्ट मुफ़्त Caucasus मैप का इस्तेमाल करता है, जो इंस्टॉल नहीं है।
+
+La mesure est trop courte ou DCS est resté bloqué.
+माप बहुत छोटा है या DCS अटक गया।
+
+Lancer l'auto-test
+ऑटो-टेस्ट शुरू करें
+
+Le dernier auto-test avait été interrompu. Vos options d'origine sont remises en place.
+पिछला ऑटो-टेस्ट बीच में रुक गया था। आपके मूल विकल्प वापस आ गए हैं।
+
+Mesure au-dessus de la ville...
+शहर के ऊपर माप...
+
+Mesure dans les nuages...
+बादलों में माप...
+
+Mesure sur l'aérodrome...
+एयरफ़ील्ड पर माप...
+
+Ouvrez Steam, puis recommencez.
+Steam खोलें, फिर कोशिश करें।
+
+Un auto-test précédent n'est pas terminé. Fermez DCS, puis relancez Loucetios.
+पिछला ऑटो-टेस्ट पूरा नहीं हुआ है। DCS बंद करें, फिर Loucetios दोबारा शुरू करें।
+
+Un clic suffit. Loucetios lance DCS, essaie les options graphiques sur une courte scène, garde celles qui comptent, ferme DCS et applique le résultat. Le profil et l'objectif de l'accueil guident la recherche.
+एक क्लिक काफ़ी है। Loucetios DCS चलाता है, एक छोटे दृश्य पर ग्राफ़िक्स विकल्प आज़माता है, काम के विकल्प रखता है, DCS बंद करता है और नतीजा लागू करता है। खोज होम की प्रोफ़ाइल और लक्ष्य के हिसाब से होती है।
+
+Vos options actuelles sont déjà les meilleures pour ce profil : {0} images/s dans la scène de test.
+इस प्रोफ़ाइल के लिए आपके मौजूदा विकल्प पहले से सबसे अच्छे हैं: टेस्ट दृश्य में {0} FPS।
+
+{0} réglage(s) appliqué(s). Scène de test : {1} images/s avant, {2} après. « Annuler la dernière application » remet vos options.
+{0} सेटिंग लागू हुईं। टेस्ट दृश्य: पहले {1} FPS, बाद में {2}। "पिछला बदलाव वापस लें" से आपके विकल्प वापस आ जाएँगे।

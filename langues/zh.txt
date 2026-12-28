@@ -850,8 +850,8 @@ Vos réglages correspondent déjà à ce profil
 , dont {0} à fort impact
 ，其中 {0} 项影响较大
 
-DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».
-DCS {0}。在您点击“优化 DCS”之前，不会更改任何内容。
+DCS {0}. Rien n'est modifié sans un clic de votre part.
+DCS {0}。未经您点击，不会更改任何内容。
 
 Lecture des réglages DCS impossible
 无法读取 DCS 设置
@@ -1596,3 +1596,132 @@ Carte lourde
 
 Langue
 语言
+
+ Encore {0} min environ.
+大约还需 {0} 分钟。
+
+ La vitesse du PC a varié pendant le test : fermez les autres logiciels et recommencez pour un résultat plus sûr.
+测试期间电脑速度有波动：请关闭其他软件后重试，以获得更可靠的结果。
+
+ Vos options d'origine sont remises en place.
+您原来的选项已恢复。
+
+Arrêter l'auto-test
+停止自动测试
+
+Auto-test
+自动测试
+
+Auto-test arrêté. Vos options d'origine sont remises en place.
+自动测试已停止。您原来的选项已恢复。
+
+Auto-test.
+自动测试。
+
+Changé
+已更改
+
+Chargement de la scène...
+正在加载场景...
+
+Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
+大约需要 20 到 40 分钟。测试期间请勿操作电脑。DCS 必须能自动登录，不要求输入密码。
+
+DCS a refusé un réglage de l'auto-test ({0}).
+DCS 拒绝了自动测试的一项设置（{0}）。
+
+DCS atteint déjà la limite du test ({0} images/s). Vos options sont gardées.
+DCS 已达到测试上限（{0} 帧/秒）。您的选项保持不变。
+
+DCS démarre. Ne touchez pas au PC.
+DCS 正在启动。请勿操作电脑。
+
+DCS est réglé pour démarrer en administrateur. Retirez ce réglage dans les propriétés de DCS.exe, puis recommencez.
+DCS 被设为以管理员身份启动。请在 DCS.exe 的属性中取消该设置，然后重试。
+
+DCS n'a pas pu ouvrir la scène de l'auto-test.
+DCS 无法打开自动测试场景。
+
+DCS n'a pas suivi la caméra de l'auto-test.
+DCS 没有跟随自动测试的镜头。
+
+DCS n'est pas arrivé à son menu. Vérifiez qu'il se connecte seul et n'affiche aucun message, puis recommencez.
+DCS 没有进入主菜单。请确认它能自动登录且没有弹出消息，然后重试。
+
+DCS ne s'est pas fermé seul. Fermez-le : vos options seront alors remises en place.
+DCS 没有自动关闭。请关闭它，之后您的选项会恢复。
+
+DCS s'est fermé pendant l'auto-test.
+DCS 在自动测试期间关闭了。
+
+Décision
+结论
+
+Effet mesuré
+实测效果
+
+Essai
+试验
+
+Essai suivant...
+下一次试验...
+
+Essai {0} sur {1}.
+第 {0} 次试验，共 {1} 次。
+
+Fermeture de DCS...
+正在关闭 DCS...
+
+Inchangé
+未更改
+
+L'auto-test est en cours. Si vous fermez Loucetios, DCS se fermera seul et vos options d'origine seront remises en place au prochain lancement de Loucetios.
+自动测试正在进行。如果关闭 Loucetios，DCS 会自动关闭，您原来的选项将在下次启动 Loucetios 时恢复。
+
+L'auto-test n'a pas abouti : {0}
+自动测试未完成：{0}
+
+L'auto-test ne répond plus.
+自动测试没有响应。
+
+L'auto-test s'est arrêté dans DCS ({0}).
+自动测试在 DCS 中停止（{0}）。
+
+L'auto-test se fait sur écran. Choisissez « Sur écran » sur l'accueil.
+自动测试在屏幕上进行。请在主页选择“屏幕”。
+
+L'auto-test utilise la carte gratuite Caucasus, qui n'est pas installée.
+自动测试使用免费的 Caucasus 地图，但该地图未安装。
+
+La mesure est trop courte ou DCS est resté bloqué.
+测量时间太短，或 DCS 卡住了。
+
+Lancer l'auto-test
+开始自动测试
+
+Le dernier auto-test avait été interrompu. Vos options d'origine sont remises en place.
+上次自动测试被中断。您原来的选项已恢复。
+
+Mesure au-dessus de la ville...
+正在城市上空测量...
+
+Mesure dans les nuages...
+正在云层中测量...
+
+Mesure sur l'aérodrome...
+正在机场测量...
+
+Ouvrez Steam, puis recommencez.
+请打开 Steam，然后重试。
+
+Un auto-test précédent n'est pas terminé. Fermez DCS, puis relancez Loucetios.
+上一次自动测试尚未结束。请关闭 DCS，然后重新启动 Loucetios。
+
+Un clic suffit. Loucetios lance DCS, essaie les options graphiques sur une courte scène, garde celles qui comptent, ferme DCS et applique le résultat. Le profil et l'objectif de l'accueil guident la recherche.
+只需点击一次。Loucetios 会启动 DCS，在一个短场景中试验图形选项，保留有效的选项，关闭 DCS 并应用结果。搜索以主页上的配置和目标为准。
+
+Vos options actuelles sont déjà les meilleures pour ce profil : {0} images/s dans la scène de test.
+对于此配置，您当前的选项已是最佳：测试场景为 {0} 帧/秒。
+
+{0} réglage(s) appliqué(s). Scène de test : {1} images/s avant, {2} après. « Annuler la dernière application » remet vos options.
+已应用 {0} 项设置。测试场景：之前 {1} 帧/秒，之后 {2} 帧/秒。“撤销上次更改”可恢复您的选项。

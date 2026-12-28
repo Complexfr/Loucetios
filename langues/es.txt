@@ -850,8 +850,8 @@ Sus ajustes ya corresponden a este perfil
 , dont {0} à fort impact
 , {0} de alto impacto
 
-DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».
-DCS {0}. No se modifica nada hasta que haga clic en «Optimizar DCS».
+DCS {0}. Rien n'est modifié sans un clic de votre part.
+DCS {0}. No se cambia nada sin un clic suyo.
 
 Lecture des réglages DCS impossible
 No se pueden leer los ajustes de DCS
@@ -1596,3 +1596,132 @@ Mapa pesado
 
 Langue
 Idioma
+
+ Encore {0} min environ.
+ Quedan unos {0} min.
+
+ La vitesse du PC a varié pendant le test : fermez les autres logiciels et recommencez pour un résultat plus sûr.
+ La velocidad del PC varió durante la prueba: cierre los demás programas y repítala para un resultado más fiable.
+
+ Vos options d'origine sont remises en place.
+ Se han restablecido sus opciones originales.
+
+Arrêter l'auto-test
+Detener la autoprueba
+
+Auto-test
+Autoprueba
+
+Auto-test arrêté. Vos options d'origine sont remises en place.
+Autoprueba detenida. Se han restablecido sus opciones originales.
+
+Auto-test.
+Autoprueba.
+
+Changé
+Cambiado
+
+Chargement de la scène...
+Cargando la escena...
+
+Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
+Calcule entre 20 y 40 minutos. No toque el PC durante la prueba. DCS debe iniciar sesión solo, sin pedir contraseña.
+
+DCS a refusé un réglage de l'auto-test ({0}).
+DCS rechazó un ajuste de la autoprueba ({0}).
+
+DCS atteint déjà la limite du test ({0} images/s). Vos options sont gardées.
+DCS ya alcanza el límite de la prueba ({0} FPS). Se conservan sus opciones.
+
+DCS démarre. Ne touchez pas au PC.
+DCS se está iniciando. No toque el PC.
+
+DCS est réglé pour démarrer en administrateur. Retirez ce réglage dans les propriétés de DCS.exe, puis recommencez.
+DCS está configurado para iniciarse como administrador. Quite ese ajuste en las propiedades de DCS.exe y repita.
+
+DCS n'a pas pu ouvrir la scène de l'auto-test.
+DCS no pudo abrir la escena de la autoprueba.
+
+DCS n'a pas suivi la caméra de l'auto-test.
+DCS no siguió la cámara de la autoprueba.
+
+DCS n'est pas arrivé à son menu. Vérifiez qu'il se connecte seul et n'affiche aucun message, puis recommencez.
+DCS no llegó a su menú. Compruebe que inicia sesión solo y no muestra ningún mensaje, y repita.
+
+DCS ne s'est pas fermé seul. Fermez-le : vos options seront alors remises en place.
+DCS no se cerró solo. Ciérrelo: entonces se restablecerán sus opciones.
+
+DCS s'est fermé pendant l'auto-test.
+DCS se cerró durante la autoprueba.
+
+Décision
+Decisión
+
+Effet mesuré
+Efecto medido
+
+Essai
+Prueba
+
+Essai suivant...
+Siguiente prueba...
+
+Essai {0} sur {1}.
+Prueba {0} de {1}.
+
+Fermeture de DCS...
+Cerrando DCS...
+
+Inchangé
+Sin cambios
+
+L'auto-test est en cours. Si vous fermez Loucetios, DCS se fermera seul et vos options d'origine seront remises en place au prochain lancement de Loucetios.
+La autoprueba está en curso. Si cierra Loucetios, DCS se cerrará solo y sus opciones originales se restablecerán la próxima vez que inicie Loucetios.
+
+L'auto-test n'a pas abouti : {0}
+La autoprueba no terminó: {0}
+
+L'auto-test ne répond plus.
+La autoprueba no responde.
+
+L'auto-test s'est arrêté dans DCS ({0}).
+La autoprueba se detuvo en DCS ({0}).
+
+L'auto-test se fait sur écran. Choisissez « Sur écran » sur l'accueil.
+La autoprueba se hace en pantalla. Elija «En pantalla» en Inicio.
+
+L'auto-test utilise la carte gratuite Caucasus, qui n'est pas installée.
+La autoprueba usa el mapa gratuito Caucasus, que no está instalado.
+
+La mesure est trop courte ou DCS est resté bloqué.
+La medición es demasiado corta o DCS se bloqueó.
+
+Lancer l'auto-test
+Iniciar la autoprueba
+
+Le dernier auto-test avait été interrompu. Vos options d'origine sont remises en place.
+La última autoprueba se interrumpió. Se han restablecido sus opciones originales.
+
+Mesure au-dessus de la ville...
+Midiendo sobre la ciudad...
+
+Mesure dans les nuages...
+Midiendo entre las nubes...
+
+Mesure sur l'aérodrome...
+Midiendo en el aeródromo...
+
+Ouvrez Steam, puis recommencez.
+Abra Steam y repita.
+
+Un auto-test précédent n'est pas terminé. Fermez DCS, puis relancez Loucetios.
+Una autoprueba anterior no ha terminado. Cierre DCS y reinicie Loucetios.
+
+Un clic suffit. Loucetios lance DCS, essaie les options graphiques sur une courte scène, garde celles qui comptent, ferme DCS et applique le résultat. Le profil et l'objectif de l'accueil guident la recherche.
+Basta un clic. Loucetios inicia DCS, prueba las opciones gráficas en una escena corta, conserva las que importan, cierra DCS y aplica el resultado. El perfil y el objetivo de Inicio guían la búsqueda.
+
+Vos options actuelles sont déjà les meilleures pour ce profil : {0} images/s dans la scène de test.
+Sus opciones actuales ya son las mejores para este perfil: {0} FPS en la escena de prueba.
+
+{0} réglage(s) appliqué(s). Scène de test : {1} images/s avant, {2} après. « Annuler la dernière application » remet vos options.
+Ajustes aplicados: {0}. Escena de prueba: {1} FPS antes, {2} después. «Deshacer el último cambio» restablece sus opciones.

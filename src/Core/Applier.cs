@@ -114,6 +114,14 @@ namespace Loucetios.Core
             }
         }
 
+        /// <summary>Écrit des valeurs sans créer de sauvegarde : l'auto-test garde lui-même les valeurs d'origine.</summary>
+        public void Overwrite(Dictionary<string, string> values)
+        {
+            var options = LuaOptions.Load(_dcs.OptionsPath);
+            var known = values.Where(v => options.Get(v.Key) != null && !LuaValue.Same(options.Get(v.Key), v.Value)).ToDictionary(v => v.Key, v => v.Value);
+            if (known.Count > 0) WriteOptions(options, known);
+        }
+
         void WriteOptions(LuaOptions options, Dictionary<string, string> changes)
         {
             string path = _dcs.OptionsPath;

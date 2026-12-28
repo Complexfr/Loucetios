@@ -56,6 +56,8 @@ namespace Loucetios.UI
             _backup = Action(T("Sauvegarder commandes et réglages"), false, Backup);
             _restore = Action(T("Restaurer une sauvegarde"), false, RestoreBackup);
             _repair = Action(T("Réparer DCS"), false, Repair);
+            _auto = Action(T("Lancer l'auto-test"), true, StartAuto);
+            _stopAuto = Action(T("Arrêter l'auto-test"), false, () => { if (_run == null) return; _run.Cancel(); _stopAuto.Enabled = false; });
         }
 
         Control TargetBox()
@@ -127,6 +129,8 @@ namespace Loucetios.UI
             _flightPower.Checked = true;
             _pages[FlightPage] = Fill(new Control[] { _flightText, _flightPower, _flightPriority, _apps, Below(_fly, _refreshApps) }, _apps);
 
+            _pages[AutoPage] = BuildAuto();
+
             _pages[Scripts] = Fill(new Control[]
             {
                 Caption(T("Un script en pause n'est plus chargé par DCS. Le logiciel concerné ne reçoit alors plus les données du vol."), Body, Muted), _scripts, Below(_toggleScript, _measureScripts),
@@ -144,6 +148,7 @@ namespace Loucetios.UI
             FormClosing += (s, e) =>
             {
                 if (_flying != null && !Confirm(T("DCS tourne encore en mode vol. Si vous fermez Loucetios, vos logiciels et le mode d'alimentation seront remis en place au prochain lancement."))) { e.Cancel = true; return; }
+                if (_testing != null && !Confirm(T("L'auto-test est en cours. Si vous fermez Loucetios, DCS se fermera seul et vos options d'origine seront remises en place au prochain lancement de Loucetios."))) { e.Cancel = true; return; }
                 _clock.Stop();
                 if (_monitor != null) _monitor.Dispose();
             };
@@ -178,6 +183,7 @@ namespace Loucetios.UI
         void RefreshPages()
         {
             DisablePages();
+            RefreshAuto();
             if (!Ready) return;
             _loading = true;
             try

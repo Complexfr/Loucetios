@@ -36,6 +36,11 @@ namespace Loucetios.Windows
             return s;
         }
 
+        [DllImport("kernel32.dll")] static extern uint SetThreadExecutionState(uint flags);
+
+        /// <summary>Empêche la mise en veille du PC et de l'écran tant que le fil appelant ne l'a pas de nouveau permise.</summary>
+        public static void StayAwake(bool on) { SetThreadExecutionState(on ? 0x80000003 : 0x80000000); }
+
         public static Guid ActiveScheme()
         {
             IntPtr p;

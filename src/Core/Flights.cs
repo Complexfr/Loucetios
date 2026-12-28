@@ -67,7 +67,7 @@ namespace Loucetios.Core
                 try
                 {
                     var flight = Read(f, UserFiles.SharedLines(f));
-                    if (flight != null) list.Add(flight);
+                    if (flight != null && flight.Mission.IndexOf(AutoFiles.Mission, StringComparison.OrdinalIgnoreCase) < 0) list.Add(flight);
                 }
                 catch (IOException) { } catch (UnauthorizedAccessException) { }
             }

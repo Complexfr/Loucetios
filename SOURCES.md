@@ -50,3 +50,12 @@ Consultées le 27 décembre 2026.
 - La charge en VR, comptée comme 8 millions de pixels quel que soit le casque.
 
 Des mesures sur de vrais PC sont nécessaires pour les ajuster.
+
+## Auto-test
+
+| Source | Ce qu'elle établit |
+|---|---|
+| `MissionEditor\modules\Options\Data.lua` (DCS 2.9.34) | Le menu et le lanceur relisent `options.lua` avant de le réécrire |
+| [DCS Graphics Optimizer](https://github.com/Fox3Luck/DCS-Graphics-Optimizer) | `optionsEditor.setOption` dans DCS, effet au chargement de la scène suivante, distance de visibilité comprise, options `--no-launcher` et `--force_disable_VR`, scène et caméra |
+| [dcsctl](https://github.com/Rolln-dev/dcsctl-public) | `DCS.startMission` et `DCS.stopMission` depuis le menu, `UpdateManager` |
+| [OpsDCS](https://github.com/pschiel/opsdcs) | Briefing affiché au départ d'une mission solo, vue libre |

@@ -1,5 +1,13 @@
 # Changelog de Loucetios
 
+## 0.5 (28 décembre 2026)
+
+- Nouvelle page « Auto-test ». En un clic, Loucetios lance DCS, essaie jusqu'à 15 réglages graphiques sur une courte scène, garde ceux qui comptent, ferme DCS et applique le résultat.
+- Un réglage qui ne fait rien gagner sur votre PC n'est pas baissé.
+- Le profil et l'objectif de l'accueil guident la recherche. Qualité et Équilibré peuvent aussi relever des réglages si votre PC a de la marge.
+- Le bouton « Arrêter l'auto-test » et une coupure remettent vos options d'origine.
+- Limites : écran seulement, pas de VR. Les textures, la définition et les réglages du cockpit ne sont pas testés.
+
 ## 0.4 (28 décembre 2026)
 
 - Cinq langues en plus du français : anglais, chinois simplifié, hindi, espagnol et arabe. Le choix se fait en bas à gauche.

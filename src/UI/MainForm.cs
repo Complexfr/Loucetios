@@ -16,7 +16,7 @@ namespace Loucetios.UI
 {
     public sealed partial class MainForm : Form
     {
-        const int Home = 0, Settings = 1, Measures = 2, FlightPage = 3, Presets = 4, Scripts = 5, Pc = 6, CarePage = 7;
+        const int Home = 0, Settings = 1, AutoPage = 2, Measures = 3, FlightPage = 4, Presets = 5, Scripts = 6, Pc = 7, CarePage = 8;
 
         static readonly Color Back = Theme.Back, Surface = Theme.Surface, Line = Theme.Line, Ink = Theme.Ink, Muted = Theme.Muted, Accent = Theme.Accent;
         static Font Body { get { return Theme.Body; } }
@@ -26,7 +26,7 @@ namespace Loucetios.UI
         readonly Label _headline = Caption("", Theme.Heading, Ink), _summary = Caption("", Body, Muted), _status = Caption("", Body, Muted), _pcHint = Caption("", Body, Muted), _dcsCaption = Caption(T("Dossier DCS"), Body, Muted);
         readonly ComboBox _dcs = new ComboBox(), _language = new ComboBox();
         readonly Choice[] _profiles, _usages, _views;
-        readonly Control[] _pages = new Control[8];
+        readonly Control[] _pages = new Control[9];
         readonly DataGridView _settings = Grid(), _findings = Grid(), _presets = Grid();
         readonly Button _apply, _undo, _cache, _report, _rescan, _all, _none, _seeSettings, _seePc;
         readonly Button _saveCurrent, _saveProposal, _load, _rename, _delete, _import, _export;
@@ -61,7 +61,7 @@ namespace Loucetios.UI
                 new Choice(T("Qualité"), T("La plus belle image que votre PC peut suivre."))
             };
             _usages = new[] { new Choice(T("Sur écran")), new Choice(T("En VR")) };
-            _views = new[] { new Choice(T("Accueil"), null, true), new Choice(T("Réglages DCS"), null, true), new Choice(T("Mesures"), null, true), new Choice(T("Mode vol"), null, true), new Choice(T("Mes presets"), null, true), new Choice(T("Scripts et mods"), null, true), new Choice(T("PC et Windows"), null, true), new Choice(T("Entretien"), null, true) };
+            _views = new[] { new Choice(T("Accueil"), null, true), new Choice(T("Réglages DCS"), null, true), new Choice(T("Auto-test"), null, true), new Choice(T("Mesures"), null, true), new Choice(T("Mode vol"), null, true), new Choice(T("Mes presets"), null, true), new Choice(T("Scripts et mods"), null, true), new Choice(T("PC et Windows"), null, true), new Choice(T("Entretien"), null, true) };
             _profiles[0].Checked = _usages[0].Checked = _views[Home].Checked = true;
 
             _apply = Action(T("Optimiser DCS"), true, Apply);
@@ -334,6 +334,7 @@ namespace Loucetios.UI
                 if (_dcs.Items.Count > 0) _dcs.SelectedIndex = 0;
                 _loading = false;
                 _dcs.Visible = _dcsCaption.Visible = _dcs.Items.Count > 1;
+                RecoverAuto();
                 DetectUsage();
                 Analyse();
             };
@@ -398,7 +399,7 @@ namespace Loucetios.UI
                         int i = _settings.Rows.Add(r.Selected, r.Label, r.CurrentText, r.ProposedText, Report.ImpactName(r.Impact), r.Reason);
                         _settings.Rows[i].Tag = r;
                     }
-                    status = T("DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».", Dcs.Version);
+                    status = T("DCS {0}. Rien n'est modifié sans un clic de votre part.", Dcs.Version);
                 }
             }
             catch (Exception e) { _headline.Text = T("Lecture des réglages DCS impossible"); _summary.Text = e.Message; }
@@ -435,7 +436,7 @@ namespace Loucetios.UI
             int view = Array.FindIndex(_views, r => r.Checked);
             for (int i = 0; i < _pages.Length; i++) _pages[i].Visible = i == view;
             _apply.Visible = view == Home || view == Settings;
-            _undo.Visible = view == Home || view == Settings || view == Presets;
+            _undo.Visible = view == Home || view == Settings || view == Presets || view == AutoPage;
         }
 
         void CheckAll(bool on)

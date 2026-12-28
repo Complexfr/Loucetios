@@ -850,8 +850,8 @@ Vos réglages correspondent déjà à ce profil
 , dont {0} à fort impact
 ، منها {0} بأثر قوي
 
-DCS {0}. Rien n'est modifié tant que vous ne cliquez pas sur « Optimiser DCS ».
-DCS {0}. لا يتغير شيء حتى تنقر «تحسين DCS».
+DCS {0}. Rien n'est modifié sans un clic de votre part.
+DCS {0}. لا يتغيّر شيء دون نقرة منك.
 
 Lecture des réglages DCS impossible
 تعذرت قراءة إعدادات DCS
@@ -1596,3 +1596,132 @@ Carte lourde
 
 Langue
 اللغة
+
+ Encore {0} min environ.
+ يتبقى نحو {0} دقيقة.
+
+ La vitesse du PC a varié pendant le test : fermez les autres logiciels et recommencez pour un résultat plus sûr.
+ تغيّرت سرعة الحاسوب أثناء الاختبار: أغلق البرامج الأخرى وأعد المحاولة للحصول على نتيجة أدق.
+
+ Vos options d'origine sont remises en place.
+ أُعيدت خياراتك الأصلية.
+
+Arrêter l'auto-test
+إيقاف الاختبار التلقائي
+
+Auto-test
+الاختبار التلقائي
+
+Auto-test arrêté. Vos options d'origine sont remises en place.
+أُوقف الاختبار التلقائي. أُعيدت خياراتك الأصلية.
+
+Auto-test.
+الاختبار التلقائي.
+
+Changé
+تغيّر
+
+Chargement de la scène...
+جارٍ تحميل المشهد...
+
+Comptez environ 20 à 40 minutes. Ne touchez pas au PC pendant le test. DCS doit se connecter seul, sans demander de mot de passe.
+يستغرق ذلك نحو 20 إلى 40 دقيقة. لا تلمس الحاسوب أثناء الاختبار. يجب أن يسجّل DCS الدخول وحده دون طلب كلمة مرور.
+
+DCS a refusé un réglage de l'auto-test ({0}).
+رفض DCS إعدادًا من الاختبار التلقائي ({0}).
+
+DCS atteint déjà la limite du test ({0} images/s). Vos options sont gardées.
+بلغ DCS حد الاختبار بالفعل ({0} إطارًا/ث). تبقى خياراتك كما هي.
+
+DCS démarre. Ne touchez pas au PC.
+يبدأ DCS الآن. لا تلمس الحاسوب.
+
+DCS est réglé pour démarrer en administrateur. Retirez ce réglage dans les propriétés de DCS.exe, puis recommencez.
+ضُبط DCS ليعمل كمسؤول. أزل هذا الإعداد من خصائص DCS.exe ثم أعد المحاولة.
+
+DCS n'a pas pu ouvrir la scène de l'auto-test.
+تعذّر على DCS فتح مشهد الاختبار التلقائي.
+
+DCS n'a pas suivi la caméra de l'auto-test.
+لم يتبع DCS كاميرا الاختبار التلقائي.
+
+DCS n'est pas arrivé à son menu. Vérifiez qu'il se connecte seul et n'affiche aucun message, puis recommencez.
+لم يصل DCS إلى قائمته. تأكد من أنه يسجّل الدخول وحده ولا يعرض أي رسالة، ثم أعد المحاولة.
+
+DCS ne s'est pas fermé seul. Fermez-le : vos options seront alors remises en place.
+لم يُغلق DCS وحده. أغلقه، وستُعاد خياراتك بعدها.
+
+DCS s'est fermé pendant l'auto-test.
+أُغلق DCS أثناء الاختبار التلقائي.
+
+Décision
+القرار
+
+Effet mesuré
+الأثر المقيس
+
+Essai
+التجربة
+
+Essai suivant...
+التجربة التالية...
+
+Essai {0} sur {1}.
+التجربة {0} من {1}.
+
+Fermeture de DCS...
+جارٍ إغلاق DCS...
+
+Inchangé
+لم يتغيّر
+
+L'auto-test est en cours. Si vous fermez Loucetios, DCS se fermera seul et vos options d'origine seront remises en place au prochain lancement de Loucetios.
+الاختبار التلقائي قيد التشغيل. إذا أغلقت Loucetios فسيُغلق DCS وحده، وستُعاد خياراتك الأصلية عند تشغيل Loucetios في المرة القادمة.
+
+L'auto-test n'a pas abouti : {0}
+لم يكتمل الاختبار التلقائي: {0}
+
+L'auto-test ne répond plus.
+لا يستجيب الاختبار التلقائي.
+
+L'auto-test s'est arrêté dans DCS ({0}).
+توقف الاختبار التلقائي داخل DCS ({0}).
+
+L'auto-test se fait sur écran. Choisissez « Sur écran » sur l'accueil.
+يُجرى الاختبار التلقائي على الشاشة. اختر «على الشاشة» في الرئيسية.
+
+L'auto-test utilise la carte gratuite Caucasus, qui n'est pas installée.
+يستخدم الاختبار التلقائي خريطة Caucasus المجانية، وهي غير مثبتة.
+
+La mesure est trop courte ou DCS est resté bloqué.
+القياس قصير جدًا أو تجمّد DCS.
+
+Lancer l'auto-test
+بدء الاختبار التلقائي
+
+Le dernier auto-test avait été interrompu. Vos options d'origine sont remises en place.
+قُطع الاختبار التلقائي الأخير. أُعيدت خياراتك الأصلية.
+
+Mesure au-dessus de la ville...
+جارٍ القياس فوق المدينة...
+
+Mesure dans les nuages...
+جارٍ القياس بين الغيوم...
+
+Mesure sur l'aérodrome...
+جارٍ القياس في المطار...
+
+Ouvrez Steam, puis recommencez.
+افتح Steam ثم أعد المحاولة.
+
+Un auto-test précédent n'est pas terminé. Fermez DCS, puis relancez Loucetios.
+لم ينتهِ اختبار تلقائي سابق. أغلق DCS ثم أعد تشغيل Loucetios.
+
+Un clic suffit. Loucetios lance DCS, essaie les options graphiques sur une courte scène, garde celles qui comptent, ferme DCS et applique le résultat. Le profil et l'objectif de l'accueil guident la recherche.
+تكفي نقرة واحدة. يشغّل Loucetios لعبة DCS، ويجرّب خيارات الرسوم في مشهد قصير، ويحتفظ بما يهم منها، ثم يغلق DCS ويطبّق النتيجة. يوجّه البحثَ الملفُ والهدفُ المختاران في الرئيسية.
+
+Vos options actuelles sont déjà les meilleures pour ce profil : {0} images/s dans la scène de test.
+خياراتك الحالية هي الأفضل بالفعل لهذا الملف: {0} إطارًا/ث في مشهد الاختبار.
+
+{0} réglage(s) appliqué(s). Scène de test : {1} images/s avant, {2} après. « Annuler la dernière application » remet vos options.
+الإعدادات المطبقة: {0}. مشهد الاختبار: {1} إطارًا/ث قبل، و{2} بعد. «التراجع عن آخر تغيير» يعيد خياراتك.
