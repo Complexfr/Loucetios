@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/logo.png" width="140" alt="Logo de Loucetios"></p>
 
+<p align="center"><b>Français</b> · <a href="README.en.md">English</a> · <a href="README.es.md">Español</a></p>
+
 # Loucetios
 
 Loucetios est un programme Windows gratuit qui cherche les meilleurs réglages de DCS World pour votre PC. Il analyse le matériel, les options du jeu et les fichiers installés, puis propose une configuration adaptée. Rien n'est modifié tant que vous ne l'avez pas demandé.
@@ -9,8 +11,6 @@ Il n'écrit jamais dans le dossier d'installation de DCS, pour rester compatible
 ![Accueil de Loucetios](docs/accueil.png)
 
 *Captures réalisées avec un PC et des vols d'exemple. Les chiffres affichés ne sont pas un gain annoncé.*
-
-*Loucetios is a free Windows program that finds the best DCS World settings for your PC without touching the game installation. It is available in French, English, Simplified Chinese, Hindi, Spanish and Arabic.*
 
 ## Sommaire
 
@@ -139,7 +139,7 @@ Loucetios ne demande jamais les droits administrateur. Après confirmation, il p
 
 ## Limites
 
-- Les niveaux de carte graphique et de processeur de l'accueil sont estimés d'après leur nom. Seule la page « Mesures » contient des mesures.
+- Les niveaux de carte graphique et de processeur de l'accueil sont estimés d'après leur nom. Seules les pages « Mesures » et « Auto-test » contiennent des mesures.
 - La température du processeur n'est pas lue : cela demande un pilote système.
 - Loucetios ne change pas les cœurs utilisés par DCS, qui les répartit déjà lui-même.
 - La définition du casque VR n'est pas détectée.
