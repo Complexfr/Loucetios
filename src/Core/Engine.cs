@@ -206,11 +206,13 @@ namespace Loucetios.Core
             if (pc.VramGb > 0)
             {
                 double v = pc.VramGb - (vr ? 3 : 0);
-                string tex = v < 5.5 ? "0" : v < 9.5 ? (p == 0 || v < 7.5 ? "1" : "2") : "2";
+                // 12 Go : 11,4 Go occupés mesurés sur Syrie en multijoueur, textures au maximum.
+                bool tight = v < (p == 0 ? 13 : 9.5);
+                string tex = v < 5.5 ? "0" : tight && (p == 0 || v < 7.5) ? "1" : "2";
                 Rank(x, "graphics.textures", tex, Impact.Medium, T("{0} Go de mémoire vidéo. Quand elle déborde, DCS saccade.", Math.Round(pc.VramGb)));
-                string terrain = LuaValue.String(v < 9.5 ? "min" : "max");
+                string terrain = LuaValue.String(tight ? "min" : "max");
                 string now = x.Options.Get("graphics.terrainTextures");
-                if (now != null && !LuaValue.Same(now, terrain) && !(p == 0 && v >= 9.5))
+                if (now != null && !LuaValue.Same(now, terrain) && !(p == 0 && !tight))
                     Force(x, "graphics.terrainTextures", terrain, Impact.Medium, T("{0} Go de mémoire vidéo. Quand elle déborde, DCS saccade.", Math.Round(pc.VramGb)));
             }
             if (pc.RamGb > 0)

@@ -1,5 +1,9 @@
 # Changelog de Loucetios
 
+## 0.6.2 (28 décembre 2026)
+
+- Correction : avec une carte graphique de 12 Go ou moins, le profil Performances laissait les textures au maximum. Il propose maintenant « Textures » sur Moyen et « Textures du terrain » sur Bas, pour ne pas remplir la mémoire.
+
 ## 0.6.1 (28 décembre 2026)
 
 - Correction : en profil Qualité ou Équilibré, l'auto-test court relevait des réglages d'après une scène calme, qui ne montre pas leur coût en multijoueur. Il ne relève plus rien.

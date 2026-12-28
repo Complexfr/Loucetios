@@ -61,6 +61,14 @@ static class Tests
             Pc("Intel(R) Core(TM) Ultra 7 265K", 20, "Intel(R) Arc(TM) B580 Graphics", 12, 32, 2560, 1440, 165),
             Pc("CPU inconnu", 6, "Carte inconnue", 8, 32), Pc("", 0, "", 0, 0, 0, 0, 0)
         };
+        foreach (var pc in pcs.Take(2))
+        {
+            var src = LuaOptions.FromText(text);
+            src.Set("graphics.textures", "2"); src.Set("graphics.terrainTextures", "\"max\"");
+            var a = Engine.Analyse(pc, src, schema, Profile.Performance, default(Usage));
+            bool lower = a.Items.Any(r => r.Key == "graphics.textures" && r.Proposed == "1") && a.Items.Any(r => r.Key == "graphics.terrainTextures" && r.Proposed == "\"min\"");
+            Ok(lower == (pc.VramGb == 12), pc.GpuName + " : Performances allège les textures jusqu'à 12 Go");
+        }
         foreach (var pc in pcs)
             foreach (Usage u in Enum.GetValues(typeof(Usage)))
                 foreach (Profile p in Enum.GetValues(typeof(Profile)))
