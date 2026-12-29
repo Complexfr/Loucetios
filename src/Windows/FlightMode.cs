@@ -53,8 +53,11 @@ namespace Loucetios.Windows
         public void Run(DcsInstall dcs, List<string> close, bool power, bool priority, Action<string> tell)
         {
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(_state));
-            var closed = new List<string>();
-            string oldPower = power ? Tweaks.Power() : "";
+            // Une session coupée n'a pas encore été remise en place : garder son état d'origine, pas l'état actuel.
+            var closed = Pending ? File.ReadAllLines(_state).ToList() : new List<string>();
+            string oldPower = closed.Count > 0 ? closed[0] : "";
+            if (closed.Count > 0) closed.RemoveAt(0);
+            if (oldPower == "" && power) oldPower = Tweaks.Power();
             Save(oldPower, closed);
             try
             {
@@ -62,7 +65,7 @@ namespace Loucetios.Windows
                 foreach (string path in close)
                 {
                     tell(T("Fermeture de {0}...", System.IO.Path.GetFileNameWithoutExtension(path)));
-                    if (Close(path)) { closed.Add(path); Save(oldPower, closed); } else kept.Add(System.IO.Path.GetFileNameWithoutExtension(path));
+                    if (Close(path)) { if (!closed.Contains(path)) closed.Add(path); Save(oldPower, closed); } else kept.Add(System.IO.Path.GetFileNameWithoutExtension(path));
                 }
                 if (power) Tweaks.BestPower();
                 Start(dcs);

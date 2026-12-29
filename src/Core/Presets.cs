@@ -33,7 +33,14 @@ namespace Loucetios.Core
         public static string CleanName(string name)
         {
             name = new string((name ?? "").Select(c => char.IsControl(c) ? ' ' : c).ToArray()).Trim();
-            return name.Length > MaxName ? name.Substring(0, MaxName).Trim() : name;
+            return Cut(name, MaxName).Trim();
+        }
+
+        /// <summary>Coupe un nom trop long sans couper un emoji en deux.</summary>
+        static string Cut(string s, int max)
+        {
+            if (s.Length <= max) return s;
+            return s.Substring(0, char.IsHighSurrogate(s[max - 1]) ? max - 1 : max);
         }
 
         /// <summary>Fichiers illisibles ignorés : un preset abîmé ne bloque pas les autres.</summary>
@@ -106,7 +113,7 @@ namespace Loucetios.Core
             for (int i = 2; Find(p.Name) != null; i++)
             {
                 string suffix = " (" + i + ")";
-                p.Name = (name.Length + suffix.Length > MaxName ? name.Substring(0, MaxName - suffix.Length) : name) + suffix;
+                p.Name = Cut(name, MaxName - suffix.Length) + suffix;
             }
             return Store(p);
         }
@@ -135,9 +142,12 @@ namespace Loucetios.Core
             code = new string((code ?? "").Where(c => !char.IsWhiteSpace(c)).ToArray());
             if (!code.StartsWith(CodePrefix, StringComparison.Ordinal)) throw new FormatException(T("Ce code n'est pas un preset de Loucetios."));
             string b = code.Substring(CodePrefix.Length).Replace('-', '+').Replace('_', '/');
+            byte[] packed;
+            try { packed = Convert.FromBase64String(b.PadRight((b.Length + 3) / 4 * 4, '=')); }
+            catch (FormatException) { throw new FormatException(T("Ce code est incomplet ou abîmé.")); }
             try
             {
-                using (var z = new DeflateStream(new MemoryStream(Convert.FromBase64String(b.PadRight((b.Length + 3) / 4 * 4, '='))), CompressionMode.Decompress))
+                using (var z = new DeflateStream(new MemoryStream(packed), CompressionMode.Decompress))
                 using (var m = new MemoryStream())
                 {
                     var buffer = new byte[8192];

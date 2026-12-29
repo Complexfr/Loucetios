@@ -21,6 +21,9 @@ namespace Loucetios.Core
         public static string Code { get; private set; } = "fr";
         public static bool RightToLeft { get { return Code == "ar"; } }
 
+        /// <summary>Traductions chargées, pour les tests.</summary>
+        public static IEnumerable<string> All { get { return _texts.Keys; } }
+
         public static string T(string text)
         {
             string t;

@@ -64,11 +64,12 @@ namespace Loucetios.Core
                 c = gen >= 7 ? 2 : gen == 5 ? 1 : 0;
                 if (x3d) c++;
             }
-            else if (Regex.IsMatch(n, @"Core Ultra", RegexOptions.IgnoreCase)) c = 2;
+            else if (Regex.IsMatch(n, @"Core Ultra|\bCore [3579] \d{3}|Ryzen AI", RegexOptions.IgnoreCase)) c = 2;
             else if ((m = Regex.Match(n, @"\bi[3579]-(\d{4,5})", RegexOptions.IgnoreCase)).Success)
             {
                 int model = int.Parse(m.Groups[1].Value);
-                int gen = model >= 10000 ? model / 1000 : model / 1000 == 1 ? 11 : model / 1000;
+                // i7-1355U : 13e génération. i7-9700 : 9e.
+                int gen = model >= 10000 ? model / 1000 : model / 1000 == 1 ? model / 100 : model / 1000;
                 c = gen >= 12 ? 2 : gen >= 10 ? 1 : 0;
             }
             if (c < 0) { estimated = true; c = 1; }

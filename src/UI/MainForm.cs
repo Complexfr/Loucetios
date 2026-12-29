@@ -391,7 +391,7 @@ namespace Loucetios.UI
                 else
                 {
                     _analysis = _result.Analyse(Dcs, CurrentProfile, CurrentUsage, Target);
-                    int strong = _analysis.Items.Count(r => r.Impact == Impact.High), n = _analysis.Items.Count(r => r.Selected);
+                    int strong = _analysis.Items.Count(r => r.Selected && r.Impact == Impact.High), n = _analysis.Items.Count(r => r.Selected);
                     _headline.Text = n == 0 ? T("Vos réglages correspondent déjà à ce profil") : (n == 1 ? T("1 réglage conseillé") : T("{0} réglages conseillés", n)) + (strong > 0 ? T(", dont {0} à fort impact", strong) : "");
                     _summary.Text = _analysis.Summary;
                     foreach (var r in _analysis.Items)
@@ -418,7 +418,6 @@ namespace Loucetios.UI
             _settings.ClearSelection();
             _findings.ClearSelection();
             int important = findings.Count(f => f.Severity >= Severity.Advice);
-            _views[Settings].Text = T("Réglages DCS ({0})", _analysis == null ? 0 : _analysis.Items.Count(r => r.Selected));
             _views[Pc].Text = T("PC et Windows ({0})", important);
             _pcHint.Text = important == 0 ? T("Rien d'urgent sur ce PC.") : important == 1 ? T("1 point à revoir. Rien ne change sans votre accord.") : T("{0} points à revoir. Rien ne change sans votre accord.", important);
             _seePc.Visible = important > 0;
@@ -447,6 +446,7 @@ namespace Loucetios.UI
         void RefreshButtons()
         {
             int n = _analysis == null ? 0 : _analysis.Items.Count(r => r.Selected);
+            _views[Settings].Text = T("Réglages DCS ({0})", n);
             _apply.Text = n == 0 ? T("Optimiser DCS") : n == 1 ? T("Optimiser DCS (1 réglage)") : T("Optimiser DCS ({0} réglages)", n);
             _all.Enabled = _none.Enabled = _analysis != null && _analysis.Items.Count > 0;
             _apply.Enabled = n > 0;

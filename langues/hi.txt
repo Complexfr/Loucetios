@@ -1758,3 +1758,9 @@ Scène calme
 
  Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
  इस शांत दृश्य में आपके पीसी में गुंजाइश है। सेटिंग सिर्फ़ पूरा टेस्ट बढ़ा सकता है।
+
+{0} a changé entre-temps : essai abandonné, votre valeur est gardée. 
+{0} इस बीच बदल गया: परीक्षण छोड़ दिया गया, आपका मान रखा गया है। 
+
+Sauvegarde|*.zip
+बैकअप|*.zip

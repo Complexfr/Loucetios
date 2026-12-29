@@ -96,7 +96,8 @@ namespace Loucetios.Core
         void Write(HashSet<string> off, bool measure)
         {
             string export = WithoutBlock(UserFiles.ReadText(Export));
-            if (!File.Exists(Export) || export.Trim().Length == 0) throw new InvalidOperationException(T("Aucun script d'export à gérer."));
+            // Le bloc de Loucetios doit pouvoir être retiré même s'il est tout ce qui reste du fichier.
+            if (!File.Exists(Export) || export.Trim().Length == 0 && !Linked) throw new InvalidOperationException(T("Aucun script d'export à gérer."));
             UserFiles.Check(_dcs, Export);
             UserFiles.Check(_dcs, Helper);
             if (off.Count == 0 && !measure)

@@ -47,6 +47,7 @@ static class Fenetre
             }
         }
         faults += AutoTests(images);
+        faults += Actions();
         Directory.Delete(_root, true);
         Console.WriteLine(faults + " élément(s) hors de la fenêtre");
         return faults == 0 ? 0 : 1;
@@ -102,11 +103,64 @@ static class Fenetre
         return faults;
     }
 
+    /// <summary>Boutons qui n'ouvrent aucune boîte de dialogue quand tout va bien, et reprise du mode vol après une coupure.</summary>
+    static int Actions()
+    {
+        int faults = 0;
+        Action<bool, string> ok = (good, what) => { Console.WriteLine((good ? "OK     " : "ÉCHEC  ") + what); if (!good) faults++; };
+        string saved = Path.Combine(_root, "Saved", "DCS"), options = Path.Combine(saved, "Config", "options.lua"), before = File.ReadAllText(options), trial = ScanResult.Data("essais.tsv");
+        Console.WriteLine("--- actions");
+        Languages.Use("fr");
+        // Une boîte de dialogue bloquerait la fenêtre : arrêter au lieu d'attendre.
+        using (new System.Threading.Timer(_ => { Console.WriteLine("ÉCHEC  une boîte de dialogue ou un blocage arrête les actions"); Environment.Exit(1); }, null, 90000, -1))
+        using (var form = new MainForm(Scan) { StartPosition = FormStartPosition.Manual, Location = new Point(0, 0), TopMost = true })
+        {
+            form.Show();
+            Wait(2500);
+            Field<RadioButton[]>(form, "_usages")[1].Checked = true;
+            Wait(300);
+            Field<Button>(form, "_apply").PerformClick();
+            Wait(500);
+            string headline = Field<Label>(form, "_headline").Text;
+            ok(headline == "Vos réglages correspondent déjà à ce profil", "VR, tout appliqué : " + headline);
+            Field<Button>(form, "_undo").PerformClick();
+            Wait(500);
+            ok(File.ReadAllText(options) == before, "annulation depuis la fenêtre");
+
+            // Le joueur a changé dans DCS le réglage en cours d'essai
+            File.WriteAllText(options, before.Replace("[\"water\"] = 2", "[\"water\"] = 1"));
+            Directory.CreateDirectory(Path.GetDirectoryName(trial));
+            File.WriteAllText(trial, "LOUCETIOS-ESSAIS 1\n40\t" + Clock.ToUnix(DateTime.Now.AddDays(-1)) + "\ngraphics.water\t2\t0\t0\tencours\ngraphics.clouds\t9\t0\t0\tattente\n");
+            Field<RadioButton[]>(form, "_views")[3].Checked = true;
+            Field<Button>(form, "_refreshFlights").PerformClick();
+            Wait(300);
+            Field<Button>(form, "_trial").PerformClick();
+            Wait(300);
+            ok(File.ReadAllText(trial).Contains("graphics.water\t2\t0\t0\tpasse"), "recherche guidée : réglage changé par le joueur passé");
+            File.WriteAllText(trial, File.ReadAllText(trial).Replace("\tpasse\r\ngraphics.clouds", "\tencours\r\ngraphics.clouds"));
+            Field<Button>(form, "_stopTrial").PerformClick();
+            Wait(300);
+            ok(!File.Exists(trial) && File.ReadAllText(options).Contains("[\"water\"] = 1"), "recherche guidée : s'arrête, valeur du joueur gardée");
+            File.WriteAllText(options, before);
+        }
+
+        string state = Path.Combine(_root, "mode-vol.txt"), power = Loucetios.Windows.Tweaks.Power();
+        try { Loucetios.Windows.Tweaks.BestPower(); }
+        catch (Exception e) { Console.WriteLine("Mode d'alimentation non testé ici : " + e.Message); return faults; }
+        Console.WriteLine("Alimentation : " + power + ", puis " + Loucetios.Windows.Tweaks.Power());
+        File.WriteAllText(state, power + "\n"); // session coupée : le mode d'origine est dans ce fichier
+        var mode = new Loucetios.Windows.FlightMode(state);
+        mode.Run(Scan().Dcs[0], new List<string>(), true, true, text => { });
+        ok(Loucetios.Windows.Tweaks.Power() == power && !mode.Pending, "mode vol après une coupure : mode d'alimentation d'origine remis");
+        return faults;
+    }
+
     /// <summary>Faux DCS : répond aux ordres comme le script de l'auto-test, avec un temps par image qui dépend des options.</summary>
     static int FakeDcs(string[] args)
     {
-        string saved = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Saved", args[args.Length - 1]));
+        string saved = args.Length == 0 ? "" : Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Saved", args[args.Length - 1]));
         string order = Path.Combine(saved, "Logs", "loucetios-autotest-ordre.txt"), result = Path.Combine(saved, "Logs", "loucetios-autotest-resultat.tsv"), hook = Path.Combine(saved, "Scripts", "Hooks", "loucetios_autotest.lua");
+        if (args.Length == 0) { System.Threading.Thread.Sleep(8000); return 0; } // lancé par le mode vol
         if (!args.Contains("--no-launcher") || !File.Exists(hook)) return 1;
         File.Delete(hook);
         var c = System.Globalization.CultureInfo.InvariantCulture;
@@ -197,12 +251,12 @@ static class Fenetre
             "graphics('visibRange'):combo({x:Value('Low'),x:Value('Medium'),x:Value('High'),x:Value('Ultra')})\n" +
             "graphics('civTraffic'):combo({x:Value(''),x:Value('low'),x:Value('high')})\ngraphics('sync'):checkbox()\n" +
             "graphics('forestDistanceFactor'):slider(Range(0.5, 1))\ngraphics('clutterMaxDistance'):slider(Range(0, 1500))\ngraphics('preloadRadius'):slider(Range(100, 150000))\n" +
-            "viewsCockpit('mirrors'):checkbox()\nviewsCockpit('avionicsMFDEveryFrame'):checkbox()\n");
+            "VR('openxr_quadView'):checkbox()\nviewsCockpit('mirrors'):checkbox()\nviewsCockpit('avionicsMFDEveryFrame'):checkbox()\n");
         string saved = Path.Combine("Saved", "DCS");
         Write(Path.Combine(saved, "Config", "options.lua"),
             "options = {\n\t[\"graphics\"] = {\n" + string.Concat(steps.Select(s => "\t\t[\"" + s + "\"] = " + (s == "flatTerrainShadows" ? 0 : s == "shadows" ? 4 : s == "clouds" || s == "LensEffects" ? 3 : s == "water" || s == "SSAO" || s == "heatBlr" || s == "textures" ? 2 : 1) + ",\n")) +
             "\t\t[\"visibRange\"] = \"Ultra\",\n\t\t[\"civTraffic\"] = \"high\",\n\t\t[\"sync\"] = true,\n\t\t[\"forestDistanceFactor\"] = 1,\n\t\t[\"clutterMaxDistance\"] = 1000,\n\t\t[\"preloadRadius\"] = 150000,\n\t\t[\"maxFPS\"] = 180,\n\t\t[\"width\"] = 2560,\n\t\t[\"height\"] = 1440,\n\t},\n" +
-            "\t[\"views\"] = {\n\t\t[\"cockpit\"] = {\n\t\t\t[\"mirrors\"] = true,\n\t\t\t[\"avionicsMFDEveryFrame\"] = true,\n\t\t},\n\t},\n\t[\"VR\"] = {\n\t\t[\"enable\"] = false,\n\t},\n}\n");
+            "\t[\"views\"] = {\n\t\t[\"cockpit\"] = {\n\t\t\t[\"mirrors\"] = true,\n\t\t\t[\"avionicsMFDEveryFrame\"] = true,\n\t\t},\n\t},\n\t[\"VR\"] = {\n\t\t[\"enable\"] = false,\n\t\t[\"openxr_quadView\"] = false,\n\t},\n}\n");
         Write(Path.Combine(saved, "Scripts", "Export.lua"), "dofile(lfs.writedir()..[[Scripts\\exemple_export.lua]])\ndofile(lfs.writedir()..[[Scripts\\TacviewGameExport.lua]])\n");
         Write(Path.Combine(saved, "Logs", "dcs.log"), "2026-01-01 10:00:00.000 ERROR   EXEMPLE (Main): erreur inventée\n");
         double start = Clock.ToUnix(DateTime.Now.AddHours(-2));

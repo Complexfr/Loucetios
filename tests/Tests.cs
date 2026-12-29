@@ -1,4 +1,5 @@
 // Tests sans dépendance : dotnet run --project tests -- <options.lua> <optionsDb.lua>
+// Sans argument : seulement les tests de robustesse, qui n'ont besoin d'aucun fichier de DCS.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -28,6 +29,7 @@ static class Tests
 
     static int Main(string[] args)
     {
+        if (args.Length == 0) return Robustesse.Run();
         string text = Encoding.Latin1.GetString(File.ReadAllBytes(args[0]));
         var schema = OptionsSchema.Load(args[1]);
 
