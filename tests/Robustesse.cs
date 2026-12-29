@@ -490,6 +490,8 @@ static class Robustesse
             Ok(e == null, part.Item1 + " : arrêt inattendu", e);
             Console.WriteLine("Robustesse, " + part.Item1 + " : " + (_count - count - (_failed - failed)) + " / " + (_count - count));
         }
+        // La sauvegarde d'un fichier en lecture seule l'est aussi : Windows refuse alors de l'effacer.
+        foreach (string f in Directory.GetFiles(root, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
         Directory.Delete(root, true);
         foreach (var s in Seen) Console.WriteLine("  " + s.Value + " x " + s.Key);
         Console.WriteLine(_count - _failed + " / " + _count + " contrôles de robustesse réussis");
