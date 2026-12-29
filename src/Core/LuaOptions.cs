@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Loucetios.Core
 {
@@ -27,7 +28,8 @@ namespace Loucetios.Core
             _spans = new Parser(text).Parse();
         }
 
-        public static LuaOptions Load(string path) { return new LuaOptions(Raw.GetString(File.ReadAllBytes(path))); }
+        public static LuaOptions Load(string path) { return FromBytes(File.ReadAllBytes(path)); }
+        public static LuaOptions FromBytes(byte[] content) { return new LuaOptions(Raw.GetString(content)); }
         public static LuaOptions FromText(string text) { return new LuaOptions(text); }
 
         public byte[] ToBytes() { return Raw.GetBytes(_text); }
@@ -61,7 +63,7 @@ namespace Loucetios.Core
             public Dictionary<string, Span> Parse()
             {
                 Skip();
-                if (_p < _t.Length && _t[_p] == '\u00EF') _p += 3; // BOM UTF-8
+                if (string.CompareOrdinal(_t, _p, "\u00EF\u00BB\u00BF", 0, 3) == 0) _p += 3; // BOM UTF-8
                 Skip();
                 if (Identifier() != "options") throw Error(T("« options » attendu"));
                 Expect('=');
@@ -186,11 +188,11 @@ namespace Loucetios.Core
         {
             if (string.IsNullOrEmpty(v)) return false;
             if (v == "true" || v == "false") return true;
-            double d;
-            if (TryNumber(v, out d)) return true;
+            // Plus strict que TryNumber : « +1 » est un nombre pour .NET, mais une erreur de syntaxe pour Lua.
+            if (Regex.IsMatch(v, @"\A-?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][-+]?[0-9]+)?\z")) return true;
             if (v.Length < 2 || v[0] != '"' || v[v.Length - 1] != '"') return false;
             string inner = v.Substring(1, v.Length - 2);
-            return inner.IndexOfAny(new[] { '"', '\\', '\n', '\r' }) < 0;
+            return inner.IndexOfAny(new[] { '"', '\\', '\n', '\r', '\0' }) < 0;
         }
 
         public static bool TryNumber(string v, out double d)

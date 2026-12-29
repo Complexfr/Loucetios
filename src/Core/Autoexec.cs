@@ -35,7 +35,9 @@ namespace Loucetios.Core
         Autoexec(string text)
         {
             Match m = Regex.Match(text, @"(\r?\n)?" + Regex.Escape(Begin) + @"[^\n]*\n(.*?)" + Regex.Escape(End) + @"[^\n]*\n?", RegexOptions.Singleline);
-            _own = m.Success ? text.Remove(m.Index, m.Length) : text;
+            // Des lignes ajoutées par le joueur après le bloc ne doivent pas se coller à celles d'avant.
+            bool between = m.Success && m.Index > 0 && m.Index + m.Length < text.Length;
+            _own = m.Success ? text.Substring(0, m.Index) + (between ? "\r\n" : "") + text.Substring(m.Index + m.Length) : text;
             if (m.Success)
                 foreach (var t in Tweaks)
                     if (m.Groups[2].Value.Contains(t.Value.Code)) _on.Add(t.Key);

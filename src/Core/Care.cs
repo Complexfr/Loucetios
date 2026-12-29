@@ -139,19 +139,31 @@ namespace Loucetios.Core
         public static int Restore(DcsInstall dcs, string zip)
         {
             int n = 0;
-            using (var a = new ZipArchive(File.OpenRead(zip), ZipArchiveMode.Read))
+            // Tout lire avant d'écrire : une archive abîmée au milieu ne remplace pas une partie des fichiers seulement.
+            var files = new List<KeyValuePair<string, byte[]>>();
+            try
             {
-                var entries = a.Entries.Where(e => e.Name.Length > 0).ToList();
-                if (entries.Count == 0 || entries.Any(e => !Allowed(e.FullName))) throw new InvalidOperationException(T("Ce fichier n'est pas une sauvegarde de Loucetios."));
-                foreach (var e in entries) UserFiles.Check(dcs, Path.Combine(dcs.ConfigDir, e.FullName));
-                foreach (var e in entries)
+                using (var from = File.OpenRead(zip))
+                using (var a = new ZipArchive(from, ZipArchiveMode.Read))
                 {
-                    string path = Path.Combine(dcs.ConfigDir, e.FullName);
-                    Directory.CreateDirectory(Path.GetDirectoryName(path));
-                    using (var s = e.Open())
-                    using (var m = new MemoryStream()) { s.CopyTo(m); UserFiles.Replace(path, m.ToArray()); }
-                    n++;
+                    var entries = a.Entries.Where(e => e.Name.Length > 0).ToList();
+                    if (entries.Count == 0 || entries.Any(e => !Allowed(e.FullName))) throw new InvalidDataException();
+                    foreach (var e in entries)
+                        using (var s = e.Open())
+                        using (var m = new MemoryStream()) { s.CopyTo(m); files.Add(new KeyValuePair<string, byte[]>(Path.Combine(dcs.ConfigDir, e.FullName), m.ToArray())); }
                 }
+            }
+            catch (InvalidDataException) { throw new InvalidOperationException(T("Ce fichier n'est pas une sauvegarde de Loucetios.")); }
+            foreach (var f in files)
+            {
+                UserFiles.Check(dcs, f.Key);
+                if (UserFiles.SamePath(f.Key, dcs.OptionsPath)) LuaOptions.FromBytes(f.Value); // refuse un options.lua illisible
+            }
+            foreach (var f in files)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(f.Key));
+                UserFiles.Replace(f.Key, f.Value);
+                n++;
             }
             return n;
         }
@@ -168,18 +180,21 @@ namespace Loucetios.Core
             string old = File.Exists(version) ? File.ReadAllText(version).Trim() : "";
             if (old != "" && old != dcs.Version && File.Exists(copy))
             {
-                LuaOptions before = LuaOptions.Load(copy), now = LuaOptions.Load(dcs.OptionsPath);
-                var changed = before.Keys.Where(k => k.StartsWith("graphics.", StringComparison.Ordinal) || k.StartsWith("views.", StringComparison.Ordinal) || k.StartsWith("VR.", StringComparison.Ordinal))
+                LuaOptions before = null, now = LuaOptions.Load(dcs.OptionsPath);
+                try { before = LuaOptions.Load(copy); } catch (FormatException) { /* copie abîmée : la mise à jour est signalée sans comparaison */ }
+                var changed = (before == null ? new string[0] : before.Keys).Where(k => k.StartsWith("graphics.", StringComparison.Ordinal) || k.StartsWith("views.", StringComparison.Ordinal) || k.StartsWith("VR.", StringComparison.Ordinal))
                     .Where(k => now.Get(k) != null && !LuaValue.Same(now.Get(k), before.Get(k))).Select(Labels.Name).ToList();
                 result = new Finding
                 {
                     Severity = changed.Count > 0 ? Severity.Advice : Severity.Info,
                     Title = T("DCS est passé de la version {0} à {1}", old, dcs.Version),
-                    Detail = changed.Count == 0 ? T("Vos options graphiques n'ont pas changé.") : T("Options différentes depuis la dernière analyse : {0}{1}.", string.Join(", ", changed.Take(8).ToArray()), changed.Count > 8 ? T(" et {0} autres", changed.Count - 8) : "")
+                    Detail = before == null ? "" : changed.Count == 0 ? T("Vos options graphiques n'ont pas changé.") : T("Options différentes depuis la dernière analyse : {0}{1}.", string.Join(", ", changed.Take(8).ToArray()), changed.Count > 8 ? T(" et {0} autres", changed.Count - 8) : "")
                 };
             }
             Directory.CreateDirectory(folder);
-            File.Copy(dcs.OptionsPath, copy, true);
+            // Pas de File.Copy : la copie d'un fichier en lecture seule ne pourrait plus être remplacée.
+            if (File.Exists(copy)) File.SetAttributes(copy, FileAttributes.Normal);
+            File.WriteAllBytes(copy, File.ReadAllBytes(dcs.OptionsPath));
             File.WriteAllText(version, dcs.Version);
             return result;
         }

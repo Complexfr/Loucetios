@@ -1758,3 +1758,9 @@ Scène calme
 
  Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
 在此平静场景中，您的电脑仍有余量。只有完整测试才能提高设置。
+
+{0} a changé entre-temps : essai abandonné, votre valeur est gardée. 
+{0} 在此期间已更改：已放弃本次试验，保留您的值。 
+
+Sauvegarde|*.zip
+备份|*.zip

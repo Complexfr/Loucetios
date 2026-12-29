@@ -1,5 +1,22 @@
 # Changelog de Loucetios
 
+## 0.6.3 (29 décembre 2026)
+
+Corrections trouvées par une grande série de tests :
+
+- Un preset partagé et mal formé pouvait écrire une valeur que DCS ne sait pas lire. Il est maintenant refusé.
+- autoexec.cfg : des lignes ajoutées après le bloc de Loucetios pouvaient se coller aux précédentes et devenir illisibles.
+- Restaurer une sauvegarde abîmée ne remplace plus une partie des fichiers seulement.
+- Recherche guidée : elle restait bloquée si le réglage en cours d'essai avait été changé dans DCS.
+- Mode vol : après une coupure, un nouveau vol pouvait faire oublier le mode d'alimentation d'origine.
+- « Régler Windows pour le jeu » et le mode vol ne remplacent plus les plans « Performances élevées » et « Performances optimales ».
+- La mesure des scripts pouvait rester impossible à arrêter après la désinstallation des autres logiciels d'export.
+- Un fichier de mesure, un état d'auto-test ou une copie d'options abîmés par une coupure ne bloquent plus Loucetios.
+- « Réparer DCS » affichait une erreur avec la version Steam alors que la réparation était lancée.
+- Processeurs Intel portables de 12e et 13e génération (i7-1260P, i7-1355U...) et Ryzen AI mieux évalués.
+- Mémoire vive : plus de fausse alerte pour un écart d'arrondi (2666 et 2667), et un seul conseil XMP au lieu de deux.
+- En VR, l'accueil n'annonce plus de réglage « à fort impact » quand tout est déjà appliqué.
+
 ## 0.6.2 (28 décembre 2026)
 
 - Correction : avec une carte graphique de 12 Go ou moins, le profil Performances laissait les textures au maximum. Il propose maintenant « Textures » sur Moyen et « Textures du terrain » sur Bas, pour ne pas remplir la mémoire.

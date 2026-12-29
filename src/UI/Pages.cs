@@ -273,7 +273,7 @@ namespace Loucetios.UI
                 _scripts.Rows[i].Tag = s;
             }
             _scripts.ClearSelection();
-            _measureScripts.Enabled = _scripts.Rows.Count > 0;
+            _measureScripts.Enabled = _scripts.Rows.Count > 0 || probe.ScriptsOn;
             _measureScripts.Text = probe.ScriptsOn ? T("Arrêter la mesure des scripts") : T("Mesurer le coût des scripts");
             RefreshScriptButton();
 
@@ -391,7 +391,8 @@ namespace Loucetios.UI
                 if (t.Current != null)
                 {
                     var s = t.Current;
-                    if (t.Judge(TrialFlight(t))) result = T("{0} gardé. ", s.Label);
+                    if (!s.Holds(LuaOptions.Load(Dcs.OptionsPath))) { s.State = "passe"; result = T("{0} a changé entre-temps : essai abandonné, votre valeur est gardée. ", s.Label); }
+                    else if (t.Judge(TrialFlight(t))) result = T("{0} gardé. ", s.Label);
                     else { NewApplier().Apply(s.Changes(false)); result = T("{0} : gain inférieur à 3 %, valeur d'origine remise. ", s.Label); }
                     t.Save(TrialFile);
                 }
@@ -415,7 +416,8 @@ namespace Loucetios.UI
             Change(() =>
             {
                 var t = Trials.Load(TrialFile);
-                if (t != null && t.Current != null) NewApplier().Apply(t.Current.Changes(false));
+                // Si le joueur a changé ce réglage depuis, sa valeur est gardée.
+                if (t != null && t.Current != null && t.Current.Holds(LuaOptions.Load(Dcs.OptionsPath))) NewApplier().Apply(t.Current.Changes(false));
                 File.Delete(TrialFile);
                 return T("Recherche arrêtée. Les réglages déjà gardés restent en place.");
             });
@@ -515,13 +517,13 @@ namespace Loucetios.UI
 
         void Backup()
         {
-            using (var d = new SaveFileDialog { FileName = BackupName, Filter = "Sauvegarde|*.zip" })
+            using (var d = new SaveFileDialog { FileName = BackupName, Filter = T("Sauvegarde|*.zip") })
                 if (d.ShowDialog(this) == DialogResult.OK) Do(() => T("{0} fichiers sauvegardés.", ConfigBackup.Create(Dcs, d.FileName)));
         }
 
         void RestoreBackup()
         {
-            using (var d = new OpenFileDialog { Filter = "Sauvegarde|*.zip" })
+            using (var d = new OpenFileDialog { Filter = T("Sauvegarde|*.zip") })
             {
                 if (d.ShowDialog(this) != DialogResult.OK || !Confirm(T("Remplacer vos commandes et réglages actuels par ceux de cette sauvegarde ?\n\nL'état actuel est d'abord sauvegardé."))) return;
                 Change(() =>
@@ -541,7 +543,7 @@ namespace Loucetios.UI
                 string updater = Path.Combine(Dcs.InstallDir, "bin", "DCS_updater.exe");
                 var info = Dcs.IsSteam ? new ProcessStartInfo("steam://validate/223750") : new ProcessStartInfo(updater, "repair") { WorkingDirectory = Path.GetDirectoryName(updater) };
                 info.UseShellExecute = true;
-                Process.Start(info).Dispose();
+                using (Process.Start(info)) { } // null quand Steam est déjà ouvert
                 return T("Réparation lancée. Suivez la fenêtre d'Eagle Dynamics.");
             });
         }

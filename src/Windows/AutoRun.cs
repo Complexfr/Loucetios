@@ -61,6 +61,14 @@ namespace Loucetios.Windows
             return File.Exists(state) && File.ReadLines(state).FirstOrDefault() == dcs.ConfigDir;
         }
 
+        /// <summary>État vide ou d'un dossier DCS disparu : plus rien à remettre, et il bloquerait l'auto-test pour toujours.</summary>
+        static bool Orphan(string state)
+        {
+            if (!File.Exists(state)) return false;
+            string dir = (File.ReadLines(state).FirstOrDefault() ?? "").Trim('\0', ' ');
+            return dir == "" || !File.Exists(new DcsInstall { ConfigDir = dir }.OptionsPath);
+        }
+
         public void Restore()
         {
             if (!Pending(_state, _dcs)) return;
@@ -75,6 +83,7 @@ namespace Loucetios.Windows
         /// <summary>À lancer hors du fil de l'interface. Revient quand DCS est fermé et que les options d'origine sont remises.</summary>
         public void Run(AutoTest test, LuaOptions options, int cap)
         {
+            if (Orphan(_state)) File.Delete(_state);
             if (File.Exists(_state)) throw new InvalidOperationException(T("Un auto-test précédent n'est pas terminé. Fermez DCS, puis relancez Loucetios."));
             var temporary = new Dictionary<string, string> { { "graphics.sync", "false" }, { "graphics.maxFPS", LuaValue.Number(cap) } };
             var original = test.Base.Concat(temporary).GroupBy(p => p.Key).Select(g => g.Key).Where(k => options.Get(k) != null).ToDictionary(k => k, k => options.Get(k));

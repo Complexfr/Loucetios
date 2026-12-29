@@ -19,7 +19,8 @@ namespace Loucetios.Windows
             public Func<string> Get;
             public Action<string> Set;
             public string Wanted;
-            public bool Done { get { return Get() == Wanted; } }
+            public Func<string, bool> Enough; // autre valeur aussi bonne, à ne pas changer
+            public bool Done { get { string v = Get(); return v == Wanted || Enough != null && Enough(v); } }
         }
 
         static readonly Guid Balanced = new Guid("381b4222-f694-41f0-9685-ff5bb260df2e"), Best = new Guid("ded574b5-45a0-4f42-8737-46345c09c238");
@@ -30,7 +31,7 @@ namespace Loucetios.Windows
         public Tweaks(string journal, DcsInstall dcs, bool twoCards)
         {
             _journal = journal;
-            All.Add(new Tweak { Id = "alimentation", Title = T("Mode d'alimentation « Meilleures performances »"), Detail = T("Consomme plus et chauffe plus, même hors du jeu."), Get = Power, Set = SetPower, Wanted = Balanced + "|" + Best });
+            All.Add(new Tweak { Id = "alimentation", Title = T("Mode d'alimentation « Meilleures performances »"), Detail = T("Consomme plus et chauffe plus, même hors du jeu."), Get = Power, Set = SetPower, Wanted = Balanced + "|" + Best, Enough = Fast });
             All.Add(Value("mode-jeu", T("Mode Jeu de Windows"), T("Windows limite ses tâches de fond pendant le jeu."), @"Software\Microsoft\GameBar", "AutoGameModeEnabled", "1"));
             All.Add(Value("captures", T("Couper l'enregistrement permanent du jeu"), T("La Xbox Game Bar n'enregistre plus en continu en arrière-plan."), @"Software\Microsoft\Windows\CurrentVersion\GameDVR", "HistoricalCaptureEnabled", "0"));
             if (twoCards && dcs != null && dcs.InstallDir != null)
@@ -47,7 +48,10 @@ namespace Loucetios.Windows
             if (new Guid(p[0]) == Balanced) Native.SetOverlay(new Guid(p[1]));
         }
 
-        public static void BestPower() { SetPower(Balanced + "|" + Best); }
+        /// <summary>Plans « Performances élevées » et « Performances optimales » de Windows : déjà au maximum.</summary>
+        static bool Fast(string power) { return power.StartsWith("8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c|") || power.StartsWith("e9a42b02-d5df-448d-aa00-03f14749eb61|"); }
+
+        public static void BestPower() { if (!Fast(Power())) SetPower(Balanced + "|" + Best); }
 
         static Tweak Value(string id, string title, string detail, string key, string name, string wanted)
         {
@@ -98,7 +102,7 @@ namespace Loucetios.Windows
             {
                 string old;
                 if (!j.TryGetValue(t.Id, out old)) continue;
-                if (t.Done) { t.Set(old); n++; } // modifié depuis par l'utilisateur : laissé tel quel
+                if (t.Get() == t.Wanted) { t.Set(old); n++; } // modifié depuis par l'utilisateur : laissé tel quel
                 j.Remove(t.Id);
                 Save(j);
             }

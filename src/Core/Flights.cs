@@ -22,6 +22,7 @@ namespace Loucetios.Core
             if (f.Length != 7) return null;
             var v = new double[7];
             for (int i = 0; i < 7; i++) if (!double.TryParse(f[i], NumberStyles.Float, CultureInfo.InvariantCulture, out v[i])) return null;
+            if (!Clock.Valid(v[0])) return null;
             return new Sample { Time = Clock.FromUnix(v[0]), Gpu = v[1], VramMb = v[2], GpuTemp = v[3], FreeRamMb = v[4], DcsRamMb = v[5], MainThread = v[6] };
         }
     }
@@ -29,6 +30,8 @@ namespace Loucetios.Core
     static class Clock
     {
         static readonly DateTime Epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        /// <summary>Une date hors de 1970-2100 vient d'un fichier abîmé.</summary>
+        public static bool Valid(double s) { return s >= 0 && s < 4102444800; }
         public static DateTime FromUnix(double s) { return Epoch.AddSeconds(s).ToLocalTime(); }
         public static long ToUnix(DateTime t) { return (long)(t.ToUniversalTime() - Epoch).TotalSeconds; }
     }
@@ -107,7 +110,7 @@ namespace Loucetios.Core
                 else if (p.Length == 3 && p[0] == "F")
                 {
                     double t;
-                    if (!double.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out t)) continue;
+                    if (!double.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out t) || !Clock.Valid(t)) continue;
                     var ms = new List<int>();
                     foreach (string s in p[2].Split(','))
                     {
@@ -142,7 +145,7 @@ namespace Loucetios.Core
             {
                 double t, span, ms, max;
                 if (!double.TryParse(r[1], NumberStyles.Float, CultureInfo.InvariantCulture, out t) || !double.TryParse(r[2], NumberStyles.Float, CultureInfo.InvariantCulture, out span)
-                    || !double.TryParse(r[4], NumberStyles.Float, CultureInfo.InvariantCulture, out ms) || !double.TryParse(r[6], NumberStyles.Float, CultureInfo.InvariantCulture, out max)) continue;
+                    || !double.TryParse(r[4], NumberStyles.Float, CultureInfo.InvariantCulture, out ms) || !double.TryParse(r[6], NumberStyles.Float, CultureInfo.InvariantCulture, out max) || !Clock.Valid(t)) continue;
                 DateTime time = Clock.FromUnix(t);
                 // La première tranche contient l'initialisation des scripts, avant le vol.
                 if (time < flight.Start.AddSeconds(5) || time > flight.End.AddSeconds(5)) continue;
@@ -196,7 +199,11 @@ namespace Loucetios.Core
                 return k.Select((key, i) => new Recommendation { Key = key, Label = Labels.Name(key), Current = a[i], Proposed = b[i], Reason = T("Recherche guidée.") }).ToList();
             }
 
-            public bool Fits(LuaOptions o) { return Changes(true).All(c => o.Get(c.Key) != null && LuaValue.Same(o.Get(c.Key), c.Current)); }
+            /// <summary>Le réglage peut être essayé : ses valeurs sont encore celles du départ.</summary>
+            public bool Fits(LuaOptions o) { return At(o, true); }
+            /// <summary>Les valeurs de l'essai sont toujours en place : le joueur n'y a pas touché.</summary>
+            public bool Holds(LuaOptions o) { return At(o, false); }
+            bool At(LuaOptions o, bool start) { return Changes(start).All(c => o.Get(c.Key) != null && LuaValue.Same(o.Get(c.Key), c.Current)); }
         }
         public const double Gain = 1.03; // sous 3 %, l'écart se confond avec la variation d'un vol à l'autre
 
@@ -254,7 +261,7 @@ namespace Loucetios.Core
             var t = new Trials();
             string[] head = l[1].Split('\t');
             double since;
-            if (head.Length != 2 || !double.TryParse(head[0], NumberStyles.Float, c, out t.Best) || !double.TryParse(head[1], NumberStyles.Float, c, out since)) return null;
+            if (head.Length != 2 || !double.TryParse(head[0], NumberStyles.Float, c, out t.Best) || !double.TryParse(head[1], NumberStyles.Float, c, out since) || !Clock.Valid(since)) return null;
             t.Since = Clock.FromUnix(since);
             foreach (string line in l.Skip(2))
             {

@@ -32,10 +32,12 @@ namespace Loucetios.Core
                 add(Severity.Important, T("{0} Go de mémoire vive", Math.Round(pc.RamGb)), T("32 Go sont conseillés pour DCS, 64 Go pour les grosses missions multijoueur."), null, null);
             if (pc.RamSticks == 1)
                 add(Severity.Advice, T("Une seule barrette de mémoire"), T("Deux barrettes activent le double canal, ce qui aide le processeur."), null, null);
-            bool baseSpeed = (pc.RamType == "DDR4" && pc.RamMhz > 0 && pc.RamMhz <= 2666) || (pc.RamType == "DDR5" && pc.RamMhz > 0 && pc.RamMhz <= 4800);
-            if (baseSpeed)
+            // Windows arrondit ces vitesses : 2666 ou 2667 pour les mêmes barrettes.
+            bool below = pc.RamMhz > 0 && pc.RamRatedMhz > pc.RamMhz + 10;
+            bool baseSpeed = (pc.RamType == "DDR4" && pc.RamMhz > 0 && pc.RamMhz <= 2667) || (pc.RamType == "DDR5" && pc.RamMhz > 0 && pc.RamMhz <= 4800);
+            if (baseSpeed && !below)
                 add(Severity.Advice, T("Mémoire {0} à {1} MT/s", pc.RamType, pc.RamMhz), T("C'est une vitesse de base. Si vos barrettes sont vendues plus rapides, activez XMP ou EXPO dans le BIOS."), null, null);
-            if (pc.RamRatedMhz > pc.RamMhz && pc.RamMhz > 0)
+            if (below)
                 add(Severity.Advice, T("Mémoire à {0} MT/s pour {1} annoncés", pc.RamMhz, pc.RamRatedMhz), T("Activez XMP ou EXPO dans le BIOS."), null, null);
             if (pc.PagefileGb == 0)
                 add(Severity.Important, T("Fichier d'échange désactivé"), T("DCS peut planter quand la mémoire est pleine. Remettez la gestion automatique."), T("Ouvrir les réglages"), "SystemPropertiesPerformance.exe");

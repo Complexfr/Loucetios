@@ -1758,3 +1758,9 @@ Scène calme
 
  Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
  لدى حاسوبك هامش في هذا المشهد الهادئ. الاختبار الكامل وحده يمكنه رفع الإعدادات.
+
+{0} a changé entre-temps : essai abandonné, votre valeur est gardée. 
+تغيّر {0} في هذه الأثناء: أُلغيت التجربة واحتُفظ بقيمتك. 
+
+Sauvegarde|*.zip
+نسخة احتياطية|*.zip

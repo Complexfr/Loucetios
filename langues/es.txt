@@ -1758,3 +1758,9 @@ Escena tranquila
 
  Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
  Su PC tiene margen en esta escena tranquila. Solo la batería completa puede subir ajustes.
+
+{0} a changé entre-temps : essai abandonné, votre valeur est gardée. 
+{0} ha cambiado entretanto: prueba abandonada, se conserva su valor. 
+
+Sauvegarde|*.zip
+Copia de seguridad|*.zip

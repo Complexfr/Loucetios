@@ -1758,3 +1758,9 @@ Calm scene
 
  Votre PC a de la marge dans cette scène calme. Seule la batterie complète peut relever des réglages.
  Your PC has headroom in this calm scene. Only the full test suite can raise settings.
+
+{0} a changé entre-temps : essai abandonné, votre valeur est gardée. 
+{0} changed in the meantime: trial dropped, your value is kept. 
+
+Sauvegarde|*.zip
+Backup|*.zip

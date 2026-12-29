@@ -11,8 +11,6 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - run: dotnet build Loucetios.csproj -c Release -o out
-      # Les tests C# demandent des fichiers de DCS, qui ne peuvent pas être publiés ici.
-      - run: dotnet build tests/Tests.csproj
       # Chaque page dans chaque langue, avec un PC et des fichiers inventés.
       - run: dotnet build captures/Fenetre.csproj -o fenetre
       - run: ./fenetre/Fenetre.exe images
@@ -25,6 +23,15 @@ jobs:
         with:
           name: Loucetios
           path: out/Loucetios.exe
+  robustesse:
+    # Fichiers abîmés et cas limites. Les autres tests C# demandent des fichiers de DCS, qui ne peuvent pas être publiés ici.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet run --project tests
   sondes:
     runs-on: ubuntu-latest
     steps:
@@ -33,3 +40,4 @@ jobs:
       - run: lua5.1 tests/sonde.lua
       - run: lua5.1 tests/autotest.lua
       - run: python3 tests/langues.py
+      - run: dotnet run --project tests
